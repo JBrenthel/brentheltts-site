@@ -24,7 +24,7 @@
      META_API_VERSION=v24.0   (optional; use a current Graph API version)
    ============================================================ */
 
-const PUBLIC_EVENTS = new Set(['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout']);
+const PUBLIC_EVENTS = new Set(['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout', 'Contact']);
 
 async function sha256(s) {
   const buf = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -87,7 +87,8 @@ async function handlePublicEvent(env, body, client) {
     else if (Array.isArray(val)) custom[k.slice(0, 40)] = val.slice(0, 10).map(String);
   }
   let src = String(body.event_source_url || '');
-  if (!/^https:\/\/(test\.)?brentheltts\.com\//.test(src)) src = 'https://brentheltts.com/';
+  // Only accept page URLs from our own sites. SITE_URL is the fallback.
+  if (!/^https:\/\/(test\.)?(brentheltts|brenthelindustries)\.com\//.test(src)) src = env.SITE_URL || 'https://brentheltts.com/';
   return sendMetaEvent(env, {
     event_name: body.event_name, event_id: id, event_source_url: src.slice(0, 500),
     custom_data: custom, fbp: body.fbp || undefined, fbc: body.fbc || undefined

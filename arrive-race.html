@@ -34,6 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://brentheltts.com/img-hero.jpg">
   <!-- seo:end -->
+<meta name="facebook-domain-verification" content="6j5ur3bmycmq2miu70i6x18ff6bbmt" />
 </head>
 <body>
 
@@ -266,56 +267,25 @@
         <p style="color:var(--text-2);margin-top:.75rem;font-size:1.02rem;">Tell us which race you're eyeing. We'll check availability, race schedules and pricing, help you choose the right vehicle, and tailor a program to your goals.</p>
       </div>
       <div class="reveal">
-        <iframe
-          id="brenthel-arrive-race-form"
-          data-src="https://portal.brenthel.com/embed/contact/tts-race"
-          style="width:100%;max-width:640px;height:600px;border:0;display:block;margin:0 auto;"
-          scrolling="no"
-          title="Arrive & Race Inquiry"
-          loading="lazy"
-        ></iframe>
-        <script>
-        (function () {
-          var iframe = document.getElementById('brenthel-arrive-race-form');
-          if (!iframe) return;
-          function force(prop, val) { iframe.style.setProperty(prop, val, 'important'); }
-          force('position', 'static');
-          force('width', '100%');
-          force('max-width', '640px');
-          force('margin', '0 auto');
-          force('display', 'block');
-          force('height', '600px');
-          function unwrap() {
-            var w = iframe.closest('.videoWrapper');
-            if (w && w.parentNode) { w.parentNode.replaceChild(iframe, w); return true; }
-            return false;
-          }
-          unwrap();
-          new MutationObserver(unwrap).observe(document.body, { childList: true, subtree: true });
-          var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'];
-          var parentParams = new URLSearchParams(window.location.search);
-          var pass = new URLSearchParams();
-          keys.forEach(function (k) { var v = parentParams.get(k); if (v) pass.set(k, v); });
-          var base = iframe.getAttribute('data-src');
-          iframe.setAttribute('src', base + (pass.toString() ? '?' + pass.toString() : ''));
-          window.addEventListener('message', function (e) {
-            if (e.origin !== 'https://portal.brenthel.com') return;
-            if (e.source !== iframe.contentWindow) return;
-            var d = e.data;
-            if (d && d.type === 'brenthel-contact-height' && typeof d.height === 'number') {
-              force('height', d.height + 'px');
-            }
-            if (d && d.type === 'brenthel-contact-submit') {
-              if (typeof window.gtag === 'function') {
-                window.gtag('event', 'conversion', {
-                  'send_to': 'AW-18133473036/r_-oCI_w778cEIyu28ZD',
-                  'transaction_id': d.id ? String(d.id) : ''
-                });
-              }
-            }
-          });
-        })();
-        </script>
+        <form id="arrive-race" class="form-grid" data-hub-lead data-program="Arrive & Race" style="max-width:640px;margin:0 auto;" novalidate>
+          <div class="form-group"><label class="form-label" for="arrive-race-program">Program</label>
+            <select class="form-select" id="arrive-race-program" name="program"><option>Arrive & Drive — 1 Day</option><option>Arrive & Drive — 2 Day</option><option>Arrive & Drive — 3 Day</option><option>Ride Along</option><option selected>Arrive & Race</option><option>Small Group</option><option>Large Group</option><option>Corporate / team event</option><option>Gift certificate</option><option>Not sure yet</option></select></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="arrive-race-name">Full name</label><input class="form-input" id="arrive-race-name" name="name" autocomplete="name" required></div>
+            <div class="form-group"><label class="form-label" for="arrive-race-phone">Phone</label><input class="form-input" id="arrive-race-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="arrive-race-email">Email</label><input class="form-input" id="arrive-race-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label" for="arrive-race-size">Group size</label>
+              <select class="form-select" id="arrive-race-size" name="group_size"><option>Just me</option><option>2</option><option>3–5</option><option>6–10</option><option>11+</option></select></div>
+            <div class="form-group"><label class="form-label" for="arrive-race-dates">Preferred dates</label><input class="form-input" id="arrive-race-dates" name="dates" placeholder="e.g. March, or a race name"></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="arrive-race-msg">Message</label><textarea class="form-textarea" id="arrive-race-msg" name="message" placeholder="Questions, experience level, anything we should know"></textarea></div>
+          <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn--primary" type="submit" style="justify-content:center;">Send Message →</button>
+          <p class="hub-note" role="status" style="display:none;margin:.5rem 0 0;"></p>
+        </form>
+        <script src="/js/hub-form.js" defer></script>
       </div>
     </div>
   </div>
