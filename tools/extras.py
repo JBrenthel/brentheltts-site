@@ -226,11 +226,45 @@ def faq_schema():
     log("faq schema", len(qa), "questions")
 
 
+# ------------------------------------------------------------ Meta Pixel
+# Domain verification code from Meta Business settings -> Brand safety -> Domains -> brentheltts.com
+# (Meta-tag option). Leave empty if verifying with a DNS TXT record in Cloudflare instead.
+META_VERIFY = ""
+META_PIXEL_ID = "1053108124498133"
+
+
+def meta_head():
+    verify = (f'\n  <meta name="facebook-domain-verification" content="{META_VERIFY}" />' if META_VERIFY else "")
+    block = (
+        "\n  <!-- meta:start -->" + verify + "\n  <script>\n"
+        "  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?\n"
+        "  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;\n"
+        "  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;\n"
+        "  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,\n"
+        "  document,'script','https://connect.facebook.net/en_US/fbevents.js');\n"
+        f"  fbq('init', '{META_PIXEL_ID}');\n  </script>\n"
+        '  <noscript><img height="1" width="1" style="display:none" alt="" '
+        f'src="https://www.facebook.com/tr?id={META_PIXEL_ID}&amp;ev=PageView&amp;noscript=1"/></noscript>\n'
+        '  <script src="/js/meta-events.js" defer></script>\n  <!-- meta:end -->')
+    n = 0
+    for f in ROOT.glob("*.html"):
+        if "?" in f.name:
+            continue
+        t = f.read_text(encoding="utf-8")
+        t2 = re.sub(r"\s*<!-- meta:start -->.*?<!-- meta:end -->", "", t, flags=re.S)
+        t2 = t2.replace("</head>", block + "\n</head>", 1)
+        if t2 != t:
+            f.write_text(t2, encoding="utf-8")
+            n += 1
+    log("meta pixel on", n, "pages")
+
+
 # --------------------------------------------------------------- redirects
 REDIRECTS = {
     "pages/contact": "contact.html", "pages/arrive-drive": "you-drive.html",
     "pages/meet-the-trucks": "meet-the-trucks.html", "pages/about": "about.html",
-    "pages/faq": "faq.html", "pages/book-now": "options.html", "pages/options": "options.html",
+    "pages/faq": "faq.html", "pages/book-now": "you-drive.html", "pages/options": "options.html",
+    "pages/arrive-ride": "ride-along.html", "pages/about-us": "about.html",
     "pages/ride-along": "ride-along.html", "pages/arrive-race": "arrive-race.html",
     "pages/itinerary": "plan-your-trip.html",
     "products/arrive-drive": "you-drive.html", "products/getting-the-hang-of-it-2-day": "you-drive.html",
@@ -260,4 +294,5 @@ if __name__ == "__main__":
     build_pages()
     footer_links()
     faq_schema()
+    meta_head()
     redirects()
