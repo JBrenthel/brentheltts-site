@@ -21,6 +21,14 @@ document.querySelectorAll('[data-avail]').forEach(a => {
   }
 });
 
+/* -- Remember the site that sent this visitor (first page of the visit only) -- */
+try {
+  if (!sessionStorage.getItem('bm_ref')) {
+    const r = document.referrer ? new URL(document.referrer).hostname : '';
+    sessionStorage.setItem('bm_ref', r && r !== location.hostname ? r : 'direct');
+  }
+} catch (e) {}
+
 /* -- Scroll Progress Bar -- */
 (function () {
   const bar = document.querySelector('.progress-bar');
@@ -276,6 +284,16 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       q.set('attributes[Course]', course.name + (variant !== course.variant ? ' + Helicopter' : ''));
       q.set('attributes[Dates]', ds.map(iso).join(', '));
       q.set('attributes[Booked via]', 'brenthel-tts website');
+      // Where this visitor came from (read from the ad link / referrer, not typed by the customer).
+      const tr = window.brenthelMeta ? window.brenthelMeta.tracking() : {};
+      const src = tr.utm_source || (tr.fbclid ? 'facebook' : tr.gclid ? 'google' : '');
+      if (src) q.set('attributes[Ad source]', src);
+      if (tr.utm_campaign) q.set('attributes[Ad campaign]', tr.utm_campaign);
+      if (tr.utm_content) q.set('attributes[Ad]', tr.utm_content);
+      if (tr.fbclid || tr.gclid) q.set('attributes[Ad click]', tr.fbclid ? 'Meta' : 'Google Ads');
+      let ref = ''; try { ref = sessionStorage.getItem('bm_ref') || ''; } catch (e) {}
+      if (ref) q.set('attributes[Referrer]', ref);
+      if (tr.landing_page) q.set('attributes[Landing page]', String(tr.landing_page).split('?')[0].slice(0, 200));
       go.href = `${STORE}/cart/${variant}:1?${q.toString()}`;
       go.classList.remove('is-off');
       go.removeAttribute('aria-disabled');
