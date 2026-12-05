@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Search-traffic pages, FAQ rich results and old-URL redirects. Safe to re-run.
+
+- Builds landing pages from the About page's header/footer (content lives in PAGES below).
+- Adds them to every footer under Programs.
+- Adds FAQPage structured data to faq.html (built from the questions already on the page).
+- Writes redirect pages for every old Shopify URL so links and Google keep working at cutover.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BOOK = "options.html"
+GIFT = "https://brentheltts.com/products/gift-certificate"
+
+
+def log(*a):
+    print("[extras]", *a, flush=True)
+
+
+# ------------------------------------------------------------ landing pages
+def cards(items):
+    out = []
+    for title, body in items:
+        out.append(
+            '<div style="padding:1.75rem;border:1px solid var(--border-strong);border-radius:12px;">'
+            f'<h3 style="margin:0 0 .6rem;font-size:1.15rem;">{title}</h3>'
+            f'<p style="margin:0;color:var(--text-2);line-height:1.7;">{body}</p></div>')
+    return ('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">'
+            + "".join(out) + "</div>")
+
+
+def section(label, title, intro, body, alt=False):
+    bg = "var(--bg-alt)" if alt else "var(--bg)"
+    return f'''
+<section class="section" style="background:{bg};">
+  <div class="container">
+    <div style="max-width:760px;margin-bottom:2.25rem;">
+      <div class="section-label">{label}</div>
+      <h2 class="section-title">{title}</h2>
+      <p style="color:var(--text-2);line-height:1.8;font-size:1.02rem;">{intro}</p>
+    </div>
+    {body}
+  </div>
+</section>'''
+
+
+def cta(title, sub, primary_href, primary_label):
+    return f'''
+<section class="cta-banner">
+  <div class="cta-banner__bg" style="background-image: url('images/photo-mint400-2022.jpg')"></div>
+  <div class="cta-banner__line cta-banner__line--top"></div>
+  <div class="cta-banner__line cta-banner__line--bottom"></div>
+  <div class="container">
+    <div class="cta-banner__content reveal">
+      <h2 class="cta-banner__title">{title}</h2>
+      <p class="cta-banner__sub">{sub}</p>
+      <div class="btn-group" style="justify-content:center;">
+        <a class="btn btn--primary btn--lg" href="{primary_href}">{primary_label}</a>
+        <a class="btn btn--outline btn--lg" href="contact.html">Ask a Question</a>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+
+
+def hero(label, title, sub, image):
+    return f'''
+<section class="page-hero">
+  <div class="page-hero__bg" style="background-image: url('{image}'); background-position: 50% 50%;"></div>
+  <div class="page-hero__overlay"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <div class="page-hero__label">{label}</div>
+      <h1 class="page-hero__title">{title}</h1>
+      <p class="page-hero__sub">{sub}</p>
+      <div class="btn-group" style="margin-top:1.75rem;"><a class="btn btn--primary btn--lg" href="{BOOK}">See Programs &amp; Book</a></div>
+    </div>
+  </div>
+</section>
+'''
+
+
+PROGRAMS = cards([
+    ("Ride Along &middot; groups", "Up to 20 guests for $15,000 or 20&ndash;40 guests for $30,000. Pro driver, race-prepped trophy truck, support crew and catered lunch. About 100 miles on a 5-mile loop."),
+    ("Arrive &amp; Drive &middot; you drive", "1-Day Fundamentals $5,500 &middot; 2-Day Getting the Hang of It $10,000 &middot; 3-Day Race Ready $14,000. Coached from day one in a 525hp 6100 trophy truck."),
+    ("Arrive &amp; Race &middot; compete", "Race a championship-winning Brenthel Trophy Truck or 6100 Spec with our full crew handling prep, pit support and logistics. Priced per race."),
+])
+
+PAGES = {
+    "trophy-truck-driving-experience.html": dict(
+        title="Trophy Truck Driving Experience in Southern California — Brenthel Trophy Truck School",
+        desc="Drive a 525hp trophy truck in Johnson Valley, CA. 1, 2 and 3-day coached Arrive & Drive courses from $5,500, plus group ride-alongs and race rentals.",
+        hero=("Southern California", 'Trophy Truck<br><span class="text-accent">Driving Experience</span>',
+              "Get behind the wheel of a real 525hp race truck in Johnson Valley, California, coached by the team that builds and races them.",
+              "assets/shop/SCHOOLTRUCKS-09.jpg"),
+        body=[
+            ("What You Get", 'Real Trophy Truck. <span class="text-accent">Real Desert.</span>',
+             "This is not a go-kart track or a stock UTV. You drive the same Brenthel trophy trucks that win SCORE, Best in the Desert, Mint 400 and King of the Hammers races, on open desert terrain in Johnson Valley.",
+             cards([
+                 ("No experience needed", "Day one starts with the fundamentals: vehicle control, braking, throttle and reading terrain, with a pro coach."),
+                 ("Built and raced in-house", "Brenthel Industries designs, builds and races these trucks out of our Perris, CA shop."),
+                 ("All day in the desert", "Sessions meet at 10:00 AM and wrap up by 3:00 PM at our Johnson Valley course."),
+             ])),
+            ("Programs", 'Choose Your <span class="text-accent">Level</span>',
+             "Three ways in, from passenger seat to race day.", PROGRAMS),
+        ],
+        cta=('Ready to <span class="text-accent">Drive?</span>', "Pick your course and lock in your date.", BOOK, "Book Now"),
+    ),
+    "corporate-team-events.html": dict(
+        title="Corporate & Team Events — Trophy Truck Ride Alongs | Brenthel Trophy Truck School",
+        desc="Corporate off-road events in Johnson Valley, CA: trophy truck ride-alongs for up to 40 guests with pro drivers, support crew and catered lunch. Helicopter from Palm Springs available.",
+        hero=("Corporate &amp; Groups", 'Team Events in a<br><span class="text-accent">Trophy Truck</span>',
+              "Give your team, clients or crew a day they will talk about for years: ride-alongs in a real race-prepped trophy truck.",
+              "assets/shop/SCHOOLTRUCKS-16.jpg"),
+        body=[
+            ("Packages", 'Built for <span class="text-accent">Groups</span>',
+             "Everything is handled: trucks, pro drivers, support crew and lunch. Your guests just show up and strap in.",
+             cards([
+                 ("Small Group &middot; up to 20", "$15,000. 1 pro driver, 1 race-prepped trophy truck, 1 support crew member, catered lunch. About 100 miles on a 5-mile loop."),
+                 ("Large Group &middot; 20&ndash;40", "$30,000. 2 drivers, 2 race trucks, support crew and lunch, so everyone gets more seat time."),
+                 ("Helicopter add-on", "Fly guests to and from Palm Springs Airport for +$1,500."),
+             ])),
+            ("Good Fit For", 'Great <span class="text-accent">For</span>',
+             "Client appreciation days, sales incentives, team offsites, bachelor parties, car clubs and sponsor activations.",
+             cards([
+                 ("Custom dates", "Group sessions run about once a quarter; ask us about private or custom dates."),
+                 ("Safety and media", "Safety and media packages are available for your group; ask when we reach out."),
+             ])),
+        ],
+        cta=('Plan Your <span class="text-accent">Event</span>', "Choose a package or ask us about a custom date.", "ride-along.html", "See Group Packages"),
+    ),
+    "gift-experience.html": dict(
+        title="Trophy Truck Gift Experience — Brenthel Trophy Truck School Gift Certificate",
+        desc="The ultimate gift for an off-road fan: a 1-Day Fundamentals trophy truck driving course in Johnson Valley, CA ($5,500). Our team schedules the date after purchase.",
+        hero=("Gift Certificates", 'The Ultimate<br><span class="text-accent">Off-Road Gift</span>',
+              "A day behind the wheel of a 525hp trophy truck. For birthdays, holidays, retirements and anyone who already has everything.",
+              "images/photo-273-dust.jpg"),
+        body=[
+            ("How It Works", 'Give the <span class="text-accent">Seat</span>',
+             "Buy online in a minute. After purchase our team reaches out to set the date that works for them.",
+             cards([
+                 ("What it covers", "A 1-Day Fundamentals Arrive &amp; Drive course ($5,500): coached driving in a real trophy truck."),
+                 ("Upgrade later", "They can step up to the 2-Day or 3-Day course when they book their date."),
+                 ("Where", "Our Johnson Valley, CA course. Sessions run 10:00 AM to about 3:00 PM."),
+             ])),
+        ],
+        cta=('Give the <span class="text-accent">Gift</span>', "A 1-Day Fundamentals course, scheduled when they're ready.", GIFT, "Buy a Gift Certificate"),
+    ),
+    "plan-your-trip.html": dict(
+        title="Plan Your Trip — Trophy Truck School near Los Angeles, Las Vegas & Palm Springs",
+        desc="Getting to Brenthel Trophy Truck School in Johnson Valley, CA: drive times from Los Angeles, Palm Springs, San Diego and Las Vegas, where to stay, what to bring and the day's schedule.",
+        hero=("Plan Your Trip", 'Getting to<br><span class="text-accent">Johnson Valley</span>',
+              "Our course is in the high desert at 52837 Pistachio Road, Johnson Valley, CA 92285, home of King of the Hammers.",
+              "assets/shop/buttes-sunset.jpg"),
+        body=[
+            ("Drive Times", 'Closer Than <span class="text-accent">You Think</span>',
+             "Approximate drive times without traffic. Group packages can add a helicopter to and from Palm Springs Airport.",
+             cards([
+                 ("Palm Springs", "About 1 hour 15 minutes. Closest airport; helicopter transfer available for groups."),
+                 ("Los Angeles", "About 2 to 2.5 hours."),
+                 ("San Diego", "About 3 hours."),
+                 ("Las Vegas", "About 3.5 hours."),
+             ])),
+            ("Your Day", 'What to <span class="text-accent">Expect</span>',
+             "Meet at 10:00 AM. Most days finish by 1&ndash;2 PM and no later than 3:00 PM. Check the FAQ for what to bring and what we provide.",
+             cards([
+                 ("Where to stay", "Airbnb homes in Landers / Johnson Valley (10&ndash;20 minutes away), or hotels in Yucca Valley, Joshua Tree, Twentynine Palms and Palm Springs."),
+                 ("Desert weather", "Winter days are cool and nights drop near freezing; summer is hot. Check the forecast the week before."),
+                 ("Questions", 'See the <a href="faq.html" class="text-accent">FAQ</a> or <a href="contact.html" class="text-accent">contact us</a>.'),
+             ])),
+        ],
+        cta=('Pick Your <span class="text-accent">Date</span>', "See the programs and book your seat.", BOOK, "Book Now"),
+    ),
+}
+
+
+def build_pages():
+    tpl = (ROOT / "about.html").read_text(encoding="utf-8")
+    head_end = tpl.index("<!-- PAGE HERO -->")
+    foot = tpl.index('<footer class="footer">')
+    for name, p in PAGES.items():
+        t = tpl[:head_end] + "<!-- PAGE HERO -->" + hero(*p["hero"])
+        for i, (label, title, intro, body) in enumerate(p["body"]):
+            t += section(label, title, intro, body, alt=bool(i % 2))
+        t += cta(*p["cta"]) + "\n" + tpl[foot:]
+        t = re.sub(r"<title>.*?</title>", f"<title>{html.escape(p['title'], quote=False)}</title>", t, count=1, flags=re.S)
+        t = re.sub(r'<meta name="description" content="[^"]*">',
+                   f'<meta name="description" content="{html.escape(p["desc"])}">', t, count=1)
+        t = re.sub(r"\s*<!-- seo:start -->.*?<!-- seo:end -->", "", t, flags=re.S)
+        (ROOT / name).write_text(t, encoding="utf-8")
+        log("page", name)
+
+
+FOOTER_LINKS = ('<li data-extra><a href="trophy-truck-driving-experience.html">Driving Experience</a></li>'
+                '<li data-extra><a href="corporate-team-events.html">Corporate &amp; Groups</a></li>'
+                '<li data-extra><a href="gift-experience.html">Gift Experiences</a></li>'
+                '<li data-extra><a href="plan-your-trip.html">Plan Your Trip</a></li>')
+
+
+def footer_links():
+    for f in ROOT.glob("*.html"):
+        t = f.read_text(encoding="utf-8")
+        n = re.sub(r"<li data-extra>.*?</li>", "", t)
+        n = n.replace('<p class="footer__nav-title">Programs</p>\n        <ul class="footer__nav-list">',
+                      '<p class="footer__nav-title">Programs</p>\n        <ul class="footer__nav-list">' + FOOTER_LINKS, 1)
+        if n != t:
+            f.write_text(n, encoding="utf-8")
+
+
+# ---------------------------------------------------------------- FAQ data
+def faq_schema():
+    f = ROOT / "faq.html"
+    t = f.read_text(encoding="utf-8")
+    t = re.sub(r"\s*<!-- faq-schema:start -->.*?<!-- faq-schema:end -->", "", t, flags=re.S)
+    items = re.findall(r'<button class="faq-question">(.*?)<span class="faq-icon">.*?<div class="faq-answer">(.*?)</div>', t, re.S)
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    qa = [{"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in items]
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
+    block = ('\n  <!-- faq-schema:start -->\n  <script type="application/ld+json">'
+             + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n  <!-- faq-schema:end -->")
+    f.write_text(t.replace("</head>", block + "\n</head>", 1), encoding="utf-8")
+    log("faq schema", len(qa), "questions")
+
+
+# --------------------------------------------------------------- redirects
+REDIRECTS = {
+    "pages/contact": "contact.html", "pages/arrive-drive": "you-drive.html",
+    "pages/meet-the-trucks": "meet-the-trucks.html", "pages/about": "about.html",
+    "pages/faq": "faq.html", "pages/book-now": "options.html", "pages/options": "options.html",
+    "pages/ride-along": "ride-along.html", "pages/arrive-race": "arrive-race.html",
+    "pages/itinerary": "plan-your-trip.html",
+    "products/arrive-drive": "you-drive.html", "products/getting-the-hang-of-it-2-day": "you-drive.html",
+    "products/basic-training-complete-race-ready": "you-drive.html",
+    "products/small-group": "ride-along.html", "products/large-group": "ride-along.html",
+    "products/gift-certificate": "gift-experience.html",
+    "collections/frontpage": "", "collections/all": "options.html", "blogs/news": "",
+}
+
+
+def redirects():
+    for old, new in REDIRECTS.items():
+        target = "/" + new
+        d = ROOT / old
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(
+            '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+            f'<title>Moved</title><link rel="canonical" href="https://brentheltts.com{target}">'
+            f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}">'
+            f'<script>location.replace("{target}"+location.hash)</script></head>'
+            f'<body><a href="{target}">This page has moved.</a></body></html>\n', encoding="utf-8")
+    log("redirects", len(REDIRECTS))
+
+
+if __name__ == "__main__":
+    build_pages()
+    footer_links()
+    faq_schema()
+    redirects()
