@@ -1,0 +1,336 @@
+/* ============================================
+   BRENTHEL TROPHY TRUCK SCHOOL — main.js
+   ============================================ */
+
+/* -- Site config: change links here and every page picks them up -- */
+window.TTS = {
+  // Where every general "Check Availability / Check Dates" button goes (the course picker).
+  // Booking itself happens in the on-site calendar below (data-book) and hands off to Shopify checkout.
+  // When Jonathan's availability page is public it can go here instead:
+  //   'https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y'  (opens in a new tab automatically)
+  availabilityUrl: 'you-drive.html#courses'
+};
+document.querySelectorAll('[data-avail]').forEach(a => {
+  a.href = window.TTS.availabilityUrl;
+  if (/^https?:/.test(window.TTS.availabilityUrl)) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  } else {
+    a.removeAttribute('target');
+    a.removeAttribute('rel');
+  }
+});
+
+/* -- Scroll Progress Bar -- */
+(function () {
+  const bar = document.querySelector('.progress-bar');
+  if (!bar) return;
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+  }, { passive: true });
+})();
+
+/* -- Sticky Nav -- */
+(function () {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  const onScroll = () => {
+    nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* -- Active Nav Link -- */
+(function () {
+  // Works with and without ".html" (local server / Netlify pretty URLs)
+  const page = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+  document.querySelectorAll('.nav__links a').forEach(a => {
+    const href = (a.getAttribute('href') || '').replace(/\.html$/, '');
+    if (href === page) a.classList.add('active');
+  });
+})();
+
+/* -- Mobile Menu -- */
+(function () {
+  const hamburger = document.querySelector('.nav__hamburger');
+  const mobile = document.querySelector('.nav__mobile');
+  const closeBtn = document.querySelector('.nav__mobile-close');
+  if (!hamburger || !mobile) return;
+
+  const open = () => { mobile.classList.add('is-open'); document.body.style.overflow = 'hidden'; };
+  const close = () => { mobile.classList.remove('is-open'); document.body.style.overflow = ''; };
+
+  hamburger.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* -- Hero Parallax + Load -- */
+(function () {
+  const bg = document.querySelector('.hero__bg');
+  if (!bg) return;
+  requestAnimationFrame(() => bg.classList.add('loaded'));
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      bg.style.transform = `scale(1.02) translateY(${y * 0.28}px)`;
+    }
+  }, { passive: true });
+})();
+
+/* -- Hero video: fade in once it actually plays (poster image shows until then) -- */
+(function () {
+  const v = document.querySelector('.hero__video');
+  if (!v) return;
+  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+})();
+
+/* -- Scroll Reveal (IntersectionObserver) -- */
+(function () {
+  const targets = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-children');
+  if (!targets.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach(el => obs.observe(el));
+})();
+
+/* -- Count-Up Stats -- */
+(function () {
+  const nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const dur = 1600;
+      const start = performance.now();
+      const animate = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = prefix + Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  nums.forEach(el => obs.observe(el));
+})();
+
+/* -- FAQ Accordion -- */
+(function () {
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item.is-open').forEach(i => i.classList.remove('is-open'));
+      if (!isOpen) item.classList.add('is-open');
+    });
+  });
+})();
+
+/* -- Program Card 3D Tilt -- */
+(function () {
+  document.querySelectorAll('.program-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * 6;
+      card.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.5s ease';
+      card.style.transform = '';
+      setTimeout(() => { card.style.transition = ''; }, 500);
+    });
+  });
+})();
+
+/* -- Smooth anchor scrolling -- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* -- Brand texture: low-opacity yellow halftone + drifting glow behind dark panels -- */
+(function () {
+  const panels = document.querySelectorAll('section:not(.hero):not(.page-hero):not(.cta-banner), .stats, .avail-band, footer.footer');
+  panels.forEach((el, i) => {
+    if (el.querySelector(':scope > .bg-tex')) return;
+    const t = document.createElement('div');
+    t.className = 'bg-tex bg-tex--' + (i % 2 ? 'r' : 'l');
+    t.setAttribute('aria-hidden', 'true');
+    t.innerHTML = '<span class="bg-tex__glow"></span><span class="bg-tex__stripes"></span>';
+    el.prepend(t);
+    el.classList.add('has-tex');
+  });
+})();
+
+/* -- Booking calendar (stays on this site; hands off to Shopify checkout) --
+   Any element with data-book="1d|2d|3d|small|large" opens it. Continue goes to a Shopify
+   cart permalink with the course in the cart and the booking saved as order attributes:
+   Start date / Course / Dates (what the staff email + Jonathan's Hub read). */
+(function () {
+  const STORE = 'https://brentheltts.com';
+  const COURSES = {
+    '1d':    { name: 'Fundamentals - 1 Day',            days: 1, variant: 45647580823766, price: 5500 },
+    '2d':    { name: 'Getting the Hang of It - 2 Day',  days: 2, variant: 45775844475094, price: 10000 },
+    '3d':    { name: 'Race Ready - 3 Day',              days: 3, variant: 45775847686358, price: 14000 },
+    'small': { name: 'Small Group',                      days: 1, variant: 47007964430550, price: 15000, heli: [47007964266710, 16500] },
+    'large': { name: 'Large Group',                      days: 1, variant: 47007965053142, price: 30000, heli: [47007965085910, 31500] }
+  };
+  const LEAD_DAYS = 3;                       // earliest start = today + 3 days
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOW = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+  const money = n => '$' + n.toLocaleString('en-US');
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const nice = d => MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear();
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const weekend = d => d.getDay() === 0 || d.getDay() === 6;
+
+  if (!document.querySelector('[data-book], [data-avail]')) return;
+
+  const el = document.createElement('div');
+  el.className = 'bk';
+  el.hidden = true;
+  el.innerHTML = `
+    <div class="bk__scrim" data-bk-close></div>
+    <div class="bk__panel" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+      <button class="bk__x" type="button" aria-label="Close" data-bk-close>&times;</button>
+      <div class="bk__side">
+        <div class="bk__eyebrow">Book your seat</div>
+        <h3 class="bk__title" id="bkTitle"></h3>
+        <div class="bk__price" id="bkPrice"></div>
+        <ol class="bk__steps"><li>Pick a start date</li><li>Continue to secure Shopify checkout</li><li>Our team confirms your days</li></ol>
+        <p class="bk__fine">Courses run on weekdays in Johnson Valley, CA. Multi-day courses run on back-to-back days.</p>
+      </div>
+      <div class="bk__main">
+        <div class="bk__tabs" id="bkTabs" role="tablist" aria-label="Course">
+          <button type="button" role="tab" data-bk-course="1d">1 Day</button>
+          <button type="button" role="tab" data-bk-course="2d">2 Days</button>
+          <button type="button" role="tab" data-bk-course="3d">3 Days</button>
+        </div>
+        <div class="bk__cal-head">
+          <button type="button" class="bk__nav" data-bk-prev aria-label="Previous month">&lsaquo;</button>
+          <div class="bk__month" id="bkMonth"></div>
+          <button type="button" class="bk__nav" data-bk-next aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="bk__dow">${DOW.map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="bk__grid" id="bkGrid"></div>
+        <div class="bk__sum" id="bkSum">Pick a start date to see your days.</div>
+        <a class="btn btn--avail btn--lg bk__go is-off" id="bkGo" href="#" aria-disabled="true">Continue to checkout</a>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+
+  let course, variant, total, start = null, view;
+  const $ = id => document.getElementById(id);
+
+  function datesFor(s) { return Array.from({ length: course.days }, (_, i) => addDays(s, i)); }
+  function bookable(d) {
+    const min = addDays(new Date(new Date().toDateString()), LEAD_DAYS);
+    if (d < min) return false;
+    return datesFor(d).every(x => !weekend(x));
+  }
+
+  function render() {
+    $('bkMonth').textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+    const first = new Date(view.getFullYear(), view.getMonth(), 1);
+    const lead = (first.getDay() + 6) % 7;
+    const daysIn = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    const picked = start ? datesFor(start).map(iso) : [];
+    let html = '';
+    for (let i = 0; i < lead; i++) html += '<span></span>';
+    for (let n = 1; n <= daysIn; n++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), n);
+      const ok = bookable(d), k = iso(d);
+      const cls = ['bk__day', ok ? '' : 'is-off', picked.includes(k) ? 'is-on' : '', picked[0] === k ? 'is-start' : ''].join(' ');
+      html += `<button type="button" class="${cls}" data-d="${k}" ${ok ? '' : 'disabled'}>${n}</button>`;
+    }
+    $('bkGrid').innerHTML = html;
+    const go = $('bkGo');
+    if (start) {
+      const ds = datesFor(start);
+      const datesTxt = ds.length > 1 ? nice(ds[0]) + ' – ' + nice(ds[ds.length - 1]) : nice(ds[0]);
+      $('bkSum').innerHTML = `<b>${course.name}</b><br>${datesTxt} · ${course.days} day${course.days > 1 ? 's' : ''} · ${money(total)}`;
+      const q = new URLSearchParams();
+      q.set('attributes[Start date]', iso(ds[0]));
+      q.set('attributes[Course]', course.name + (variant !== course.variant ? ' + Helicopter' : ''));
+      q.set('attributes[Dates]', ds.map(iso).join(', '));
+      q.set('attributes[Booked via]', 'brenthel-tts website');
+      go.href = `${STORE}/cart/${variant}:1?${q.toString()}`;
+      go.classList.remove('is-off');
+      go.removeAttribute('aria-disabled');
+    } else {
+      $('bkSum').textContent = 'Pick a start date to see your days.';
+      go.href = '#';
+      go.classList.add('is-off');
+      go.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function open(key, heli) {
+    course = COURSES[key];
+    if (!course) return;
+    const tabs = $('bkTabs');
+    tabs.hidden = !/^[123]d$/.test(key);
+    tabs.querySelectorAll('[data-bk-course]').forEach(b => {
+      const on = b.dataset.bkCourse === key;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on);
+    });
+    variant = heli && course.heli ? course.heli[0] : course.variant;
+    total = heli && course.heli ? course.heli[1] : course.price;
+    start = null;
+    let d = addDays(new Date(new Date().toDateString()), LEAD_DAYS);
+    while (!bookable(d)) d = addDays(d, 1);
+    view = new Date(d.getFullYear(), d.getMonth(), 1);
+    $('bkTitle').textContent = course.name + (heli && course.heli ? ' + Helicopter' : '');
+    $('bkPrice').textContent = money(total);
+    el.hidden = false;
+    document.documentElement.classList.add('bk-open');
+    render();
+    el.querySelector('.bk__x').focus();
+  }
+  function close() { el.hidden = true; document.documentElement.classList.remove('bk-open'); }
+
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-bk-close]')) return close();
+    const tab = e.target.closest('[data-bk-course]');
+    if (tab) return open(tab.dataset.bkCourse);
+    if (e.target.closest('[data-bk-prev]')) { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); return render(); }
+    if (e.target.closest('[data-bk-next]')) { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); return render(); }
+    const day = e.target.closest('.bk__day');
+    if (day && !day.disabled) { const [y, m, d] = day.dataset.d.split('-').map(Number); start = new Date(y, m - 1, d); return render(); }
+    const go = e.target.closest('#bkGo');
+    if (go && go.classList.contains('is-off')) e.preventDefault();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) close(); });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-book]');
+    if (t) { e.preventDefault(); return open(t.dataset.book, t.dataset.heli === 'yes'); }
+    // "Check Availability / Check Dates" buttons open the same calendar (pick 1, 2 or 3 days at the top).
+    // Only while availabilityUrl points on-site; an external availability page keeps its normal link.
+    const a = e.target.closest('[data-avail]');
+    if (a && !/^https?:/.test(window.TTS.availabilityUrl)) { e.preventDefault(); open('1d'); }
+  });
+  window.TTS.openBooking = open;
+})();

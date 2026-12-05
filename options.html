@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Experience — Brenthel Trophy Truck School</title>
+  <meta name="description" content="Choose your Brenthel Trophy Truck School program — Ride Along, Arrive & Drive, or Arrive & Race. Book directly through our Shopify store.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    /* Options page specific */
+    .options-hero {
+      position: relative;
+      background: linear-gradient(to bottom, rgba(8,8,8,.75), rgba(8,8,8,.92)), url('images/photo-koh-2026.jpg') center 40%/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+      padding: 8rem 0 5rem;
+      text-align: center;
+      margin-top: 64px;
+    }
+    .options-hero__label { justify-content: center; margin-bottom: 1rem; }
+    .options-hero__title { font-size: clamp(3rem,6.5vw,5.6rem); font-style: italic; font-weight: 900; font-family: var(--font-display); line-height: 1.05; margin-bottom: 1rem; }
+    .options-hero__sub { color: #d0d0d0; font-size: 1.15rem; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+    /* Program option cards */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      margin: 4rem 0 0;
+    }
+    .option-card {
+      background: var(--bg-card);
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: background 0.25s;
+    }
+    .option-card:hover { background: var(--surface); }
+    .option-card__num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: .25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .option-card__img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 2rem;
+    }
+    .option-card__title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: .75rem;
+    }
+    .option-card__desc {
+      color: var(--text-2);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+    .option-card__cta { margin-top: auto; }
+
+    /* Drive sub-options */
+    .drive-options {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .drive-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color .2s, background .2s;
+      text-decoration: none;
+    }
+    .drive-option:hover {
+      border-color: var(--accent);
+      background: var(--bg-alt);
+    }
+    .drive-option__left { display: flex; flex-direction: column; gap: .2rem; }
+    .drive-option__days {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: .2em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .drive-option__name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+    .drive-option__arrow { color: var(--accent); font-size: 1rem; }
+    .drive-option__price { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; color: var(--accent); display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
+
+    /* Gift card strip */
+    .gift-strip {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 0;
+      margin: 4rem 0 0;
+    }
+    .gift-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .gift-strip__text h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: .35rem;
+    }
+    .gift-strip__text p { color: var(--text-2); font-size: .9rem; }
+
+    /* Contact strip */
+    .contact-strip {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      text-align: center;
+    }
+    .contact-strip p { color: var(--text-2); font-size: .9rem; margin-bottom: .5rem; }
+    .contact-strip a { color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .options-hero { padding: 4rem 0 3rem; }
+      .option-card { padding: 2.5rem 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a class='nav__logo' href='index.html'>
+        <img src="images/logo.png" alt="Brenthel Trophy Truck School">
+      </a>
+      <ul class="nav__links">
+        <li><a href='index.html'>Home</a></li>
+        <li><a href='ride-along.html'>Ride Along</a></li>
+        <li><a href='you-drive.html'>You Drive</a></li>
+        <li><a href='arrive-race.html'>You Race</a></li>
+        <li><a href='wins.html'>Wins</a></li>
+        <li><a href='meet-the-trucks.html'>Meet the Trucks</a></li>
+        <li><a href='faq.html'>FAQ</a></li>
+        <li><a href='about.html'>About</a></li>
+        <li><a href='contact.html'>Contact</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a href="https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y" data-avail target="_blank" rel="noopener" class="nav__avail">Check Dates</a>
+        <a href="https://brentheltts.com/products/gift-certificate" target="_blank" class="nav__gift">Gift Cards</a>
+        <button class="nav__hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile">
+  <button class="nav__mobile-close">✕</button>
+  <a href='index.html'>Home</a>
+  <a href='ride-along.html'>Ride Along</a>
+  <a href='you-drive.html'>You Drive</a>
+  <a href='arrive-race.html'>You Race</a>
+  <a href='wins.html'>Wins</a>
+  <a href='meet-the-trucks.html'>Meet the Trucks</a>
+  <a href='faq.html'>FAQ</a>
+  <a href='about.html'>About</a>
+  <a href='contact.html'>Contact</a>
+  <a href="https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y" data-avail target="_blank" rel="noopener" style="color:var(--accent)">Check Availability</a>
+  <a href="https://brentheltts.com/products/gift-certificate" target="_blank" style="color:var(--accent)">Gift Cards</a>
+</div>
+
+<!-- HERO -->
+<div class="options-hero">
+  <div class="container">
+    <div class="section-label options-hero__label">Now Open for Bookings — Johnson Valley, CA</div>
+    <h1 class="options-hero__title">Choose Your<br><span class="text-accent">Experience</span></h1>
+    <p class="options-hero__sub">Three programs. One championship-winning trophy truck. Select your level and book directly — we handle everything else.</p>
+  </div>
+</div>
+
+<!-- CHECK AVAILABILITY -->
+<div class="avail-band">
+  <div class="container">
+    <div class="avail-band__inner">
+      <div class="avail-band__icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h2M14 14h2M8 18h2"/></svg>
+      </div>
+      <div>
+        <div class="avail-band__label">Arrive &amp; Drive — Live Calendar</div>
+        <div class="avail-band__title">Driving? <span class="text-accent">Check Open Dates First</span></div>
+        <p class="avail-band__text">See open dates for 1, 2 and 3 day courses, then book in one step.</p>
+      </div>
+      <a href="https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y" data-avail target="_blank" rel="noopener" class="btn btn--avail btn--lg">
+        Check Availability
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- OPTIONS GRID -->
+<section style="background:var(--bg);padding-bottom:0;">
+  <div class="container">
+    <div class="options-grid stagger-children">
+
+      <!-- 01 RIDE ALONG -->
+      <div class="option-card reveal">
+        <div class="option-card__num">01 &nbsp;/&nbsp; Experience</div>
+        <img src="images/photo-6123-jump.jpg" alt="Ride Along" class="option-card__img">
+        <h2 class="option-card__title">TT Ride Along<br><span class="text-accent">Experience</span></h2>
+        <p class="option-card__desc">Perfect for groups. Show up and strap in as a passenger alongside a professional off-road racing driver. Feel the power, speed, and thrill of a real trophy truck through rugged Johnson Valley desert terrain. No experience needed — just hold on.</p>
+        <div class="drive-options">
+          <a class='drive-option' href='ride-along.html#book'>
+            <div class="drive-option__left">
+              <span class="drive-option__days">Up to 20 People</span>
+              <span class="drive-option__name">Small Group</span>
+            </div>
+            <span class="drive-option__price">$15,000 <span class="drive-option__arrow">→</span></span>
+          </a>
+          <a class='drive-option' href='ride-along%3Fpkg=large.html#book'>
+            <div class="drive-option__left">
+              <span class="drive-option__days">20–40 People</span>
+              <span class="drive-option__name">Large Group</span>
+            </div>
+            <span class="drive-option__price">$30,000 <span class="drive-option__arrow">→</span></span>
+          </a>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:.16em;color:var(--text-3);text-transform:uppercase;font-stretch:115%;font-weight:600;">Helicopter to/from Palm Springs +$1,500</div>
+        </div>
+        <div class="option-card__cta">
+          <a class='btn btn--outline' href='ride-along.html' style='text-align:center;justify-content:center;font-size:.82rem;width:100%;'>View Program Details</a>
+        </div>
+      </div>
+
+      <!-- 02 ARRIVE & DRIVE -->
+      <div class="option-card reveal">
+        <div class="option-card__num">02 &nbsp;/&nbsp; Training</div>
+        <img src="images/photo-273-dust.jpg" alt="Arrive & Drive" class="option-card__img">
+        <h2 class="option-card__title">Arrive &amp;<br><span class="text-accent">Drive</span></h2>
+        <p class="option-card__desc">Show up, gear up, and get behind the wheel of a 525hp 6100 Trophy Truck. Learn the basics of off-road driving with expert instruction from championship-winning coaches. Choose the program that fits your goals — from a one-day intro to a full three-day race-ready experience.</p>
+        <div class="drive-options">
+          <a href="https://brentheltts.com/cart/45647580823766:1" data-book="1d" class="drive-option">
+            <div class="drive-option__left">
+              <span class="drive-option__days">1-Day Course</span>
+              <span class="drive-option__name">Fundamentals</span>
+            </div>
+            <span class="drive-option__price">$5,500 <span class="drive-option__arrow">→</span></span>
+          </a>
+          <a href="https://brentheltts.com/cart/45775844475094:1" data-book="2d" class="drive-option">
+            <div class="drive-option__left">
+              <span class="drive-option__days">2-Day Course</span>
+              <span class="drive-option__name">Getting the Hang of It</span>
+            </div>
+            <span class="drive-option__price">$10,000 <span class="drive-option__arrow">→</span></span>
+          </a>
+          <a href="https://brentheltts.com/cart/45775847686358:1" data-book="3d" class="drive-option">
+            <div class="drive-option__left">
+              <span class="drive-option__days">3-Day Course</span>
+              <span class="drive-option__name">Race Ready</span>
+            </div>
+            <span class="drive-option__price">$14,000 <span class="drive-option__arrow">→</span></span>
+          </a>
+        </div>
+        <div class="option-card__cta" style="display:flex;flex-direction:column;gap:.75rem;">
+          <a href="https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y" data-avail target="_blank" rel="noopener" class="btn btn--primary btn--lg" style="text-align:center;justify-content:center;">
+            Check Availability
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class='btn btn--outline' href='you-drive.html' style='text-align:center;justify-content:center;font-size:.82rem;'>View Program Details</a>
+        </div>
+      </div>
+
+      <!-- 03 ARRIVE & RACE -->
+      <div class="option-card reveal">
+        <div class="option-card__num">03 &nbsp;/&nbsp; Competition</div>
+        <img src="img-race2.jpg" alt="Arrive & Race" class="option-card__img">
+        <h2 class="option-card__title">Arrive &amp;<br><span class="text-accent">Race</span></h2>
+        <p class="option-card__desc">Step into the driver's seat of a real off-road competition. Our race program is an extension of our personal racing legacy — not just a rental service. Rent championship-proven hardware, backed by our full professional crew from pre-race prep to the finish line.</p>
+        <div style="margin-bottom:1.5rem;padding:1.25rem;background:var(--surface);border:1px solid var(--border);">
+          <div style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:.2em;color:var(--text-3);text-transform:uppercase;margin-bottom:.6rem;font-stretch:115%;font-weight:600;">Vehicle Options</div>
+          <div style="display:flex;gap:1.5rem;">
+            <div>
+              <div style="font-family:var(--font-display);font-size:.95rem;font-weight:800;font-style:italic;">Trophy Truck</div>
+              <div style="color:var(--text-2);font-size:.8rem;">Full unlimited class</div>
+            </div>
+            <div style="border-left:1px solid var(--border);padding-left:1.5rem;">
+              <div style="font-family:var(--font-display);font-size:.95rem;font-weight:800;font-style:italic;">6100 Spec</div>
+              <div style="color:var(--text-2);font-size:.8rem;">Under 5,000 lbs</div>
+            </div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:.16em;color:var(--text-3);text-transform:uppercase;margin-top:.9rem;font-stretch:115%;font-weight:600;">Pricing quoted per race</div>
+        </div>
+        <div class="option-card__cta" style="display:flex;flex-direction:column;gap:.75rem;">
+          <a class='btn btn--primary btn--lg' href='arrive-race.html#inquire' style='text-align:center;justify-content:center;'>
+            Inquire Now
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class='btn btn--outline' href='arrive-race.html' style='text-align:center;justify-content:center;font-size:.82rem;'>View Program Details</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GIFT CARDS -->
+<div class="gift-strip">
+  <div class="container">
+    <div class="gift-strip__inner">
+      <div class="gift-strip__text">
+        <h3>Give the <span class="text-accent">Ultimate Gift</span></h3>
+        <p>A 1-Day Fundamentals course as a gift ($5,500). After purchase our team reaches out to set the date.</p>
+      </div>
+      <a href="https://brentheltts.com/products/gift-certificate" target="_blank" class="btn btn--outline-accent btn--lg">
+        Buy a Gift Card
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="container">
+    <p>Questions about which program is right for you?</p>
+    <a href="tel:9495668555">(949) 566-8555</a>
+    <span style="color:var(--border);margin:0 .75rem;">·</span>
+    <a href="mailto:info@brenthel.com" style="color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:1.1rem;text-decoration:none;">info@brenthel.com</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <img src="images/logo.png" alt="Brenthel Trophy Truck School" class="footer__logo">
+        <p class="footer__tagline">The ultimate arrive and drive trophy truck experience. Johnson Valley, California.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/brenthelindustries/?hl=en" target="_blank" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@brenthelindustries27" target="_blank" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 1.96C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__nav-title">Programs</p>
+        <ul class="footer__nav-list">
+          <li><a href='ride-along.html'>Ride Along</a></li>
+          <li><a href='you-drive.html'>You Drive</a></li>
+          <li><a href='arrive-race.html'>You Race</a></li>
+          <li><a href="https://claude.ai/artifact/9mYnXYcbVgQaBd3WgMjt6Y" data-avail target="_blank" rel="noopener">Check Availability</a></li>
+          <li><a href="https://brentheltts.com/products/gift-certificate" target="_blank">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__nav-title">Company</p>
+        <ul class="footer__nav-list">
+          <li><a href='about.html'>About</a></li>
+          <li><a href='meet-the-trucks.html'>Meet the Trucks</a></li>
+          <li><a href='wins.html'>Race Results</a></li>
+          <li><a href='faq.html'>FAQ</a></li>
+          <li><a href='contact.html'>Contact</a></li>
+          <li><a href="https://brenthelsnow.com/" target="_blank">Brenthel Snow</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2026 Brenthel Trophy Truck School. All Rights Reserved.</p>
+      <p class="footer__addr">2050 Trumble Rd, Perris, CA 92571 &nbsp;·&nbsp; <a href="tel:9495668555">(949) 566-8555</a> &nbsp;·&nbsp; <a href="mailto:info@brenthel.com">info@brenthel.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
