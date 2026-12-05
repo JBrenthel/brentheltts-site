@@ -138,7 +138,8 @@
     }
 
     var a = e.target.closest('a[href*="/cart/"]');
-    if (a && !a.classList.contains('is-off') && a.getAttribute('aria-disabled') !== 'true') {
+    // data-book links only open the calendar (main.js cancels the click), so they are not a checkout.
+    if (a && !a.hasAttribute('data-book') && !a.classList.contains('is-off') && a.getAttribute('aria-disabled') !== 'true') {
       track('InitiateCheckout', cartData(a.href));
       a.href = decorateCheckoutUrl(a.href);
     }
