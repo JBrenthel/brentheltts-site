@@ -59,6 +59,32 @@ def shrink_image(path):
     log("resized", path.name, path.stat().st_size // 1024, "KB")
 
 
+def optimize_all_images():
+    """Shrink photos over 250 KB once (max 1600 px, quality 76).
+    tools/optimized.json remembers what was done so photos are never re-compressed."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    manifest_path = ROOT / "tools" / "optimized.json"
+    done = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    for path in list(ROOT.glob("*.jpg")) + list(ROOT.glob("images/*")) + list(ROOT.glob("assets/shop/*")):
+        rel = str(path.relative_to(ROOT))
+        size = path.stat().st_size
+        if path.suffix.lower() not in (".jpg", ".jpeg", ".webp") or size < 250_000 or done.get(rel) == size:
+            continue
+        with Image.open(path) as im:
+            im.thumbnail((1600, 1600))
+            im = im.convert("RGB")
+            if path.suffix.lower() == ".webp":
+                im.save(path, "WEBP", quality=76, method=6)
+            else:
+                im.save(path, "JPEG", quality=76, optimize=True, progressive=True)
+        done[rel] = path.stat().st_size
+        log("optimized", rel, size // 1024, "->", done[rel] // 1024, "KB")
+    manifest_path.write_text(json.dumps(done, indent=1, sort_keys=True))
+
+
 def import_assets():
     names, video_url = set(), None
     for f in TEXT_FILES:
@@ -188,4 +214,6 @@ if __name__ == "__main__":
     if DOWNLOAD:
         import_assets()
     rewrite_refs()
+    if DOWNLOAD:
+        optimize_all_images()
     seo()
