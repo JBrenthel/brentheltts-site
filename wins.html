@@ -9,6 +9,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="logo.png" type="image/png">
+
+  <!-- seo:start -->
+  <link rel="canonical" href="https://brentheltts.com/wins.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brenthel Trophy Truck School">
+  <meta property="og:title" content="Wins &amp; Race Results — Brenthel Trophy Truck School">
+  <meta property="og:description" content="Every Brenthel win and podium since 2012: 10 championships, 48 class wins, 104 podiums and 5 overall wins across SCORE, Best in the Desert, Mint 400, Legacy and more.">
+  <meta property="og:url" content="https://brentheltts.com/wins.html">
+  <meta property="og:image" content="https://brentheltts.com/img-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brentheltts.com/img-hero.jpg">
+  <!-- seo:end -->
 </head>
 <body>
 
@@ -143,7 +155,7 @@
 
 <!-- PHOTO STRIP -->
 <div class="rgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);">
-  <img src="https://brentheltts.com/cdn/shop/files/029A7687.jpg?width=900" alt="Brenthel trophy truck in Johnson Valley" style="width:100%;height:300px;object-fit:cover;display:block;">
+  <img src="assets/shop/029A7687.jpg" alt="Brenthel trophy truck in Johnson Valley" style="width:100%;height:300px;object-fit:cover;display:block;">
   <img src="images/photo-koh-2026.jpg" alt="Brenthel trophy truck on the 2026 KOH Desert Challenge stage" style="width:100%;height:300px;object-fit:cover;display:block;">
   <img src="images/photo-6123-jump.jpg" alt="Brenthel 6100 truck #6123 airborne" style="width:100%;height:300px;object-fit:cover;display:block;">
 </div>
@@ -173,7 +185,7 @@
 <!-- CTA -->
 <section style="position:relative;overflow:hidden;background:var(--bg-alt);border-top:1px solid var(--border);">
   <div class="rgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
-    <div style="min-height:420px;background:url('https://brentheltts.com/cdn/shop/files/unnamed.jpg?width=1200') center/cover no-repeat;" role="img" aria-label="Brenthel trophy truck at speed in the desert"></div>
+    <div style="min-height:420px;background:url('assets/shop/unnamed.jpg') center/cover no-repeat;" role="img" aria-label="Brenthel trophy truck at speed in the desert"></div>
     <div class="reveal" style="padding:5rem clamp(1.5rem,5vw,5rem);display:flex;flex-direction:column;justify-content:center;">
       <div class="section-label">Your Turn</div>
       <h2 class="section-title" style="font-size:clamp(2rem,4vw,3.4rem);">Drive The Trucks<br><span class="text-accent">Behind The Record.</span></h2>
@@ -313,7 +325,7 @@ const RESULTS = [
   const isOverall = r => /1st overall/i.test(r[5]);
 
   // Overall-win feature cards
-  const photos = ['https://brentheltts.com/cdn/shop/files/HL7A0865.jpg?width=900', 'img-race2.jpg', 'images/photo-mint400-2022.jpg', 'img-race4.jpg', 'img-truck.jpg'];
+  const photos = ['assets/shop/HL7A0865.jpg', 'img-race2.jpg', 'images/photo-mint400-2022.jpg', 'img-race4.jpg', 'img-truck.jpg'];
   document.getElementById('winsFeature').innerHTML = RESULTS.filter(isOverall).map((r, i) => `
     <article class="wins-card">
       <div class="wins-card__img" style="background-image:url('${photos[i % photos.length]}')"></div>
