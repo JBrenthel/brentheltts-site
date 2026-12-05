@@ -237,7 +237,8 @@ REDIRECTS = {
     "products/basic-training-complete-race-ready": "you-drive.html",
     "products/small-group": "ride-along.html", "products/large-group": "ride-along.html",
     "products/gift-certificate": "gift-experience.html",
-    "collections/frontpage": "", "collections/all": "options.html", "blogs/news": "",
+    "collections/frontpage": "", "collections/all": "options.html", "collections": "options.html",
+    "blogs/news": "", "search": "",
 }
 
 
