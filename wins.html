@@ -197,6 +197,7 @@
    2014 BAP (event?) · 7200 · Jon Lee · 1st
    2014 BITD Henderson 250 · 7200 · (driver?) · 3rd */
 const RESULTS = [
+  [2026, "SCORE Baja 1000", "Trophy Truck Spec", "Apdaly Lopez / Jonathan Brenthel / Jordan Brenthel", 3, ""],
   [2026, "King of the Hammers", "Trophy Truck Spec", "Grabowski", 2, ""],
   [2026, "SCORE Baja 400", "Trophy Truck Spec", "Apdaly Lopez", 1, ""],
   [2026, "SCORE Baja 400", "Trophy Truck Spec", "Mike Marsal", 2, ""],
@@ -315,7 +316,7 @@ const RESULTS = [
   const photos = ['https://brentheltts.com/cdn/shop/files/HL7A0865.jpg?width=900', 'img-race2.jpg', 'images/photo-mint400-2022.jpg', 'img-race4.jpg', 'img-truck.jpg'];
   document.getElementById('winsFeature').innerHTML = RESULTS.filter(isOverall).map((r, i) => `
     <article class="wins-card">
-      <div class="wins-card__img" style="background-image:url('https://brenthel-tts-test.netlify.app/${photos[i % photos.length]}')"></div>
+      <div class="wins-card__img" style="background-image:url('${photos[i % photos.length]}')"></div>
       <div class="wins-card__body">
         <div class="wins-card__tag">1st Overall · ${r[0]}</div>
         <h3 class="wins-card__race">${esc(r[1])}</h3>
