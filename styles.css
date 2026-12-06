@@ -2437,3 +2437,6 @@ footer .bg-tex__stripes, .stats .bg-tex__stripes, .avail-band .bg-tex__stripes {
 
 .legal{max-width:820px}.legal h2{font-size:1.4rem;margin:2.2rem 0 .8rem;text-transform:uppercase;font-style:italic}.legal p,.legal li{color:var(--text-2,rgba(255,255,255,.75));line-height:1.75}.legal ul{padding-left:1.2rem;margin:.6rem 0 1rem}.legal li{margin:.35rem 0}.legal a{color:var(--accent)}
 .footer__legal{font-size:.8rem;color:rgba(255,255,255,.5)}.footer__legal a{color:inherit;text-decoration:underline}
+
+.bk__policy{margin:.35rem 0 .7rem;font-size:.78rem;color:rgba(255,255,255,.65)}
+.bk__policy a{color:var(--accent)}

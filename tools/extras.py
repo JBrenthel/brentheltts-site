@@ -184,6 +184,15 @@ PAGES = {
         body=[("Privacy", "Our Privacy Policy", "", (ROOT / "tools" / "privacy_body.html").read_text(encoding="utf-8"))],
         cta=('Questions? <span class="text-accent">Ask Us</span>', "Email info@brenthel.com or use the contact form.", "contact.html", "Contact Us"),
     ),
+    "cancellation-policy.html": dict(
+        title="Cancellation & Reschedule Policy — Brenthel Trophy Truck School",
+        desc="No refunds. Reschedule at least 7 days before your start date and the full amount becomes a credit toward a new date.",
+        hero=("Legal", 'Cancellation &amp; <span class="text-accent">Reschedule</span>',
+              "No refunds. Give us 7 days' notice and your full payment becomes a credit for a new date.",
+              "assets/shop/buttes-sunset.jpg"),
+        body=[("Policy", "Cancellation &amp; Reschedule Policy", "", (ROOT / "tools" / "cancellation_body.html").read_text(encoding="utf-8"))],
+        cta=('Ready to <span class="text-accent">Book?</span>', "Pick your days and lock in a truck.", BOOK, "Book Now"),
+    ),
 }
 
 
@@ -211,7 +220,8 @@ FOOTER_LINKS = ('<li data-extra><a href="trophy-truck-driving-experience.html">D
 
 
 LEGAL = ('<p class="footer__legal" data-extra-legal><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; '
-         '<a href="privacy.html#choices">Your Privacy Choices</a></p>')
+         '<a href="privacy.html#choices">Your Privacy Choices</a> &nbsp;·&nbsp; '
+         '<a href="cancellation-policy.html">Cancellation &amp; Reschedule Policy</a></p>')
 
 
 def footer_links():
@@ -283,6 +293,7 @@ REDIRECTS = {
     "pages/ride-along": "ride-along.html", "pages/arrive-race": "arrive-race.html",
     "pages/itinerary": "plan-your-trip.html",
     "policies/privacy-policy": "privacy.html", "pages/data-sharing-opt-out": "privacy.html#choices",
+    "policies/refund-policy": "cancellation-policy.html", "policies/terms-of-service": "cancellation-policy.html",
     "products/arrive-drive": "you-drive.html", "products/getting-the-hang-of-it-2-day": "you-drive.html",
     "products/basic-training-complete-race-ready": "you-drive.html",
     "products/small-group": "ride-along.html", "products/large-group": "ride-along.html",
