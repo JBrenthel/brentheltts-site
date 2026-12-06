@@ -252,7 +252,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         <div class="bk__sum" id="bkSum">Pick a start date to see your days.</div>
         <label class="bk__addon" id="bkHeliWrap"><input type="checkbox" id="bkHeli"> <span><b>Add the helicopter for the day · +$4,000</b> Aerial video of your runs included.<em id="bkHeliNote"></em></span></label>
         <p class="bk__seats">Only 4 trucks run each day.</p>
-        <p class="bk__policy">No refunds. Reschedule 7+ days out for full credit. <a href="/cancellation-policy.html" target="_blank" rel="noopener">Policy</a></p>
+        <p class="bk__policy">No refunds. Reschedule 7+ days out for full credit (good 12 months). <a href="/cancellation-policy.html" target="_blank" rel="noopener">Policy</a></p>
         <a class="btn btn--avail btn--lg bk__go is-off" id="bkGo" href="#" aria-disabled="true">Continue to checkout</a>
       </div>
     </div>`;
