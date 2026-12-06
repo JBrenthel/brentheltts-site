@@ -1697,7 +1697,8 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 .partners__logos { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
-.partners__logos img { height: 34px; width: auto; opacity: 0.55; transition: opacity 0.2s; }
+.partners__logos img { height: 30px; width: auto; max-width: 170px; object-fit: contain; opacity: 0.85; transition: opacity 0.2s; }
+.partners__logos img[src*="4-trim"] { height: 36px; }
 .partners__logos img:hover { opacity: 1; }
 
 /* Lodging / airport table */
