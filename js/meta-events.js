@@ -166,3 +166,21 @@
 
   window.brenthelMeta = { track: track, decorateCheckoutUrl: decorateCheckoutUrl, tracking: tracking };
 })();
+
+/* ---- Google Ads lead conversion (enhanced conversions) ----
+   Call after the Hub saves a lead:  brenthelGoogleLead({ email, phone, value, eventId })
+   Uses the same eventId as the Meta Lead so the Hub, Meta and Google all match. */
+(function () {
+  var SEND_TO = 'AW-744962714/ZoL9CNGBjsYdEJr1nOMC';
+  window.brenthelGoogleLead = function (d) {
+    d = d || {};
+    if (typeof window.gtag !== 'function') return;
+    var ud = {};
+    if (d.email) ud.email = String(d.email).trim().toLowerCase();
+    if (d.phone) { var p = String(d.phone).replace(/\D/g, ''); if (p.length === 10) p = '1' + p; if (p) ud.phone_number = '+' + p; }
+    if (ud.email || ud.phone_number) gtag('set', 'user_data', ud);
+    var ev = { send_to: SEND_TO, currency: 'USD', value: d.value || 1 };
+    if (d.eventId) ev.transaction_id = d.eventId;
+    gtag('event', 'conversion', ev);
+  };
+})();

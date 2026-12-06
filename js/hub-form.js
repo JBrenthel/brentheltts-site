@@ -3,7 +3,7 @@
    Any <form data-hub-lead> on the page posts to the Hub lead intake, which saves the lead
    (Clients → Requests & Reports), emails info@brenthel.com and sends Meta "Lead".
    The page then sends the browser copy of Lead with the Hub's event ID (counted once),
-   plus the Google Ads conversion the old portal form sent.
+   plus the Google Ads lead conversion (AW-744962714) with the same ID.
    If the Hub can't be reached, the visitor's email app opens with the message so nothing is lost.
    ============================================================ */
 (function () {
@@ -33,7 +33,7 @@
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || ('Hub ' + r.status)); return j; }); })
         .then(function (res) {
           if (res.eventId && window.brenthelMeta) window.brenthelMeta.track('Lead', { content_name: lead.program || 'Contact form' }, { eventId: res.eventId, browserOnly: true });
-          if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-18133473036/_iwSCM3a078cEIyu28ZD', transaction_id: res.eventId || '' });
+          if (res.eventId && window.brenthelGoogleLead) window.brenthelGoogleLead({ email: lead.email, phone: lead.phone, eventId: res.eventId });
           f.reset();
           say('Thanks, ' + clean(lead.name.split(' ')[0]) + '! We got your message and will reach out shortly.', true);
         })
