@@ -175,6 +175,15 @@ PAGES = {
         ],
         cta=('Pick Your <span class="text-accent">Date</span>', "See the programs and book your seat.", BOOK, "Book Now"),
     ),
+    "privacy.html": dict(
+        title="Privacy Policy — Brenthel Trophy Truck School",
+        desc="How Brenthel Trophy Truck School (Brenthel Industries) collects, uses and protects your information, and your privacy choices.",
+        hero=("Legal", 'Privacy <span class="text-accent">Policy</span>',
+              "How we collect, use and protect your information, and the choices you have.",
+              "assets/shop/buttes-sunset.jpg"),
+        body=[("Privacy", "Our Privacy Policy", "", (ROOT / "tools" / "privacy_body.html").read_text(encoding="utf-8"))],
+        cta=('Questions? <span class="text-accent">Ask Us</span>', "Email info@brenthel.com or use the contact form.", "contact.html", "Contact Us"),
+    ),
 }
 
 
@@ -201,10 +210,16 @@ FOOTER_LINKS = ('<li data-extra><a href="trophy-truck-driving-experience.html">D
                 '<li data-extra><a href="plan-your-trip.html">Plan Your Trip</a></li>')
 
 
+LEGAL = ('<p class="footer__legal" data-extra-legal><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; '
+         '<a href="privacy.html#choices">Your Privacy Choices</a></p>')
+
+
 def footer_links():
     for f in ROOT.glob("*.html"):
         t = f.read_text(encoding="utf-8")
         n = re.sub(r"<li data-extra>.*?</li>", "", t)
+        n = re.sub(r'\s*<p class="footer__legal" data-extra-legal>.*?</p>', "", n)
+        n = re.sub(r'(<p class="footer__addr">.*?</p>)', lambda m: m.group(1) + "\n      " + LEGAL, n, count=1, flags=re.S)
         n = n.replace('<p class="footer__nav-title">Programs</p>\n        <ul class="footer__nav-list">',
                       '<p class="footer__nav-title">Programs</p>\n        <ul class="footer__nav-list">' + FOOTER_LINKS, 1)
         if n != t:
@@ -267,6 +282,7 @@ REDIRECTS = {
     "pages/arrive-ride": "ride-along.html", "pages/about-us": "about.html",
     "pages/ride-along": "ride-along.html", "pages/arrive-race": "arrive-race.html",
     "pages/itinerary": "plan-your-trip.html",
+    "policies/privacy-policy": "privacy.html", "pages/data-sharing-opt-out": "privacy.html#choices",
     "products/arrive-drive": "you-drive.html", "products/getting-the-hang-of-it-2-day": "you-drive.html",
     "products/basic-training-complete-race-ready": "you-drive.html",
     "products/small-group": "ride-along.html", "products/large-group": "ride-along.html",
