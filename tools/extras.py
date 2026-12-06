@@ -147,19 +147,6 @@ PAGES = {
                  ("Upgrade later", "They can step up to the 2-Day or 3-Day course when they book their date."),
                  ("Where", "Our Johnson Valley, CA course. Sessions run 10:00 AM to about 3:00 PM."),
              ])),
-            ("Two Ways to Give", 'Pick the <span class="text-accent">Gift</span>',
-             "Give the full day with no date needed, or choose an amount they can put toward any program.",
-             '<div class="gift-two">'
-             '<div class="gift-opt"><div class="gift-opt__tag">Full experience</div><h3>A Trophy Truck Day</h3>'
-             '<div class="gift-opt__price">$5,500</div><p>The 1-Day Fundamentals course. No date needed — they pick it when they&rsquo;re ready.</p>'
-             f'<a class="btn btn--primary" href="{GIFT}">Buy the Full Day</a></div>'
-             '<div class="gift-opt"><div class="gift-opt__tag">Any amount</div><h3>Gift Card</h3>'
-             '<div class="gift-amts"><a href="contact.html?program=Gift%20certificate&amp;message=Gift%20card%3A%20%24500">$500</a>'
-             '<a href="contact.html?program=Gift%20certificate&amp;message=Gift%20card%3A%20%241%2C000">$1,000</a>'
-             '<a href="contact.html?program=Gift%20certificate&amp;message=Gift%20card%3A%20%242%2C500">$2,500</a>'
-             '<a href="contact.html?program=Gift%20certificate&amp;message=Gift%20card%3A%20custom%20amount%20%24">Custom</a></div>'
-             '<p>Put toward a ride-along, a school day or Arrive &amp; Race. Pick an amount and we&rsquo;ll send the card with your message.</p></div>'
-             '</div>'),
         ],
         cta=('Give the <span class="text-accent">Gift</span>', "A 1-Day Fundamentals course, scheduled when they're ready.", GIFT, "Buy a Gift Certificate"),
     ),

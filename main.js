@@ -205,6 +205,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     'small': { name: 'Small Group',                      days: 1, variant: 47007964430550, price: 15000, heli: [47007964266710, 16500] },
     'large': { name: 'Large Group',                      days: 1, variant: 47007965053142, price: 30000, heli: [47007965085910, 31500] }
   };
+  // Helicopter for the day, aerial video included. Set HELI_VARIANT to the Shopify variant id once the product exists; until then it is billed separately.
+  const HELI_PRICE = 4000, HELI_VARIANT = null;
   const LEAD_DAYS = 3;                       // earliest start = today + 3 days
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DOW = ['Mo','Tu','We','Th','Fr','Sa','Su'];
@@ -248,7 +250,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         <div class="bk__dow">${DOW.map(d => `<span>${d}</span>`).join('')}</div>
         <div class="bk__grid" id="bkGrid"></div>
         <div class="bk__sum" id="bkSum">Pick a start date to see your days.</div>
-        <label class="bk__addon" id="bkHeliWrap"><input type="checkbox" id="bkHeli"> <span><b>Add helicopter video</b> Aerial footage of your runs from our helicopter. Our team confirms the price before your day.</span></label>
+        <label class="bk__addon" id="bkHeliWrap"><input type="checkbox" id="bkHeli"> <span><b>Add the helicopter for the day · +$4,000</b> Aerial video of your runs included.<em id="bkHeliNote"></em></span></label>
         <p class="bk__seats">Only 4 trucks run each day.</p>
         <a class="btn btn--avail btn--lg bk__go is-off" id="bkGo" href="#" aria-disabled="true">Continue to checkout</a>
       </div>
@@ -286,13 +288,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (start) {
       const ds = datesFor(start);
       const datesTxt = ds.length > 1 ? nice(ds[0]) + ' – ' + nice(ds[ds.length - 1]) : nice(ds[0]);
-      $('bkSum').innerHTML = `<b>${course.name}</b><br>${datesTxt} · ${course.days} day${course.days > 1 ? 's' : ''} · ${money(total)}`;
+      const heliSel = $('bkHeli') && $('bkHeli').checked && !$('bkHeliWrap').hidden;
+      $('bkSum').innerHTML = `<b>${course.name}${heliSel ? ' + Helicopter' : ''}</b><br>${datesTxt} · ${course.days} day${course.days > 1 ? 's' : ''} · ${money(total + (heliSel ? HELI_PRICE : 0))}` + (heliSel && !HELI_VARIANT ? `<br><small>Checkout is ${money(total)} today; the $4,000 helicopter is billed separately by our team.</small>` : '');
       const q = new URLSearchParams();
       q.set('attributes[Start date]', iso(ds[0]));
       q.set('attributes[Course]', course.name + (variant !== course.variant ? ' + Helicopter' : ''));
       q.set('attributes[Dates]', ds.map(iso).join(', '));
       q.set('attributes[Booked via]', 'brenthel-tts website');
-      if ($('bkHeli') && $('bkHeli').checked && !$('bkHeliWrap').hidden) q.set('attributes[Add-on]', 'Helicopter video (team confirms price)');
+      const heliOn = $('bkHeli') && $('bkHeli').checked && !$('bkHeliWrap').hidden;
+      if (heliOn) q.set('attributes[Add-on]', 'Helicopter for the day + aerial video ($4,000)' + (HELI_VARIANT ? '' : ' - billed separately'));
       // Where this visitor came from (read from the ad link / referrer, not typed by the customer).
       const tr = window.brenthelMeta ? window.brenthelMeta.tracking() : {};
       const src = tr.utm_source || (tr.fbclid ? 'facebook' : tr.gclid ? 'google' : '');
@@ -303,7 +307,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       let ref = ''; try { ref = sessionStorage.getItem('bm_ref') || ''; } catch (e) {}
       if (ref) q.set('attributes[Referrer]', ref);
       if (tr.landing_page) q.set('attributes[Landing page]', String(tr.landing_page).split('?')[0].slice(0, 200));
-      go.href = `${STORE}/cart/${variant}:1?${q.toString()}`;
+      go.href = `${STORE}/cart/${variant}:1${heliOn && HELI_VARIANT ? ',' + HELI_VARIANT + ':1' : ''}?${q.toString()}`;
       go.classList.remove('is-off');
       go.removeAttribute('aria-disabled');
     } else {

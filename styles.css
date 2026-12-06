@@ -2430,3 +2430,6 @@ footer .bg-tex__stripes, .stats .bg-tex__stripes, .avail-band .bg-tex__stripes {
 .gift-amts a{border:1px solid var(--accent);color:var(--accent);padding:.55rem 1rem;border-radius:8px;font-weight:700}
 .gift-amts a:hover{background:var(--accent);color:#111}
 @media(max-width:760px){.gift-two{grid-template-columns:1fr}}
+
+.bk__addon em{display:block;font-style:normal}
+.bk__sum small{color:rgba(255,255,255,.6);font-size:.78rem}
