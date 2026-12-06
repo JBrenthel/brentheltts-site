@@ -213,6 +213,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const nice = d => MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear();
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const weekend = d => d.getDay() === 0 || d.getDay() === 6;
+  // Seats per day: data/seats.json (capacity + booked counts). Missing file = every weekday open.
+  let SEATS = { capacity: 4, booked: {} };
+  fetch('data/seats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) SEATS = Object.assign(SEATS, j); }).catch(() => {});
+  const left = d => Math.max(0, (SEATS.capacity || 4) - ((SEATS.booked || {})[iso(d)] || 0));
 
   if (!document.querySelector('[data-book], [data-avail]')) return;
 
@@ -244,6 +248,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         <div class="bk__dow">${DOW.map(d => `<span>${d}</span>`).join('')}</div>
         <div class="bk__grid" id="bkGrid"></div>
         <div class="bk__sum" id="bkSum">Pick a start date to see your days.</div>
+        <label class="bk__addon" id="bkHeliWrap"><input type="checkbox" id="bkHeli"> <span><b>Add helicopter video</b> Aerial footage of your runs from our helicopter. Our team confirms the price before your day.</span></label>
+        <p class="bk__seats">Only 4 trucks run each day.</p>
         <a class="btn btn--avail btn--lg bk__go is-off" id="bkGo" href="#" aria-disabled="true">Continue to checkout</a>
       </div>
     </div>`;
@@ -256,7 +262,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function bookable(d) {
     const min = addDays(new Date(new Date().toDateString()), LEAD_DAYS);
     if (d < min) return false;
-    return datesFor(d).every(x => !weekend(x));
+    return datesFor(d).every(x => !weekend(x) && left(x) > 0);
   }
 
   function render() {
@@ -271,7 +277,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       const d = new Date(view.getFullYear(), view.getMonth(), n);
       const ok = bookable(d), k = iso(d);
       const cls = ['bk__day', ok ? '' : 'is-off', picked.includes(k) ? 'is-on' : '', picked[0] === k ? 'is-start' : ''].join(' ');
-      html += `<button type="button" class="${cls}" data-d="${k}" ${ok ? '' : 'disabled'}>${n}</button>`;
+      const l = weekend(d) ? null : left(d);
+      const tag = l === 0 ? '<small>Full</small>' : (ok && l <= 2 ? `<small>${l} left</small>` : '');
+      html += `<button type="button" class="${cls}${tag ? ' has-tag' : ''}" data-d="${k}" ${ok ? '' : 'disabled'}>${n}${tag}</button>`;
     }
     $('bkGrid').innerHTML = html;
     const go = $('bkGo');
@@ -284,6 +292,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       q.set('attributes[Course]', course.name + (variant !== course.variant ? ' + Helicopter' : ''));
       q.set('attributes[Dates]', ds.map(iso).join(', '));
       q.set('attributes[Booked via]', 'brenthel-tts website');
+      if ($('bkHeli') && $('bkHeli').checked && !$('bkHeliWrap').hidden) q.set('attributes[Add-on]', 'Helicopter video (team confirms price)');
       // Where this visitor came from (read from the ad link / referrer, not typed by the customer).
       const tr = window.brenthelMeta ? window.brenthelMeta.tracking() : {};
       const src = tr.utm_source || (tr.fbclid ? 'facebook' : tr.gclid ? 'google' : '');
@@ -310,6 +319,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (!course) return;
     const tabs = $('bkTabs');
     tabs.hidden = !/^[123]d$/.test(key);
+    $('bkHeliWrap').hidden = !/^[123]d$/.test(key);
     tabs.querySelectorAll('[data-bk-course]').forEach(b => {
       const on = b.dataset.bkCourse === key;
       b.classList.toggle('is-on', on);
@@ -336,6 +346,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (tab) return open(tab.dataset.bkCourse);
     if (e.target.closest('[data-bk-prev]')) { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); return render(); }
     if (e.target.closest('[data-bk-next]')) { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); return render(); }
+    if (e.target.id === 'bkHeli') return render();
     const day = e.target.closest('.bk__day');
     if (day && !day.disabled) { const [y, m, d] = day.dataset.d.split('-').map(Number); start = new Date(y, m - 1, d); return render(); }
     const go = e.target.closest('#bkGo');

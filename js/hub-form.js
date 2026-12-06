@@ -48,3 +48,15 @@
     });
   });
 })();
+
+/* Prefill from the link: contact.html?program=Gift%20certificate&message=... */
+(function () {
+  try {
+    const q = new URLSearchParams(location.search);
+    const prog = q.get('program'), msg = q.get('message');
+    const sel = document.querySelector('form[data-hub-lead] select[name="program"]');
+    if (sel && prog) { [...sel.options].forEach(o => { if (o.text === prog) sel.value = o.value || o.text; }); }
+    const ta = document.querySelector('form[data-hub-lead] textarea[name="message"]');
+    if (ta && msg && !ta.value) ta.value = msg;
+  } catch (e) {}
+})();

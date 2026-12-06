@@ -1,0 +1,5 @@
+{
+  "_note": "Trucks per day and days already booked. capacity = trucks available per school day. booked = start-date or course day -> seats taken. The Hub (or the team) updates this; the calendar shows 'N left' and blocks full days.",
+  "capacity": 4,
+  "booked": {}
+}

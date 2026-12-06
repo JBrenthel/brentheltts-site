@@ -10,19 +10,6 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="logo.png" type="image/png">
 
-  <!-- meta:start -->
-  <script>
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1053108124498133');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1053108124498133&amp;ev=PageView&amp;noscript=1"/></noscript>
-  <script src="/js/meta-events.js" defer></script>
-  <!-- meta:end -->
-
   <!-- seo:start -->
   <link rel="canonical" href="https://brentheltts.com/">
   <meta property="og:type" content="website">
@@ -38,6 +25,19 @@
 <meta name="facebook-domain-verification" content="6j5ur3bmycmq2miu70i6x18ff6bbmt" />
 <!-- Google tag (Google Ads AW-744962714 — Brenthel Industries account 784-003-0811) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-744962714"></script>
+
+  <!-- meta:start -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1053108124498133');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1053108124498133&amp;ev=PageView&amp;noscript=1"/></noscript>
+  <script src="/js/meta-events.js" defer></script>
+  <!-- meta:end -->
 </head>
 <body>
 
@@ -90,10 +90,7 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero__bg" style="background-image: url('img-hero.jpg')"></div>
-  <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="img-hero.jpg" aria-hidden="true">
-    <source src="assets/video/hero-720.mp4" type="video/mp4">
-  </video>
+  <div class="hero__bg" style="background-image: url('images/photo-6123-jump.jpg');background-position:center 40%"></div>
   <div class="hero__overlay"></div>
   <div class="container">
     <div class="hero__content">
@@ -118,6 +115,12 @@
         </a>
         <a href="index.html#programs" class="link-avail" style="margin-left:.5rem;">Explore Programs ↓</a>
       </div>
+      <ul class="hero-spec" aria-label="What you drive">
+        <li><b>From $5,500</b><span>per day</span></li>
+        <li><b>525 HP</b><span>Real Trophy Truck</span></li>
+        <li><b>30-mile</b><span>Desert loop · KOH country</span></li>
+        <li><b>Pro coach</b><span>In the right seat</span></li>
+      </ul>
     </div>
   </div>
   <div class="hero__scroll">
@@ -243,20 +246,20 @@
   <div class="container">
     <div class="stats__grid">
       <div class="stat-item">
-        <div class="stat__num"><span data-count="10">0</span></div>
+        <div class="stat__num"><span>10</span></div>
         <div class="stat__label">Championships Won</div>
       </div>
       <div class="stat-item">
-        <div class="stat__num"><span data-count="3">0</span></div>
+        <div class="stat__num"><span>3</span></div>
         <div class="stat__label">Curated Programs</div>
       </div>
       <div class="stat-item">
-        <div class="stat__num"><span data-count="525" data-suffix="hp">0hp</span></div>
+        <div class="stat__num"><span>525hp</span></div>
         <div class="stat__label">Engine Output</div>
       </div>
       <div class="stat-item">
-        <div class="stat__num"><span data-count="100">0</span></div>
-        <div class="stat__label">Miles of Course</div>
+        <div class="stat__num"><span>100</span></div>
+        <div class="stat__label">Miles Driven a Day</div>
       </div>
     </div>
   </div>
@@ -270,7 +273,7 @@
       <div class="section-label">Our Mission</div>
     </div>
     <p class="mission__text reveal">
-      Our mission is to provide everyday enthusiasts with the extraordinary opportunity to experience the thrill and power of driving the <mark>ultimate off-road machine</mark> — a trophy truck. Through our arrive and drive program, we aim to make this exhilarating adventure <mark>accessible</mark>, ensuring unforgettable memories and a deep appreciation for off-road racing.
+      No experience needed. You drive a <mark>real race-winning trophy truck</mark> on a real desert course, with a pro racer coaching you from the right seat.
     </p>
   </div>
   <div class="side-photo" style="background-image:url('assets/shop/He.jpg');background-position:center 55%;" role="img" aria-label="Brenthel trophy truck airborne in the desert"></div>
@@ -528,5 +531,9 @@
   .catch(function () {});
 })();
 </script>
+<div class="m-book" role="region" aria-label="Book">
+  <div><b>Drive a Trophy Truck</b><span>From $5,500 · Johnson Valley</span></div>
+  <a href="options.html" data-book="1d" class="btn btn--primary">Check Dates</a>
+</div>
 </body>
 </html>
