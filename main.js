@@ -202,8 +202,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     '1d':    { name: 'Fundamentals - 1 Day',            days: 1, variant: 45647580823766, price: 5500 },
     '2d':    { name: 'Getting the Hang of It - 2 Day',  days: 2, variant: 45775844475094, price: 10000 },
     '3d':    { name: 'Race Ready - 3 Day',              days: 3, variant: 45775847686358, price: 14000 },
-    'small': { name: 'Small Group',                      days: 1, variant: 47007964430550, price: 15000, heli: [47007964266710, 16500] },
-    'large': { name: 'Large Group',                      days: 1, variant: 47007965053142, price: 30000, heli: [47007965085910, 31500] }
+    'small': { name: 'Small Group',                      days: 1, variant: 47007964430550, price: 15000, heli: [47007964266710, 16500], group: true },
+    'large': { name: 'Large Group',                      days: 1, variant: 47007965053142, price: 30000, heli: [47007965085910, 31500], group: true }
   };
   // Helicopter for the day, aerial video included. Set HELI_VARIANT to the Shopify variant id once the product exists; until then it is billed separately.
   const HELI_PRICE = 4000, HELI_VARIANT = null;
@@ -215,10 +215,24 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   const nice = d => MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear();
   const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
   const weekend = d => d.getDay() === 0 || d.getDay() === 6;
-  // Seats per day: data/seats.json (capacity + booked counts). Missing file = every weekday open.
-  let SEATS = { capacity: 4, booked: {} };
-  fetch('data/seats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) SEATS = Object.assign(SEATS, j); }).catch(() => {});
-  const left = d => Math.max(0, (SEATS.capacity || 4) - ((SEATS.booked || {})[iso(d)] || 0));
+  // Seats per day, live from the Hub Booking desk: GET {HUB}/api/availability?site=tts ->
+  // { capacity, booked: {"YYYY-MM-DD": seats taken}, closed: {"YYYY-MM-DD": "reason"} }.
+  // If the Hub can't be reached, data/seats.json is the backup; with neither, every weekday shows open.
+  // Contract: claude/hub-site-integration.md in the Brenthel Sites project.
+  const HUB = 'https://brenthel-hub-test.web.app';   // test Hub; switch to the live Hub at go-live
+  let SEATS = { capacity: 4, booked: {}, closed: {} };
+  let onSeats = () => {};
+  const timed = ms => { if (!window.AbortController) return undefined; const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+  function loadSeats() {
+    return fetch(HUB + '/api/availability?site=tts', { cache: 'no-store', signal: timed(4000) })
+      .then(r => { if (!r.ok) throw new Error('hub ' + r.status); return r.json(); })
+      .catch(() => fetch('data/seats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null))
+      .then(j => { if (j && typeof j === 'object') { SEATS = Object.assign({ capacity: 4, booked: {}, closed: {} }, j); onSeats(); } })
+      .catch(() => {});
+  }
+  loadSeats();
+  const isClosed = d => !!((SEATS.closed || {})[iso(d)]);
+  const left = d => isClosed(d) ? 0 : Math.max(0, (SEATS.capacity || 4) - ((SEATS.booked || {})[iso(d)] || 0));
 
   if (!document.querySelector('[data-book], [data-avail]')) return;
 
@@ -258,14 +272,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     </div>`;
   document.body.appendChild(el);
 
-  let course, variant, total, start = null, view;
+  let course, courseKey, variant, total, start = null, view, holding = false, notice = '';
   const $ = id => document.getElementById(id);
 
   function datesFor(s) { return Array.from({ length: course.days }, (_, i) => addDays(s, i)); }
   function bookable(d) {
     const min = addDays(new Date(new Date().toDateString()), LEAD_DAYS);
     if (d < min) return false;
-    return datesFor(d).every(x => !weekend(x) && left(x) > 0);
+    // A group takes every truck that day, so the whole day must be open.
+    return datesFor(d).every(x => !weekend(x) && (course.group ? left(x) >= (SEATS.capacity || 4) : left(x) > 0));
   }
 
   function render() {
@@ -281,7 +296,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       const ok = bookable(d), k = iso(d);
       const cls = ['bk__day', ok ? '' : 'is-off', picked.includes(k) ? 'is-on' : '', picked[0] === k ? 'is-start' : ''].join(' ');
       const l = weekend(d) ? null : left(d);
-      const tag = l === 0 ? '<small>Full</small>' : (ok && l <= 2 ? `<small>${l} left</small>` : '');
+      const tag = l === 0 ? (isClosed(d) ? '<small>Closed</small>' : '<small>Full</small>') : (ok && l <= 2 ? `<small>${l} left</small>` : '');
       html += `<button type="button" class="${cls}${tag ? ' has-tag' : ''}" data-d="${k}" ${ok ? '' : 'disabled'}>${n}${tag}</button>`;
     }
     $('bkGrid').innerHTML = html;
@@ -312,7 +327,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       go.classList.remove('is-off');
       go.removeAttribute('aria-disabled');
     } else {
-      $('bkSum').textContent = 'Pick a start date to see your days.';
+      $('bkSum').innerHTML = notice || 'Pick a start date to see your days.';
       go.href = '#';
       go.classList.add('is-off');
       go.setAttribute('aria-disabled', 'true');
@@ -322,6 +337,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   function open(key, heli) {
     course = COURSES[key];
     if (!course) return;
+    courseKey = key;
+    notice = '';
     const tabs = $('bkTabs');
     tabs.hidden = !/^[123]d$/.test(key);
     $('bkHeliWrap').hidden = !/^[123]d$/.test(key);
@@ -344,6 +361,41 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     el.querySelector('.bk__x').focus();
   }
   function close() { el.hidden = true; document.documentElement.classList.remove('bk-open'); }
+  onSeats = () => { if (!el.hidden && course) render(); };
+
+  // Continue: ask the Hub to hold the seat(s) for a few minutes so two people can't buy the last truck.
+  // The hold id rides on the order ("Hold"); the Hub turns it into the booking when Shopify says the order is paid.
+  // If the Hub can't be reached, checkout goes ahead and the team confirms the days.
+  function hold(go) {
+    if (holding) return;
+    holding = true;
+    const label = go.textContent;
+    go.textContent = 'Holding your seat…';
+    const ds = datesFor(start).map(iso);
+    const body = { site: 'tts', course: course.name, courseKey, variant, dates: ds, seats: course.group ? (SEATS.capacity || 4) : 1 };
+    fetch(HUB + '/api/hold', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: timed(5000) })
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (j && j.full) {
+          start = null;
+          notice = '<b>That date just filled up.</b><br>Someone booked the last truck while you were choosing. Please pick another date.';
+          render();
+          loadSeats();
+          return 'stop';
+        }
+        if (ok && j && j.holdId) {
+          const u = new URL(go.href);
+          u.searchParams.set('attributes[Hold]', String(j.holdId).slice(0, 80));
+          go.href = u.toString();
+        }
+      })
+      .catch(() => {})
+      .then(res => {
+        holding = false;
+        go.textContent = label;
+        if (res !== 'stop') location.href = go.href;
+      });
+  }
 
   el.addEventListener('click', e => {
     if (e.target.closest('[data-bk-close]')) return close();
@@ -353,9 +405,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (e.target.closest('[data-bk-next]')) { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); return render(); }
     if (e.target.id === 'bkHeli') return render();
     const day = e.target.closest('.bk__day');
-    if (day && !day.disabled) { const [y, m, d] = day.dataset.d.split('-').map(Number); start = new Date(y, m - 1, d); return render(); }
+    if (day && !day.disabled) { const [y, m, d] = day.dataset.d.split('-').map(Number); start = new Date(y, m - 1, d); notice = ''; return render(); }
     const go = e.target.closest('#bkGo');
     if (go && go.classList.contains('is-off')) e.preventDefault();
+    else if (go) { e.preventDefault(); hold(go); }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) close(); });
   document.addEventListener('click', e => {
