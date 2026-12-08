@@ -9,6 +9,7 @@ Built Dec 2026 in Claude Cowork; moved to Claude Code for ongoing work. Backgrou
 - `infrastructure.md` - server, publishing, DNS/Cloudflare, Workers, tracking IDs, go-live/cutover steps
 - `booking-and-hub.md` - booking calendar rules, policies, and the site <-> Brenthel Hub contract
 - `race-results.md` - master race results list (wins page)
+- `shopify-checklist.md` - step-by-step Shopify admin tasks for Jonathan (owner transfer, refund policy, heli product, gift card, apps, webhooks)
 
 ## How publishing works
 - Plain static HTML/CSS/JS. No build step, no framework. Pages are `*.html` in the repo root; shared JS in `main.js`, styles in `styles.css`.
@@ -45,3 +46,4 @@ Don't hand-edit inside those marker blocks or the generated pages; change the Py
 ## Testing
 - Quick local check: `python3 -m http.server` in the repo root, open http://localhost:8000. Playwright (chromium) works for scripted checks of the booking calendar (mock `{HUB}/api/*` routes).
 - `node --check main.js` before pushing JS.
+- `node tests/site-check.js` = booking calendar + forms end to end against a mock Hub (tests/mock-hub.js). Run before pushing booking/form changes. `node tests/hub-check.js` checks the deployed Hub against the contract. See tests/README.md.

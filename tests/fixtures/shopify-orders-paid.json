@@ -1,0 +1,40 @@
+{
+  "_note": "Trimmed sample of a Shopify orders/paid webhook body for a booking made through the site calendar (fake customer). Real bodies have many more fields. note_attributes are exactly what main.js writes on the cart link. Headers on the real request: X-Shopify-Topic: orders/paid, X-Shopify-Hmac-Sha256 (verify against the raw body with the webhook signing secret), X-Shopify-Webhook-Id (use to ignore duplicates).",
+  "id": 6120000000001,
+  "name": "#1101",
+  "email": "test.customer@example.com",
+  "phone": "+15555550100",
+  "created_at": "2027-01-04T10:15:00-08:00",
+  "processed_at": "2027-01-04T10:15:00-08:00",
+  "financial_status": "paid",
+  "currency": "USD",
+  "total_price": "5500.00",
+  "subtotal_price": "5500.00",
+  "total_discounts": "0.00",
+  "discount_codes": [],
+  "customer": { "id": 7300000000001, "first_name": "Test", "last_name": "Customer", "email": "test.customer@example.com", "phone": "+15555550100" },
+  "billing_address": { "first_name": "Test", "last_name": "Customer", "city": "San Diego", "province_code": "CA", "zip": "92101", "country_code": "US", "phone": "+15555550100" },
+  "line_items": [
+    { "id": 15000000000001, "product_id": 8100000000001, "variant_id": 45647580823766, "title": "Fundamentals - 1 Day", "variant_title": null, "sku": "", "quantity": 1, "price": "5500.00", "requires_shipping": false, "gift_card": false }
+  ],
+  "note": null,
+  "note_attributes": [
+    { "name": "Start date", "value": "2027-01-12" },
+    { "name": "Course", "value": "Fundamentals - 1 Day" },
+    { "name": "Dates", "value": "2027-01-12" },
+    { "name": "Booked via", "value": "brenthel-tts website" },
+    { "name": "Add-on", "value": "Helicopter for the day + aerial video ($4,000) - billed separately" },
+    { "name": "Hold", "value": "H-1001" },
+    { "name": "Ad source", "value": "facebook" },
+    { "name": "Ad campaign", "value": "winter" },
+    { "name": "Ad click", "value": "Meta" },
+    { "name": "Referrer", "value": "l.facebook.com" },
+    { "name": "Landing page", "value": "https://brentheltts.com/you-drive.html" }
+  ],
+  "landing_site": "/cart/45647580823766:1",
+  "referring_site": "https://brentheltts.com/you-drive.html",
+  "source_name": "web",
+  "cancelled_at": null,
+  "cancel_reason": null,
+  "refunds": []
+}

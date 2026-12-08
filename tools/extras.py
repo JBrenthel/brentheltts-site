@@ -92,7 +92,7 @@ PROGRAMS = cards([
 
 PAGES = {
     "trophy-truck-driving-experience.html": dict(
-        title="Trophy Truck Driving Experience in Southern California — Brenthel Trophy Truck School",
+        title="Trophy Truck Driving Experience, Southern California | Brenthel",
         desc="Drive a 525hp trophy truck in Johnson Valley, CA. 1, 2 and 3-day coached Arrive & Drive courses from $5,500, plus group ride-alongs and race rentals.",
         hero=("Southern California", 'Trophy Truck<br><span class="text-accent">Driving Experience</span>',
               "Get behind the wheel of a real 525hp race truck in Johnson Valley, California, coached by the team that builds and races them.",
@@ -111,8 +111,8 @@ PAGES = {
         cta=('Ready to <span class="text-accent">Drive?</span>', "Pick your course and lock in your date.", BOOK, "Book Now"),
     ),
     "corporate-team-events.html": dict(
-        title="Corporate & Team Events — Trophy Truck Ride Alongs | Brenthel Trophy Truck School",
-        desc="Corporate off-road events in Johnson Valley, CA: trophy truck ride-alongs for up to 40 guests with pro drivers, support crew and catered lunch. Helicopter from Palm Springs available.",
+        title="Corporate & Team Events — Brenthel Trophy Truck School",
+        desc="Corporate off-road events in Johnson Valley, CA: trophy truck ride-alongs for up to 40 guests with pro drivers, crew and catered lunch. Helicopter available.",
         hero=("Corporate &amp; Groups", 'Team Events in a<br><span class="text-accent">Trophy Truck</span>',
               "Give your team, clients or crew a day they will talk about for years: ride-alongs in a real race-prepped trophy truck.",
               "assets/shop/SCHOOLTRUCKS-16.jpg"),
@@ -134,7 +134,7 @@ PAGES = {
         cta=('Plan Your <span class="text-accent">Event</span>', "Choose a package or ask us about a custom date.", "ride-along.html", "See Group Packages"),
     ),
     "gift-experience.html": dict(
-        title="Trophy Truck Gift Experience — Brenthel Trophy Truck School Gift Certificate",
+        title="Trophy Truck Gift Certificate — Brenthel Trophy Truck School",
         desc="The ultimate gift for an off-road fan: a 1-Day Fundamentals trophy truck driving course in Johnson Valley, CA ($5,500). Our team schedules the date after purchase.",
         hero=("Gift Certificates", 'The Ultimate<br><span class="text-accent">Off-Road Gift</span>',
               "A day behind the wheel of a 525hp trophy truck. For birthdays, holidays, retirements and anyone who already has everything.",
@@ -151,8 +151,8 @@ PAGES = {
         cta=('Give the <span class="text-accent">Gift</span>', "A 1-Day Fundamentals course, scheduled when they're ready.", GIFT, "Buy a Gift Certificate"),
     ),
     "plan-your-trip.html": dict(
-        title="Plan Your Trip — Trophy Truck School near Los Angeles, Las Vegas & Palm Springs",
-        desc="Getting to Brenthel Trophy Truck School in Johnson Valley, CA: drive times from Los Angeles, Palm Springs, San Diego and Las Vegas, where to stay, what to bring and the day's schedule.",
+        title="Plan Your Trip to Johnson Valley — Brenthel Trophy Truck School",
+        desc="Getting to Brenthel Trophy Truck School in Johnson Valley, CA: drive times from LA, Palm Springs, San Diego and Las Vegas, where to stay and what to bring.",
         hero=("Plan Your Trip", 'Getting to<br><span class="text-accent">Johnson Valley</span>',
               "Our course is in the high desert at 52837 Pistachio Road, Johnson Valley, CA 92285, home of King of the Hammers.",
               "assets/shop/buttes-sunset.jpg"),

@@ -218,7 +218,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   // Seats per day, live from the Hub Booking desk: GET {HUB}/api/availability?site=tts ->
   // { capacity, booked: {"YYYY-MM-DD": seats taken}, closed: {"YYYY-MM-DD": "reason"} }.
   // If the Hub can't be reached, data/seats.json is the backup; with neither, every weekday shows open.
-  // Contract: claude/hub-site-integration.md in the Brenthel Sites project.
+  // Contract: .claude/docs/booking-and-hub.md in this repo.
   const HUB = 'https://brenthel-hub-test.web.app';   // test Hub; switch to the live Hub at go-live
   let SEATS = { capacity: 4, booked: {}, closed: {} };
   let onSeats = () => {};
@@ -351,7 +351,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     total = heli && course.heli ? course.heli[1] : course.price;
     start = null;
     let d = addDays(new Date(new Date().toDateString()), LEAD_DAYS);
-    while (!bookable(d)) d = addDays(d, 1);
+    for (let i = 0; i < 400 && !bookable(d); i++) d = addDays(d, 1);   // cap: never hang if the Hub marks every day full
     view = new Date(d.getFullYear(), d.getMonth(), 1);
     $('bkTitle').textContent = course.name + (heli && course.heli ? ' + Helicopter' : '');
     $('bkPrice').textContent = money(total);

@@ -1,0 +1,213 @@
+/* End-to-end check of the booking calendar and contact forms against a mock Hub.
+   Run from the repo root:  node tests/site-check.js
+   Needs Playwright + Chromium (preinstalled in Claude Code cloud sessions). No server: the repo's files are
+   served through Playwright request routing, every third-party request (fonts, Pixel, Google tag) is blocked,
+   Shopify cart links are caught instead of opened. Exit code 1 if any check fails. */
+'use strict';
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const { createMockHub } = require('./mock-hub');
+
+const ROOT = path.resolve(__dirname, '..');
+const BASE = 'http://tts.local';
+const TYPES = { html: 'text/html', css: 'text/css', js: 'application/javascript', json: 'application/json', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml', mp4: 'video/mp4' };
+
+// ---- date helpers (same rules as main.js: weekdays only, earliest = today + 3) ----
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const weekday = d => d.getDay() > 0 && d.getDay() < 6;
+const today = new Date(new Date().toDateString());
+function nextWeekdays(from, count, pred = () => true) {
+  const out = []; let d = new Date(from);
+  while (out.length < count) { if (weekday(d) && pred(d)) out.push(new Date(d)); d = addDays(d, 1); }
+  return out;
+}
+const firstOk = addDays(today, 3);
+// Test days: pick weekdays a few weeks out so they don't clash with the lead-time rule.
+const [dFull, dClosed, dOneLeft, dFree, dSnipe, dGroupBusy] = nextWeekdays(addDays(today, 14), 6);
+const friday = nextWeekdays(addDays(today, 14), 1, d => d.getDay() === 5)[0];
+
+let failed = 0;
+function check(name, ok, detail) {
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok || !detail ? '' : '  -> ' + detail));
+  if (!ok) failed++;
+}
+
+function serve(route) {
+  const u = new URL(route.request().url());
+  let p = decodeURIComponent(u.pathname); if (p.endsWith('/')) p += 'index.html';
+  let f = path.join(ROOT, p);
+  if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return route.fulfill({ status: 404, body: 'not found' });
+  return route.fulfill({ status: 200, body: fs.readFileSync(f), contentType: TYPES[path.extname(f).slice(1)] || 'application/octet-stream' });
+}
+
+async function newContext(browser, hub, carts) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.route('**/*', route => {
+    const u = route.request().url();
+    if (u.startsWith(BASE)) return serve(route);
+    if (u.startsWith(hub.HUB)) return route.fallback();
+    if (/\/cart\//.test(u) && route.request().isNavigationRequest()) { carts.push(u); return route.fulfill({ status: 200, contentType: 'text/html', body: '<title>cart</title>' }); }
+    return route.fulfill({ status: 204, body: '' });
+  });
+  await hub.install(ctx);
+  return ctx;
+}
+
+async function openCalendar(page, url, selector) {
+  await page.goto(BASE + url);
+  await page.waitForTimeout(300);                 // let availability load
+  await page.click(selector);
+  await page.waitForSelector('.bk:not([hidden])');
+}
+async function showMonthOf(page, d) {
+  const want = d.toLocaleString('en-US', { month: 'long' }) + ' ' + d.getFullYear();
+  for (let i = 0; i < 14; i++) {
+    if ((await page.textContent('#bkMonth')).trim() === want) return;
+    await page.click('[data-bk-next]');
+  }
+}
+const dayBtn = (page, d) => page.locator(`.bk__day[data-d="${iso(d)}"]`);
+const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Object.fromEntries(x.searchParams) }; };
+
+(async () => {
+  const browser = await chromium.launch();
+  const booked = { [iso(dFull)]: 4, [iso(dOneLeft)]: 3, [iso(dGroupBusy)]: 1 };
+  const closed = { [iso(dClosed)]: 'Race week' };
+
+  // ---------- 1. 1-day booking with helicopter, live seats, hold ----------
+  {
+    const hub = createMockHub({ booked, closed }); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await openCalendar(page, '/you-drive.html?utm_source=facebook&utm_campaign=winter&fbclid=abc123', '[data-book="1d"]');
+    check('availability fetched from Hub', hub.state.log.some(l => l.startsWith('GET /api/availability')));
+
+    const firstEnabled = await page.locator('.bk__day:not([disabled])').first().getAttribute('data-d');
+    check('earliest bookable day is today+3 or later (weekday)', firstEnabled >= iso(firstOk) && weekday(new Date(firstEnabled + 'T12:00')), firstEnabled);
+    await showMonthOf(page, dFull);
+    check('fully booked day shows Full and is disabled', (await dayBtn(page, dFull).isDisabled()) && /Full/.test(await dayBtn(page, dFull).textContent()));
+    await showMonthOf(page, dClosed);
+    check('closed day shows Closed and is disabled', (await dayBtn(page, dClosed).isDisabled()) && /Closed/.test(await dayBtn(page, dClosed).textContent()));
+    await showMonthOf(page, dOneLeft);
+    check('day with 3 of 4 booked shows "1 left"', /1 left/.test(await dayBtn(page, dOneLeft).textContent()));
+
+    await showMonthOf(page, dFree);
+    await dayBtn(page, dFree).click();
+    await page.check('#bkHeli');
+    check('summary shows course + helicopter total', /\$9,500/.test(await page.textContent('#bkSum')), await page.textContent('#bkSum'));
+    await page.click('#bkGo');
+    await page.waitForTimeout(800);
+    check('Continue goes to Shopify cart', carts.length === 1, carts.join(' '));
+    if (carts[0]) {
+      const { path: p, q } = cartParams(carts[0]);
+      check('cart has the 1-day variant', p === '/cart/45647580823766:1', p);
+      check('order attribute Start date', q['attributes[Start date]'] === iso(dFree), q['attributes[Start date]']);
+      check('order attribute Hold from Hub', q['attributes[Hold]'] === 'H-1001', q['attributes[Hold]']);
+      check('order attribute Add-on (heli billed separately)', /Helicopter.*billed separately/.test(q['attributes[Add-on]'] || ''));
+      check('order attribute Ad source / Ad click', q['attributes[Ad source]'] === 'facebook' && q['attributes[Ad click]'] === 'Meta', JSON.stringify(q));
+      check('order attribute Ad campaign', q['attributes[Ad campaign]'] === 'winter');
+    }
+    const h = hub.state.holds[0];
+    check('hold request matches contract', h && h.body.site === 'tts' && h.body.courseKey === '1d' && h.body.seats === 1 && h.body.variant === 45647580823766 && h.dates[0] === iso(dFree), JSON.stringify(h && h.body));
+    check('no JavaScript errors', !errors.length, errors.join(' | '));
+    await ctx.close();
+  }
+
+  // ---------- 2. 2-day: Friday start blocked, two back-to-back dates ----------
+  {
+    const hub = createMockHub(); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    await openCalendar(page, '/you-drive.html', '[data-book="2d"]');
+    await showMonthOf(page, friday);
+    check('2-day course cannot start on a Friday', await dayBtn(page, friday).isDisabled());
+    const mon = nextWeekdays(addDays(friday, 1), 1)[0];
+    await showMonthOf(page, mon);
+    await dayBtn(page, mon).click();
+    await page.click('#bkGo'); await page.waitForTimeout(800);
+    const q = carts[0] ? cartParams(carts[0]).q : {};
+    check('2-day order lists both dates', q['attributes[Dates]'] === iso(mon) + ', ' + iso(addDays(mon, 1)), q['attributes[Dates]']);
+    check('2-day hold covers both dates', hub.state.holds[0] && hub.state.holds[0].dates.length === 2);
+    await ctx.close();
+  }
+
+  // ---------- 3. Small Group takes all 4 trucks ----------
+  {
+    const hub = createMockHub({ booked }); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    await openCalendar(page, '/ride-along.html', '#gBookBtn');
+    await showMonthOf(page, dGroupBusy);
+    check('group cannot book a day with any seat taken', await dayBtn(page, dGroupBusy).isDisabled());
+    await showMonthOf(page, dFree);
+    await dayBtn(page, dFree).click();
+    await page.click('#bkGo'); await page.waitForTimeout(800);
+    check('group hold asks for 4 seats', hub.state.holds[0] && hub.state.holds[0].seats === 4, JSON.stringify(hub.state.holds[0]));
+    check('group cart uses Small Group variant', carts[0] && cartParams(carts[0]).path === '/cart/47007964430550:1', carts[0]);
+    await ctx.close();
+  }
+
+  // ---------- 4. Last seat taken while choosing (409) ----------
+  {
+    const hub = createMockHub(); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    await openCalendar(page, '/you-drive.html', '[data-book="1d"]');
+    await showMonthOf(page, dSnipe);
+    await dayBtn(page, dSnipe).click();
+    hub.state.booked[iso(dSnipe)] = 4;                // someone else buys the last truck
+    await page.click('#bkGo'); await page.waitForTimeout(800);
+    check('409 full: customer stays on the calendar', carts.length === 0, carts.join(' '));
+    check('409 full: "just filled up" message shown', /just filled up/i.test(await page.textContent('#bkSum')));
+    await page.waitForTimeout(300);
+    check('409 full: seats reloaded and day now Full', await dayBtn(page, dSnipe).isDisabled());
+    await ctx.close();
+  }
+
+  // ---------- 5. Hub down / Hub returns HTML: fallbacks ----------
+  for (const mode of ['down', 'html']) {
+    const hub = createMockHub(); hub.state.mode = mode; const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await openCalendar(page, '/you-drive.html', '[data-book="1d"]');
+    await showMonthOf(page, dFree);
+    await dayBtn(page, dFree).click();
+    await page.click('#bkGo'); await page.waitForTimeout(1500);
+    check(`Hub ${mode}: checkout still works`, carts.length === 1, carts.join(' '));
+    check(`Hub ${mode}: no Hold attribute`, carts[0] && !cartParams(carts[0]).q['attributes[Hold]']);
+    check(`Hub ${mode}: no JavaScript errors`, !errors.length, errors.join(' | '));
+    await ctx.close();
+  }
+
+  // ---------- 6. Contact form -> Hub lead ----------
+  {
+    const hub = createMockHub(); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    await page.goto(BASE + '/contact.html?gclid=g-123&utm_source=google');
+    await page.fill('#tts-contact-name', 'Test Person');
+    await page.fill('#tts-contact-email', 'test@example.com');
+    await page.fill('#tts-contact-msg', 'Automated site check');
+    await page.click('#tts-contact [type=submit]');
+    await page.waitForTimeout(600);
+    const lead = hub.state.leads[0];
+    check('lead posted to Hub', !!lead);
+    check('lead matches contract', lead && lead.site === 'brentheltts.com' && lead.type === 'TTS inquiry' && lead.email === 'test@example.com' && Array.isArray(lead.interests), JSON.stringify(lead));
+    check('lead carries gclid + utm', lead && lead.tracking && lead.tracking.gclid === 'g-123' && lead.tracking.utm_source === 'google', JSON.stringify(lead && lead.tracking));
+    check('thank-you message shown', /Thanks, Test/.test(await page.textContent('#tts-contact .hub-note')));
+    await ctx.close();
+  }
+  {
+    const hub = createMockHub(); hub.state.mode = 'down'; const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    await page.goto(BASE + '/arrive-race.html');
+    await page.fill('#arrive-race-name', 'Test Person');
+    await page.fill('#arrive-race-phone', '555-0100');
+    await page.click('#arrive-race [type=submit]');
+    await page.waitForTimeout(800);
+    check('Hub down: form falls back to email app', /email app should open/i.test(await page.textContent('#arrive-race .hub-note')));
+    await ctx.close();
+  }
+
+  await browser.close();
+  console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed');
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
