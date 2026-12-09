@@ -12,8 +12,7 @@ Order matters: do step 0 first, then steps 1-6 any order. Step 7 (webhooks) wait
 - [ ] Developers (Albert etc.): **Settings > Users > Collaborators**: they request access with the collaborator code shown there (free, no staff seat needed on Basic).
 
 ## 1. Refund policy at checkout
-- [ ] **Settings > Policies > Refund policy**: paste the text below (same as /cancellation-policy.html). Save.
-- [ ] Note: the "If we have to cancel" paragraph was marked "pending Jonathan's OK" on 12/6. It's already on the site page. Confirm or tell Claude to remove it from both places.
+- [ ] **Settings > Policies > Refund policy**: paste the text below (same as /cancellation-policy.html, all paragraphs approved 12/9). Save.
 
 ```
 No refunds
