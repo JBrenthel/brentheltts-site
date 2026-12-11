@@ -205,8 +205,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     'small': { name: 'Small Group',                      days: 1, variant: 47007964430550, price: 15000, heli: [47007964266710, 16500], group: true },
     'large': { name: 'Large Group',                      days: 1, variant: 47007965053142, price: 30000, heli: [47007965085910, 31500], group: true }
   };
-  // Helicopter for the day, aerial video included. Set HELI_VARIANT to the Shopify variant id once the product exists; until then it is billed separately.
-  const HELI_PRICE = 4000, HELI_VARIANT = null;
+  // Helicopter for the day, aerial video included: its own Shopify product, added to the same checkout.
+  // Set HELI_VARIANT to null to fall back to "billed separately".
+  const HELI_PRICE = 4000, HELI_VARIANT = 68337447993558;
   const LEAD_DAYS = 3;                       // earliest start = today + 3 days
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DOW = ['Mo','Tu','We','Th','Fr','Sa','Su'];

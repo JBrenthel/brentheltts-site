@@ -28,7 +28,7 @@ Don't hand-edit inside those marker blocks or the generated pages; change the Py
 ## Key code
 - `main.js`
   - `window.TTS` config at top (availabilityUrl etc.).
-  - Booking calendar (search "Seats per day"): `data-book="1d|2d|3d|small|large"` opens it; `data-avail` links open it too. Course variants/prices in `COURSES`. `STORE` = Shopify host for cart permalinks. `HUB` = Brenthel Hub base URL. `HELI_VARIANT` = null until the $4,000 helicopter product exists in Shopify. `LEAD_DAYS = 3`, weekdays only, 4 trucks/day.
+  - Booking calendar (search "Seats per day"): `data-book="1d|2d|3d|small|large"` opens it; `data-avail` links open it too. Course variants/prices in `COURSES`. `STORE` = Shopify host for cart permalinks. `HUB` = Brenthel Hub base URL. `HELI_VARIANT` = 68337447993558, the $4,000 helicopter add-on (same checkout as the course). `LEAD_DAYS = 3`, weekdays only, 4 trucks/day.
   - Live seats from `{HUB}/api/availability`, fallback `data/seats.json`; seat hold `{HUB}/api/hold` on Continue; order attributes (Start date, Course, Dates, Add-on, Hold, Ad source/campaign/click, Referrer, Landing page) go on the Shopify cart permalink.
 - `js/meta-events.js` - Meta Pixel events (PageView, ViewContent, AddToCart, InitiateCheckout, Lead) with event IDs shared with the server copy; `brenthelGoogleLead()` for the Google Ads lead conversion. `?metadebug=1` logs events.
 - `js/hub-form.js` - any `<form data-hub-lead>` (contact.html, arrive-race.html) posts to `{HUB}/api/lead`; on success fires Meta Lead + Google lead with the Hub's eventId; if the Hub is down, opens the visitor's email app to info@brenthel.com.

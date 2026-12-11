@@ -28,9 +28,9 @@
 - Cloudflare Web Analytics; no GA4.
 
 ## Shopify (store 713e42-a8, checkout only)
-- Chrome's Shopify login (jonathan@brenthelsnow.com) has no access to this store. Plan (12/7): make jonathan@brenthel.com the owner of the TTS store; Albert and other developers use free collaborator accounts (Basic plan allows no extra staff; Grow $105/mo monthly allows 5).
-- Course variants: 1-day 45647580823766 ($5,500) · 2-day 45775844475094 ($10,000) · 3-day 45775847686358 ($14,000) · Small Group 47007964430550 ($15,000; +heli 47007964266710 $16,500) · Large Group 47007965053142 ($30,000; +heli 47007965085910 $31,500) · Gift certificate (1-day) /cart/47375746138326:1.
-- To do once in: refund policy text at checkout, $4,000 helicopter product (then set HELI_VARIANT), gift card check, $5,383 vs $5,500 price mystery, abandoned-checkout email, Cowlendar (old booking app) review, Shop Pay Installments, Facebook & Instagram app (Pixel above, data sharing Maximum), Google & YouTube app (Ads 784-003-0811), webhooks to the Hub.
+- Access (12/10): Jonathan is store owner with his own brenthel.com login; store email jonathan@brenthel.com; Albert and Brian are collaborators. shop.brentheltts.com connected (not primary until GO). Products no-tax.
+- Course variants (no tax): 1-day 45647580823766 ($5,500) · 2-day 45775844475094 ($10,000) · 3-day 45775847686358 ($14,000) · Small Group 47007964430550 ($15,000; +heli 47007964266710 $16,500) · Large Group 47007965053142 ($30,000; +heli 47007965085910 $31,500) · Gift certificate (1-day) /cart/47375746138326:1.
+- Still to do: publish the helicopter product (68337447993558) to Online Store, gift card check, abandoned-checkout email, Shop Pay Installments, Facebook & Instagram app, Google & YouTube app, webhooks to the Hub. Cowlendar: uninstall on GO day.
 
 ## Go-live order (don't start until Jonathan says GO)
 1. Shopify: add shop.brentheltts.com, make it the primary domain.

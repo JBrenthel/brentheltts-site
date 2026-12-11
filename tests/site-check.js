@@ -62,10 +62,12 @@ async function openCalendar(page, url, selector) {
   await page.waitForSelector('.bk:not([hidden])');
 }
 async function showMonthOf(page, d) {
-  const want = d.toLocaleString('en-US', { month: 'long' }) + ' ' + d.getFullYear();
-  for (let i = 0; i < 14; i++) {
-    if ((await page.textContent('#bkMonth')).trim() === want) return;
-    await page.click('[data-bk-next]');
+  const want = d.getFullYear() * 12 + d.getMonth();
+  for (let i = 0; i < 24; i++) {
+    const shown = new Date('1 ' + (await page.textContent('#bkMonth')).trim());
+    const at = shown.getFullYear() * 12 + shown.getMonth();
+    if (at === want) return;
+    await page.click(at < want ? '[data-bk-next]' : '[data-bk-prev]');
   }
 }
 const dayBtn = (page, d) => page.locator(`.bk__day[data-d="${iso(d)}"]`);
@@ -95,6 +97,8 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
 
     await showMonthOf(page, dFree);
     await dayBtn(page, dFree).click();
+    const metaEvents = [];
+    await page.route(BASE + '/api/meta-event', r => { try { metaEvents.push(r.request().postDataJSON()); } catch (e) {} return r.fulfill({ status: 204, body: '' }); });
     await page.check('#bkHeli');
     check('summary shows course + helicopter total', /\$9,500/.test(await page.textContent('#bkSum')), await page.textContent('#bkSum'));
     await page.click('#bkGo');
@@ -102,13 +106,15 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     check('Continue goes to Shopify cart', carts.length === 1, carts.join(' '));
     if (carts[0]) {
       const { path: p, q } = cartParams(carts[0]);
-      check('cart has the 1-day variant', p === '/cart/45647580823766:1', p);
+      check('cart has the 1-day course + helicopter add-on', p === '/cart/45647580823766:1,68337447993558:1', p);
       check('order attribute Start date', q['attributes[Start date]'] === iso(dFree), q['attributes[Start date]']);
       check('order attribute Hold from Hub', q['attributes[Hold]'] === 'H-1001', q['attributes[Hold]']);
-      check('order attribute Add-on (heli billed separately)', /Helicopter.*billed separately/.test(q['attributes[Add-on]'] || ''));
+      check('order attribute Add-on (heli in checkout, not billed separately)', /Helicopter/.test(q['attributes[Add-on]'] || '') && !/billed separately/.test(q['attributes[Add-on]']));
       check('order attribute Ad source / Ad click', q['attributes[Ad source]'] === 'facebook' && q['attributes[Ad click]'] === 'Meta', JSON.stringify(q));
       check('order attribute Ad campaign', q['attributes[Ad campaign]'] === 'winter');
     }
+    const ic = metaEvents.find(e => e.event_name === 'InitiateCheckout');
+    check('InitiateCheckout value = course + helicopter ($9,500)', ic && ic.custom_data && ic.custom_data.value === 9500, JSON.stringify(ic && ic.custom_data));
     const h = hub.state.holds[0];
     check('hold request matches contract', h && h.body.site === 'tts' && h.body.courseKey === '1d' && h.body.seats === 1 && h.body.variant === 45647580823766 && h.dates[0] === iso(dFree), JSON.stringify(h && h.body));
     check('no JavaScript errors', !errors.length, errors.join(' | '));

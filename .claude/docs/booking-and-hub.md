@@ -6,7 +6,7 @@ The Hub (Jonathan's own app; test instance https://brenthel-hub-test.web.app) is
 - Paid in full at booking (no deposits). Checkout charges full price.
 - 4 trucks per day, weekdays only, earliest start = today + 3 days. Multi-day courses run on back-to-back days.
 - Small / Large Group days take every truck that day.
-- Helicopter for the day + aerial video: $4,000 add-on for 1/2/3-day courses (checkbox in the calendar). Billed separately until a Shopify product exists; then set HELI_VARIANT in main.js. Groups keep their own heli variants.
+- Helicopter for the day + aerial video: $4,000 add-on for 1/2/3-day courses (checkbox in the calendar). Shopify product "Helicopter for the Day + Aerial Video", variant 68337447993558 (`HELI_VARIANT` in main.js), goes in the same checkout as the course. Groups keep their own heli variants.
 - Gift = the 1-day Fundamentals certificate, $5,500, redeemed at Shopify checkout. No any-amount gift cards.
 - Cancellation policy (cancellation-policy.html, source tools/cancellation_body.html): no refunds (courses, add-ons, gift certificates); reschedule with 7+ days' notice -> full credit good 12 months from the original start date; under 7 days or no-show -> no credit. If the school cancels for weather/safety: free reschedule or credit (approved by Jonathan 12/9). Still to paste into Shopify > Settings > Policies > Refund policy.
 - Approved additions (12/6): Shopify order webhooks to the Hub, live seats, closed/blackout days, seat holds, helicopter Shopify product, post-purchase confirmation email/text with waiver + client page, reschedule/credit flow in the Hub, gift card check, Shop Pay Installments, go-live test order.

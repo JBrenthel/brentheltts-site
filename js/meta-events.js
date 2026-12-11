@@ -29,7 +29,8 @@
     '47007964266710': { name: 'Small Group + Helicopter', value: 16500 },
     '47007965053142': { name: 'Large Group', value: 30000 },
     '47007965085910': { name: 'Large Group + Helicopter', value: 31500 },
-    '47375746138326': { name: '1-Day Gift Certificate', value: 5500 }
+    '47375746138326': { name: '1-Day Gift Certificate', value: 5500 },
+    '68337447993558': { name: 'Helicopter for the Day + Aerial Video', value: 4000 }
   };
 
   var PAGES = {
@@ -114,11 +115,17 @@
     if (!isNaN(v)) d.value = v;
     return d;
   }
+  // Cart permalink /cart/<variant>:<qty>[,<variant>:<qty>...] -> every item, summed (course + helicopter add-on).
   function cartData(href) {
-    var m = String(href).match(/\/cart\/(\d+):/);
-    var info = m && VARIANTS[m[1]];
-    return info ? { content_name: info.name, content_ids: [m[1]], content_type: 'product', value: info.value, currency: 'USD' }
-                : { content_category: 'TTS checkout' };
+    var m = String(href).match(/\/cart\/([\d:,]+)/);
+    var ids = [], names = [], value = 0;
+    (m ? m[1].split(',') : []).forEach(function (part) {
+      var p = part.split(':'), info = VARIANTS[p[0]];
+      if (!info) return;
+      ids.push(p[0]); names.push(info.name); value += info.value * (parseInt(p[1], 10) || 1);
+    });
+    return ids.length ? { content_name: names.join(' + '), content_ids: ids, content_type: 'product', value: value, currency: 'USD' }
+                      : { content_category: 'TTS checkout' };
   }
 
   var atcSent = {};

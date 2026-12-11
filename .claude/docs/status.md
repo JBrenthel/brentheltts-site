@@ -1,4 +1,4 @@
-# TTS site status (Dec 8 2026)
+# TTS site status (Dec 11 2026)
 
 Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS rows only). Keep this file current as items close.
 
@@ -9,7 +9,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 2 New site vs old | Done | - |
 | 3 Booking features | Mostly done | Hub endpoints (lead, availability, hold, Shopify webhooks, Booking desk) |
 | 4 Suggestions and updates | Mostly done | Shopify apps (Meta + Google Purchase), Shop Pay Installments |
-| 5 Go live | Ready, not started | Shopify owner login, then Jonathan's GO |
+| 5 Go live | Ready, not started | Server prep (server-go-live.md steps 0-3, not verified yet), publish helicopter product, then Jonathan's GO |
 
 ## Open
 | Task | Who | Status | Notes |
@@ -21,18 +21,28 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Shopify webhooks (paid/cancelled/refunded) -> Hub | Jonathan | To do | booking-and-hub.md section 4 |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
-| TTS Shopify: jonathan@brenthel.com as store owner, sign in in Chrome | Jonathan | To do | Unblocks every Shopify item; step-by-step in shopify-checklist.md |
-| Shopify: Facebook & Instagram app (Pixel 1053108124498133, Maximum) | Both | Blocked | Sends Purchase to Meta |
-| Shopify: Google & YouTube app (Ads 784-003-0811) | Both | Blocked | Sends Purchase to Google |
-| Shopify: $4,000 helicopter product, then set HELI_VARIANT in main.js | Both | Blocked | |
-| Shopify: gift certificate is a real gift card that redeems at checkout | Both | Blocked | |
-| Shopify: paste cancellation policy into Refund policy | Both | Blocked | |
-| Shopify: $5,383 vs $5,500 checkout price; abandoned-checkout email; Cowlendar review | Both | Blocked | |
+| Server prep for brentheltts.com: SSH key, Origin CA cert, prod nginx site without noindex (server-go-live.md steps 0-3) | Both | Not verified | Jonathan thinks it is done. Cloud sessions can't SSH (port 22 blocked, HTTPS only): check from Claude Code on Jonathan's PC, step 1 of server-go-live.md |
+| Shopify: publish "Helicopter for the Day + Aerial Video" to the Online Store channel | Jonathan | To do | Product exists (variant 68337447993558, $4,000, no tax) but is on no sales channel (checked 12/11), so cart links with the add-on fail. Then test a 1-day + helicopter checkout from test.brentheltts.com |
+| Shopify: Facebook & Instagram app (Pixel 1053108124498133, Maximum) | Jonathan | To do | Sends Purchase to Meta |
+| Shopify: Google & YouTube app (Ads 784-003-0811) | Jonathan | To do | Sends Purchase to Google |
+| Shopify: gift certificate is a real gift card that redeems at checkout | Jonathan | To do | |
+| Shopify: abandoned-checkout email | Jonathan | To do | |
+| Cowlendar: move any upcoming bookings to the Hub, then uninstall | Jonathan | GO day | Decided 12/10: uninstall on GO day, not before |
 | Shopify: Shop Pay Installments / financing | Jonathan | To do | |
-| Go live 1-4 + remove META_TEST_EVENT_CODE | Both | To do | Only on Jonathan's GO; steps in infrastructure.md |
+| Go live: Shopify primary domain -> shop.brentheltts.com, cutover, DNS, Worker route, remove META_TEST_EVENT_CODE | Both | To do | Only on Jonathan's GO; server-go-live.md step 4 |
 | Go-live test order with 100% code, then cancel | Both | To do | |
 
+## Decisions (12/10)
+- Prices stay $5,500 / $10,000 / $14,000 (1 / 2 / 3 day). Discount code BlackFriday10 stays on.
+- Shopify products are no-tax.
+- Cowlendar is uninstalled on GO day, not before.
+
 ## Done
+- Dec 10: TTS Shopify access sorted. Owner login is Jonathan's own brenthel.com address (not the old shared Gmail); store email jonathan@brenthel.com. Albert + Brian stay collaborators.
+- Dec 10: Shopify refund policy (= cancellation policy, incl. weather/safety paragraph) and privacy policy published.
+- Dec 10: shop.brentheltts.com Connected in Shopify > Domains (not primary yet); Cloudflare `shop CNAME shops.myshopify.com` (DNS only).
+- Dec 10: Helicopter add-on product created in Shopify (variant 68337447993558, $4,000, no tax). Dec 11: site sends it in the same checkout (`HELI_VARIANT` in main.js, js/meta-events.js counts it in InitiateCheckout value); not live in checkout until the product is published (see Open).
+- Dec 11: "Craig Christys" -> "Craig Christy" on wins.html. site-check.js month navigation fixed for months that cross the year; 36 checks pass.
 - Hetzner server brenthel-web; GitHub auto-publish every minute; Cloudflare DNS, SSL Full (strict), Web Analytics.
 - New vs old site review. Photos + hero video on our server (home page 14.4 MB -> 2.6 MB; video 14 MB -> 1.4 MB).
 - SEO: tags, business JSON-LD, sitemap, 4 landing pages, FAQ schema, Google reviews section. Redirects for all old Shopify URLs.
