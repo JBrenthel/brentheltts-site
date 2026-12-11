@@ -30,6 +30,7 @@
     '47007965053142': { name: 'Large Group', value: 30000 },
     '47007965085910': { name: 'Large Group + Helicopter', value: 31500 },
     '47375746138326': { name: '1-Day Gift Certificate', value: 5500 },
+    '68337801232598': { name: 'Gift Card - 1 Day Fundamentals', value: 5500 },
     '68337447993558': { name: 'Helicopter for the Day + Aerial Video', value: 4000 }
   };
 

@@ -18,14 +18,14 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Check each Hub endpoint once deployed: `node tests/hub-check.js` | Both | To do | Needs network access to the Hub (blocked in the 12/8 cloud session) |
 | Hub /api/availability (live seats) | Jonathan | To do | Site side live |
 | Hub /api/hold (seat holds) | Jonathan | To do | Site side live |
-| Shopify webhooks (paid/cancelled/refunded) -> Hub | Jonathan | To do | booking-and-hub.md section 4 |
+| Shopify webhooks (paid/cancelled/refunded) -> Hub | Jonathan | To do | Once the Hub endpoint is live; booking-and-hub.md section 4 |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
 | Server prep for brentheltts.com: SSH key, Origin CA cert, prod nginx site without noindex (server-go-live.md steps 0-3) | Both | Not verified | Jonathan thinks it is done. Cloud sessions can't SSH (port 22 blocked, HTTPS only): check from Claude Code on Jonathan's PC, step 1 of server-go-live.md |
 | Test a 1-day + helicopter checkout from test.brentheltts.com (cart should show $9,500) | Jonathan | To do | Helicopter product published to Online Store 12/11 |
-| Shopify: Facebook & Instagram app (Pixel 1053108124498133, Maximum) | Jonathan | To do | Sends Purchase to Meta |
-| Shopify: Google & YouTube app (Ads 784-003-0811) | Jonathan | To do | Sends Purchase to Google |
-| Shopify: gift certificate is a real gift card that redeems at checkout | Jonathan | To do | |
+| Shopify ownership to the main jonathan@brenthel.com login | Jonathan | Waiting on Shopify Support | Open support case (number in Jonathan's email / Shopify Support Inbox). Chat closed waiting on "is 713e42-a8 the right store?": reply in Support Inbox or open a new chat citing the case. Keep Shopify Payments on meanwhile |
+| Order #1012 (12/9, 1-day, $4,950 with BlackFriday10) came through the old site with no dates | Jonathan | To do | Contact the customer to pick dates; enter in the Hub/Booking desk |
+| Archive old "Gift Certificate - 1 Day" (variant 47375746138326) | Jonathan | GO day | OK'd 12/10 once site links switch. Test site switched 12/11, but the live old Shopify site still links it, so archive at GO |
 | Shopify: abandoned-checkout email | Jonathan | To do | |
 | Cowlendar: move any upcoming bookings to the Hub, then uninstall | Jonathan | GO day | Decided 12/10: uninstall on GO day, not before |
 | Shopify: Shop Pay Installments / financing | Jonathan | To do | |
@@ -33,12 +33,15 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Go-live test order with 100% code, then cancel | Both | To do | |
 
 ## Decisions (12/10)
-- Prices stay $5,500 / $10,000 / $14,000 (1 / 2 / 3 day). Discount code BlackFriday10 stays on.
-- Shopify products are no-tax.
+- Prices stay $5,500 / $10,000 / $14,000 (1 / 2 / 3 day). BlackFriday10 (automatic 10% off) stays on; JJtest code deactivated 12/10.
+- Shopify products are no-tax (every course, group, helicopter and gift variant taxable = false).
 - Cowlendar is uninstalled on GO day, not before.
 
 ## Done
-- Dec 10: TTS Shopify access sorted. Owner login is Jonathan's own brenthel.com address (not the old shared Gmail); store email jonathan@brenthel.com. Albert + Brian stay collaborators.
+- Dec 10: TTS Shopify access sorted. Owner login moved off the old shared Gmail to a plus-address of Jonathan's brenthel.com inbox (that login also owns one other store); store contact email jonathan@brenthel.com (was mark@). Albert + Brian stay collaborators.
+- Dec 10: Gift card: real Shopify gift card "Gift Card - 1 Day Fundamentals", $5,500, no tax, variant 68337801232598. Dec 11: every site gift link switched: Buy buttons -> /cart/68337801232598:1, nav/footer "Gift Cards" + Details -> gift-experience.html (GIFT in tools/extras.py, VARIANTS in js/meta-events.js, cutover.py simplified).
+- Dec 10: Google & YouTube app moved from bp@ / Ads 256-093-0996 to jonathan@brenthel.com / Ads 784-003-0811, conversion measurement on (Checkout completed = primary, others secondary), customer events Server + Web (Optimized). Merchant Center not connected (not needed).
+- Dec 10: Facebook & Instagram app installed, "Ads only" setup, portfolio Brenthel Industries, dataset Brenthel TTS 1053108124498133, catalog created (no FB shop), customer events Server + Web (Optimized). Sends Purchase to Meta.
 - Dec 10: Shopify refund policy (= cancellation policy, incl. weather/safety paragraph) and privacy policy published.
 - Dec 10: shop.brentheltts.com Connected in Shopify > Domains (not primary yet); Cloudflare `shop CNAME shops.myshopify.com` (DNS only).
 - Dec 10: Helicopter add-on product created in Shopify (variant 68337447993558, $4,000, no tax). Dec 11: site sends it in the same checkout (`HELI_VARIANT` in main.js, js/meta-events.js counts it in InitiateCheckout value); published to the Online Store channel 12/11 (product page /products/helicopter-add-on exists on the old Shopify site; it's in no collection).

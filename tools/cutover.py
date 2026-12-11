@@ -10,10 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OLD, NEW = "https://brentheltts.com", "https://shop.brentheltts.com"
 SWAPS = [
-    (f"{OLD}/cart/", f"{NEW}/cart/"),                                   # course + gift cart links
-    (f"{OLD}/products/gift-certificate", f"{NEW}/products/gift-certificate"),
+    (f"{OLD}/cart/", f"{NEW}/cart/"),                                   # course + gift card cart links (also GIFT in extras.py)
     (f"const STORE = '{OLD}';", f"const STORE = '{NEW}';"),            # booking calendar checkout
-    (f'GIFT = "{OLD}/products/gift-certificate"', f'GIFT = "{NEW}/products/gift-certificate"'),
 ]
 files = [p for p in ROOT.glob("*.html") if "?" not in p.name] + [ROOT / "main.js", ROOT / "tools" / "extras.py"]
 changed = 0

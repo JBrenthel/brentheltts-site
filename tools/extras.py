@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOOK = "options.html"
-GIFT = "https://brentheltts.com/products/gift-certificate"
+GIFT = "https://brentheltts.com/cart/68337801232598:1"   # real Shopify gift card "Gift Card - 1 Day Fundamentals" ($5,500)
 
 
 def log(*a):
