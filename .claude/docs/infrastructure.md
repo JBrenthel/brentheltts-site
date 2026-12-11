@@ -30,7 +30,8 @@
 ## Shopify (store 713e42-a8, checkout only)
 - Access (12/10): Jonathan is store owner with his own brenthel.com login; store email jonathan@brenthel.com; Albert and Brian are collaborators. shop.brentheltts.com connected (not primary until GO). Products no-tax.
 - Course variants (no tax): 1-day 45647580823766 ($5,500) · 2-day 45775844475094 ($10,000) · 3-day 45775847686358 ($14,000) · Small Group 47007964430550 ($15,000; +heli 47007964266710 $16,500) · Large Group 47007965053142 ($30,000; +heli 47007965085910 $31,500) · Gift certificate (1-day) /cart/47375746138326:1.
-- Still to do: publish the helicopter product (68337447993558) to Online Store, gift card check, abandoned-checkout email, Shop Pay Installments, Facebook & Instagram app, Google & YouTube app, webhooks to the Hub. Cowlendar: uninstall on GO day.
+- Helicopter add-on 68337447993558 published to Online Store (12/11).
+- Still to do: gift card check, abandoned-checkout email, Shop Pay Installments, Facebook & Instagram app, Google & YouTube app, webhooks to the Hub. Cowlendar: uninstall on GO day.
 
 ## Go-live order (don't start until Jonathan says GO)
 1. Shopify: add shop.brentheltts.com, make it the primary domain.

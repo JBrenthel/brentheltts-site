@@ -9,7 +9,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 2 New site vs old | Done | - |
 | 3 Booking features | Mostly done | Hub endpoints (lead, availability, hold, Shopify webhooks, Booking desk) |
 | 4 Suggestions and updates | Mostly done | Shopify apps (Meta + Google Purchase), Shop Pay Installments |
-| 5 Go live | Ready, not started | Server prep (server-go-live.md steps 0-3, not verified yet), publish helicopter product, then Jonathan's GO |
+| 5 Go live | Ready, not started | Server prep (server-go-live.md steps 0-3, not verified yet), helicopter checkout test, then Jonathan's GO |
 
 ## Open
 | Task | Who | Status | Notes |
@@ -22,7 +22,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
 | Server prep for brentheltts.com: SSH key, Origin CA cert, prod nginx site without noindex (server-go-live.md steps 0-3) | Both | Not verified | Jonathan thinks it is done. Cloud sessions can't SSH (port 22 blocked, HTTPS only): check from Claude Code on Jonathan's PC, step 1 of server-go-live.md |
-| Shopify: publish "Helicopter for the Day + Aerial Video" to the Online Store channel | Jonathan | To do | Product exists (variant 68337447993558, $4,000, no tax) but is on no sales channel (checked 12/11), so cart links with the add-on fail. Then test a 1-day + helicopter checkout from test.brentheltts.com |
+| Test a 1-day + helicopter checkout from test.brentheltts.com (cart should show $9,500) | Jonathan | To do | Helicopter product published to Online Store 12/11 |
 | Shopify: Facebook & Instagram app (Pixel 1053108124498133, Maximum) | Jonathan | To do | Sends Purchase to Meta |
 | Shopify: Google & YouTube app (Ads 784-003-0811) | Jonathan | To do | Sends Purchase to Google |
 | Shopify: gift certificate is a real gift card that redeems at checkout | Jonathan | To do | |
@@ -41,7 +41,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 - Dec 10: TTS Shopify access sorted. Owner login is Jonathan's own brenthel.com address (not the old shared Gmail); store email jonathan@brenthel.com. Albert + Brian stay collaborators.
 - Dec 10: Shopify refund policy (= cancellation policy, incl. weather/safety paragraph) and privacy policy published.
 - Dec 10: shop.brentheltts.com Connected in Shopify > Domains (not primary yet); Cloudflare `shop CNAME shops.myshopify.com` (DNS only).
-- Dec 10: Helicopter add-on product created in Shopify (variant 68337447993558, $4,000, no tax). Dec 11: site sends it in the same checkout (`HELI_VARIANT` in main.js, js/meta-events.js counts it in InitiateCheckout value); not live in checkout until the product is published (see Open).
+- Dec 10: Helicopter add-on product created in Shopify (variant 68337447993558, $4,000, no tax). Dec 11: site sends it in the same checkout (`HELI_VARIANT` in main.js, js/meta-events.js counts it in InitiateCheckout value); published to the Online Store channel 12/11 (product page /products/helicopter-add-on exists on the old Shopify site; it's in no collection).
 - Dec 11: "Craig Christys" -> "Craig Christy" on wins.html. site-check.js month navigation fixed for months that cross the year; 36 checks pass.
 - Hetzner server brenthel-web; GitHub auto-publish every minute; Cloudflare DNS, SSL Full (strict), Web Analytics.
 - New vs old site review. Photos + hero video on our server (home page 14.4 MB -> 2.6 MB; video 14 MB -> 1.4 MB).

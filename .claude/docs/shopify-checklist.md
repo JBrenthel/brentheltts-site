@@ -1,6 +1,6 @@
 # TTS Shopify checklist (store 713e42-a8)
 
-Status 12/11: done = owner access (step 0), refund + privacy policies (step 1), helicopter product created (step 2, still needs publishing to the Online Store channel), shop.brentheltts.com connected (step 8 first half). Products are no-tax; prices stay $5,500 / $10,000 / $14,000 and BlackFriday10 stays on (step 4 closed). Cowlendar: uninstall on GO day.
+Status 12/11: done = owner access (step 0), refund + privacy policies (step 1), helicopter product created and published to Online Store (step 2), shop.brentheltts.com connected (step 8 first half). Products are no-tax; prices stay $5,500 / $10,000 / $14,000 and BlackFriday10 stays on (step 4 closed). Cowlendar: uninstall on GO day.
 
 Written 12/8/2026 so the Shopify items go fast once Jonathan is signed in. Shopify is checkout only (see CLAUDE.md).
 Jonathan does every login and every account/billing/app change himself. Claude does the site-side follow-ups marked **Site**.
