@@ -194,7 +194,7 @@
         <div class="gbook__sum-row"><span>Package</span><span id="gSumBase">$15,000</span></div>
         <div class="gbook__sum-row"><span>Helicopter support</span><span id="gSumHeli">No</span></div>
         <div class="gbook__sum-total"><span>Total</span><span id="gSumTotal">$15,000</span></div>
-        <a id="gBookBtn" href="https://brentheltts.com/cart/47007964430550:1" data-book="small" data-heli="no" class="btn btn--avail btn--lg gbook__btn">
+        <a id="gBookBtn" href="https://shop.brentheltts.com/cart/47007964430550:1" data-book="small" data-heli="no" class="btn btn--avail btn--lg gbook__btn">
           Pick a Date &amp; Book
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -255,7 +255,7 @@
     $('gSumBase').textContent = money(p.no[1]);
     $('gSumHeli').textContent = heli === 'yes' ? '+$1,500' : 'No';
     $('gSumTotal').textContent = money(v[1]);
-    $('gBookBtn').href = 'https://brentheltts.com/cart/' + v[0] + ':1';
+    $('gBookBtn').href = 'https://shop.brentheltts.com/cart/' + v[0] + ':1';
     $('gBookBtn').dataset.book = pkg;
     $('gBookBtn').dataset.heli = heli;
   }

@@ -197,7 +197,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
    cart permalink with the course in the cart and the booking saved as order attributes:
    Start date / Course / Dates (what the staff email + Jonathan's Hub read). */
 (function () {
-  const STORE = 'https://brentheltts.com';
+  const STORE = 'https://shop.brentheltts.com';
   const COURSES = {
     '1d':    { name: 'Fundamentals - 1 Day',            days: 1, variant: 45647580823766, price: 5500 },
     '2d':    { name: 'Getting the Hang of It - 2 Day',  days: 2, variant: 45775844475094, price: 10000 },
