@@ -1,6 +1,6 @@
 # TTS site infrastructure (as of Dec 7 2026)
 
-## Server: brenthel-web (Hetzner Cloud)
+## Server: brenthel-school (Hetzner Cloud; named brenthel-web until Dec 13 2026)
 - CPX11 (2 vCPU, 2 GB, 40 GB), Hillsboro OR, Ubuntu 26.04, daily backups. ~$25/mo.
 - IPv4 5.78.204.36 (Primary IP, survives rebuilds). Hetzner project 16489380, server id 179168438. Root password reset by Jonathan 12/13 (he has it). SSH: `ssh -i ~/.ssh/brenthel_web root@5.78.204.36` (key on Jonathan's PC; public half .claude/server/claude-code.pub). The Hetzner web console mistypes shifted symbols (~ & > _): run repo scripts instead of typing them (e.g. .claude/server/add-key.sh).
 - Production nginx site /etc/nginx/sites-available/brentheltts.com (from setup-prod.sh) with Cloudflare Origin CA cert /etc/ssl/brentheltts/origin.pem (expires 2041-12-09); test site file unchanged.

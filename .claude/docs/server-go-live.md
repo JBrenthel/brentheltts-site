@@ -1,6 +1,6 @@
 # Server items for go-live (for Claude Code)
 
-Goal: make the brenthel-web server (5.78.204.36) ready to serve **brentheltts.com** before the DNS switch:
+Goal: make the brenthel-school server (5.78.204.36) ready to serve **brentheltts.com** before the DNS switch:
 production nginx site, certificate, no "noindex". The test host keeps its noindex.
 All of this is safe to do now: until Cloudflare DNS is switched (Jonathan's GO), brentheltts.com still points at Shopify.
 
@@ -9,12 +9,12 @@ because the server pulls this repo every minute). The `.claude/` folder is not s
 
 ## 0. Get shell access (one time, needs Jonathan)
 The server was built by cloud-init with no SSH key. Root password was emailed by Hetzner when it was built (Jonathan has it).
-Note: the Hetzner login Jonathan used on 12/7 showed no servers in project 16489380. Use the Hetzner account that owns brenthel-web.
+Note: the Hetzner login Jonathan used on 12/7 showed no servers in project 16489380. Use the Hetzner account that owns brenthel-school.
 
 1. Claude Code, on Jonathan's PC: make a key (Windows has OpenSSH):
    `ssh-keygen -t ed25519 -f ~/.ssh/brenthel_web -C claude-code-brenthel-web` (no passphrase, or Jonathan's choice).
 2. Claude Code: commit the PUBLIC key to `.claude/server/claude-code.pub` and push (public keys are safe in a public repo; never commit the private key). Wait ~60 s for the server to pull.
-3. Jonathan: Hetzner Console -> brenthel-web -> "Console" (web terminal) -> log in as root with the password, then type exactly:
+3. Jonathan: Hetzner Console -> brenthel-school -> "Console" (web terminal) -> log in as root with the password, then type exactly:
    `mkdir -p ~/.ssh && cat /srv/brentheltts/.claude/server/claude-code.pub >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys`
 4. Claude Code: `ssh -i ~/.ssh/brenthel_web root@5.78.204.36 hostname` should print the host name. ufw already allows port 22.
 From here Claude Code runs everything over SSH. Never put the root password in the repo or in chat.

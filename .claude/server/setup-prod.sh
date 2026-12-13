@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepare brentheltts.com + www on the brenthel-web server (Hetzner). Run as root ON THE SERVER.
+# Prepare brentheltts.com + www on the brenthel-school server (Hetzner). Run as root ON THE SERVER.
 # Safe before go-live: DNS for brentheltts.com still points at Shopify, so nothing changes for visitors
 # until Cloudflare DNS is switched. Uses a Cloudflare Origin CA certificate (works with SSL Full (strict),
 # needs no DNS change, valid 15 years). The private key is made here and never leaves the server.

@@ -1,6 +1,6 @@
 /* ============================================================
    Cloudflare Worker: POST /api/meta-event for brentheltts.com (and test.)
-   Our site is static files on nginx (brenthel-web), so the Conversions API
+   Our site is static files on nginx (brenthel-school), so the Conversions API
    endpoint runs here on Cloudflare instead of an Express server.
 
    Routes:   test.brentheltts.com/api/meta-event   (now)

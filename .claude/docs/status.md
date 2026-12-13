@@ -15,7 +15,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 (12/13: site now uses the live Hub https://hub.brenthel.com for seats, holds and leads; Shopify webhooks for order paid/cancelled/updated and refunds point at hub.brenthel.com/api/shopify/webhook. Contact-form test lead and order #1012 (Arrive & Drive, Thu 12/17) confirmed in the Hub; Cowlendar uninstalled (last charge on the Jan 9 bill); old Gift Certificate product already archived; Brian emailed for a portal lead address.)
 | Task | Who | Status | Notes |
 |---|---|---|---|
-| Lead email from the Hub to info@brenthel.com | Jonathan | Check | 12/13 contact-form test lead reached the Hub (confirmed), but no email arrived; Hub emails were still marked [TEST copy] |
+| Lead email from the Hub to info@brenthel.com | Jonathan | Not working | 12/13 contact-form test lead reached the Hub (confirmed), but the Hub sent no email (Jonathan confirmed). Hub side: its emails were still marked [TEST copy], so its sending looks to be in test mode. Fix in the Hub project, not this repo |
 | Run `node tests/hub-check.js` against hub.brenthel.com | Both | To do | Node not installed on this PC 12/13; curl checks passed (CORS, availability) |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
@@ -32,7 +32,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 - Cowlendar is uninstalled on GO day, not before.
 
 ## Done
-- Dec 13: GO-LIVE. brentheltts.com now served by brenthel-web. Server: Claude Code SSH key (~/.ssh/brenthel_web on Jonathan's PC), Cloudflare Origin CA cert (to 2041), prod nginx site (no noindex). Shopify primary = shop.brentheltts.com; Cutover action ran (commit af0c6cc); Cloudflare `@ A 5.78.204.36` + `www CNAME brentheltts.com` proxied; redirect rules /cart* and /account* -> shop (302, keep query); Worker route brentheltts.com/api/meta-event (fail open); META_TEST_EVENT_CODE deleted. Search Console domain property verified under jonathan@brenthel.com (new TXT), sitemap submitted (16 pages, Success).
+- Dec 13: GO-LIVE. brentheltts.com now served by brenthel-school. Server: Claude Code SSH key (~/.ssh/brenthel_web on Jonathan's PC), Cloudflare Origin CA cert (to 2041), prod nginx site (no noindex). Shopify primary = shop.brentheltts.com; Cutover action ran (commit af0c6cc); Cloudflare `@ A 5.78.204.36` + `www CNAME brentheltts.com` proxied; redirect rules /cart* and /account* -> shop (302, keep query); Worker route brentheltts.com/api/meta-event (fail open); META_TEST_EVENT_CODE deleted. Search Console domain property verified under jonathan@brenthel.com (new TXT), sitemap submitted (16 pages, Success).
 - Dec 10: TTS Shopify access sorted. Owner login moved off the old shared Gmail to a plus-address of Jonathan's brenthel.com inbox (that login also owns one other store); store contact email jonathan@brenthel.com (was mark@). Albert + Brian stay collaborators.
 - Dec 10: Gift card: real Shopify gift card "Gift Card - 1 Day Fundamentals", $5,500, no tax, variant 68337801232598. Dec 11: every site gift link switched: Buy buttons -> /cart/68337801232598:1, nav/footer "Gift Cards" + Details -> gift-experience.html (GIFT in tools/extras.py, VARIANTS in js/meta-events.js, cutover.py simplified).
 - Dec 10: Google & YouTube app moved from bp@ / Ads 256-093-0996 to jonathan@brenthel.com / Ads 784-003-0811, conversion measurement on (Checkout completed = primary, others secondary), customer events Server + Web (Optimized). Merchant Center not connected (not needed).
@@ -42,7 +42,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 - Dec 10: shop.brentheltts.com Connected in Shopify > Domains (not primary yet); Cloudflare `shop CNAME shops.myshopify.com` (DNS only).
 - Dec 10: Helicopter add-on product created in Shopify (variant 68337447993558, $4,000, no tax). Dec 11: site sends it in the same checkout (`HELI_VARIANT` in main.js, js/meta-events.js counts it in InitiateCheckout value); published to the Online Store channel 12/11 (product page /products/helicopter-add-on exists on the old Shopify site; it's in no collection).
 - Dec 11: "Craig Christys" -> "Craig Christy" on wins.html. site-check.js month navigation fixed for months that cross the year; 36 checks pass.
-- Hetzner server brenthel-web; GitHub auto-publish every minute; Cloudflare DNS, SSL Full (strict), Web Analytics.
+- Hetzner server brenthel-school; GitHub auto-publish every minute; Cloudflare DNS, SSL Full (strict), Web Analytics.
 - New vs old site review. Photos + hero video on our server (home page 14.4 MB -> 2.6 MB; video 14 MB -> 1.4 MB).
 - SEO: tags, business JSON-LD, sitemap, 4 landing pages, FAQ schema, Google reviews section. Redirects for all old Shopify URLs.
 - On-site booking calendar; ad source/campaign/referrer/landing page saved on Shopify orders.
