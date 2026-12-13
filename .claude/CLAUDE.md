@@ -18,6 +18,7 @@ Built Dec 2026 in Claude Cowork; moved to Claude Code for ongoing work. Backgrou
 - Push to `main` = live on https://test.brentheltts.com within ~60 s (server `brenthel-school` pulls the repo every minute with `git fetch && git reset --hard origin/main`). Check https://test.brentheltts.com/server-status.txt for the commit it's on.
 - Since Dec 13 2026 production https://brentheltts.com is served by the same server and the same commit (push to `main` = live on both within ~60 s). Shopify checkout lives at shop.brentheltts.com. The test host stays noindex.
 - Repo is PUBLIC: never commit secrets, tokens, passwords or personal home addresses. Secrets live only in Cloudflare Worker settings.
+- Caching: Cloudflare and browsers keep .js/.css for 7 days. Pages load `main.js?v=YYYYMMDD` and `/js/hub-form.js?v=YYYYMMDD`: when you change either file, bump the `?v=` in every *.html (and check from outside with `curl -sI`, look at `cf-cache-status`). A change pushed without it stays invisible for up to a week (happened 12/13).
 - `.claude/` (dot folder) is not served by nginx (dotfiles denied), so docs here stay off the website.
 
 ## Generated content - edit the source, not the output
