@@ -9,7 +9,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 2 New site vs old | Done | - |
 | 3 Booking features | Mostly done | Hub endpoints (lead, availability, hold, Shopify webhooks, Booking desk) |
 | 4 Suggestions and updates | Mostly done | Shop Pay Installments, abandoned-checkout email (Meta + Google apps done 12/10; they send Purchase, the site never does) |
-| 5 Go live | LIVE Dec 13 2026 | Go-live test order; helicopter checkout test; redirects for 2 new product URLs |
+| 5 Go live | LIVE Dec 13 2026 | Go-live test order; helicopter checkout test |
 
 ## Open
 | Task | Who | Status | Notes |
@@ -22,7 +22,6 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
 | Leads copy to Brian's portal (portal.brenthel.com) as a double check | Jonathan + Brian | To do | Jonathan asked 12/13. Portal is iframe-only (embed/v1.js); needs a lead API/webhook from Brian, then the Hub or hub-form.js can forward a copy |
-| Old Shopify URLs /products/helicopter-add-on and /products/gift-card-1-day-fundamentals 404 on the new site | Claude | To do | Add redirect stubs in tools/extras.py |
 | Test a 1-day + helicopter checkout from test.brentheltts.com (cart should show $9,500) | Jonathan | To do | Helicopter product published to Online Store 12/11 |
 | Shopify ownership to the main jonathan@brenthel.com login | Jonathan | Waiting on Shopify Support | Open support case (number in Jonathan's email / Shopify Support Inbox). Chat closed waiting on "is 713e42-a8 the right store?": reply in Support Inbox or open a new chat citing the case. Keep Shopify Payments on meanwhile |
 | Order #1012 (12/9, 1-day, $4,950 with BlackFriday10) came through the old site with no dates | Jonathan | To do | Contact the customer to pick dates; enter in the Hub/Booking desk |
