@@ -224,11 +224,20 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   let SEATS = { capacity: 4, booked: {}, closed: {} };
   let onSeats = () => {};
   const timed = ms => { if (!window.AbortController) return undefined; const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+  // Live-ness: seatsLive = last answer came from the Hub; seatsAt = when. If the Hub was slow or down
+  // (e.g. while it redeploys), the backup file is shown and the Hub is tried again after 5 s and 30 s,
+  // and again every time the calendar opens, so a hiccup never leaves stale seats on screen.
+  let seatsLive = false, seatsAt = 0, retries = 0;
   function loadSeats() {
     return fetch(HUB + '/api/availability?site=tts', { cache: 'no-store', signal: timed(4000) })
       .then(r => { if (!r.ok) throw new Error('hub ' + r.status); return r.json(); })
-      .catch(() => fetch('data/seats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null))
-      .then(j => { if (j && typeof j === 'object') { SEATS = Object.assign({ capacity: 4, booked: {}, closed: {} }, j); onSeats(); } })
+      .then(j => { seatsLive = true; retries = 0; return j; })
+      .catch(() => {
+        seatsLive = false;
+        if (retries < 2) setTimeout(loadSeats, retries++ ? 30000 : 5000);
+        return fetch('data/seats.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
+      })
+      .then(j => { if (j && typeof j === 'object') { SEATS = Object.assign({ capacity: 4, booked: {}, closed: {} }, j); seatsAt = Date.now(); onSeats(); } })
       .catch(() => {});
   }
   loadSeats();
@@ -359,6 +368,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     el.hidden = false;
     document.documentElement.classList.add('bk-open');
     render();
+    if (!seatsLive || Date.now() - seatsAt > 60000) loadSeats();   // fresh seats each time the calendar opens
     el.querySelector('.bk__x').focus();
   }
   function close() { el.hidden = true; document.documentElement.classList.remove('bk-open'); }

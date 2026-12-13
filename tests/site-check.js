@@ -23,8 +23,11 @@ function nextWeekdays(from, count, pred = () => true) {
   return out;
 }
 const firstOk = addDays(today, 3);
-// Test days: pick weekdays a few weeks out so they don't clash with the lead-time rule.
-const [dFull, dClosed, dOneLeft, dFree, dSnipe, dGroupBusy] = nextWeekdays(addDays(today, 14), 6);
+// Test days: pick weekdays a few weeks out so they don't clash with the lead-time rule, and that the
+// backup file data/seats.json leaves open (the Hub-down tests fall back to it).
+const BACKUP = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seats.json'), 'utf8')); } catch (e) { return {}; } })();
+const backupOpen = d => !((BACKUP.booked || {})[iso(d)]) && !((BACKUP.closed || {})[iso(d)]);
+const [dFull, dClosed, dOneLeft, dFree, dSnipe, dGroupBusy] = nextWeekdays(addDays(today, 14), 6, backupOpen);
 const friday = nextWeekdays(addDays(today, 14), 1, d => d.getDay() === 5)[0];
 
 let failed = 0;
