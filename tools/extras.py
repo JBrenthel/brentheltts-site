@@ -298,6 +298,8 @@ REDIRECTS = {
     "products/basic-training-complete-race-ready": "you-drive.html",
     "products/small-group": "ride-along.html", "products/large-group": "ride-along.html",
     "products/gift-certificate": "gift-experience.html",
+    "products/gift-card-1-day-fundamentals": "gift-experience.html",
+    "products/helicopter-add-on": "you-drive.html#courses",
     "collections/frontpage": "", "collections/all": "options.html", "collections": "options.html",
     "blogs/news": "", "search": "",
 }
