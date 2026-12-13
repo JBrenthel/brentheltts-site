@@ -133,10 +133,36 @@ Expect: DOMAIN 200, www 301 to https://DOMAIN/, no noindex.
 **Lesson:** run the check a few seconds after the reload; our first check ran too early and showed the old answers.
 Make sure the existing `test.brentheltts.com` block still answers 200 (it is the catch-all `_` server).
 
-## 5. Old URLs (before GO)
-List the old site's URLs (its sitemap.xml, Google Search Console pages, menus, ads, printed links) and make each one
-land somewhere: a redirect stub page or an nginx `return 301`. On brentheltts.com two products added late
-(helicopter add-on, gift card) were missed at first; check the newest pages/products too.
+## 5. Back up the old site, then make every old URL land somewhere (before GO)
+**5a. Backup.** Save a copy of the old site on the server, outside the web root (not public). We did this for TTS on
+Dec 13 (`/root/backup-old-shopify-site-2026-12-13.tar.gz` on brenthel-school). Put the old URLs in `urls.txt`, then:
+```bash
+B=/root/backup-old-site-$(date +%F); mkdir -p $B && cd $B
+wget -q -i urls.txt --page-requisites --convert-links --adjust-extension --span-hosts \
+  --domains=OLDHOST,cdn.shopify.com -e robots=off --wait=0.3 -U "Mozilla/5.0 (backup)"
+curl -s https://OLDHOST/sitemap.xml > sitemap.xml
+cd /root && tar czf $B.tar.gz $(basename $B)
+```
+(`OLDHOST` = wherever the old site still answers; add its image host to `--domains`.) If the old site is in a
+builder (Shopify, Wix, Squarespace), also use its own export (Shopify: Online Store -> Themes -> ... -> Download theme file).
+
+**5b. List every old URL.** Sources: the old sitemap.xml and its sub-sitemaps (pages, products, collections, blogs),
+Google Search Console (Pages and Performance reports, last 16 months), menus, ads, printed links. Add the builder's
+standard paths too (Shopify: `/policies/*`, `/collections`, `/collections/all`, `/products`, `/pages`, `/search`,
+`/blogs/news`, `/cart`, `/account`). **Lesson:** on TTS, items added last (helicopter add-on, gift card) and archived items
+(old gift certificate) were missed until we checked.
+
+**5c. Point each one at the best new page** (redirect stub page or an nginx `return 301`; never leave a 404 or 403 for a
+URL Google knows).
+
+**5d. Test them all, following redirects to the final page** (run after the new site is live on the server):
+```powershell
+foreach ($p in Get-Content urls-paths.txt) { $r = curl.exe -s -L -m 20 -o p.html -w "%{http_code}|%{url_effective}" "https://DOMAIN$p"; "$p  $r" }
+```
+Every line must end in 200 on the right page. Re-run after GO and again a week later.
+
+**5e. Old copy still online?** If the old host keeps running (TTS: the Shopify storefront still answers at
+shop.brentheltts.com for checkout), check it isn't a second, indexable copy of the site competing in Google.
 
 ## 6. GO (only when Jonathan says GO), in this order
 1. Anything that must move off the old host first (on TTS: Shopify primary domain -> shop subdomain, then the Cutover Action for links).
