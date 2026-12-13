@@ -220,7 +220,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   // { capacity, booked: {"YYYY-MM-DD": seats taken}, closed: {"YYYY-MM-DD": "reason"} }.
   // If the Hub can't be reached, data/seats.json is the backup; with neither, every weekday shows open.
   // Contract: .claude/docs/booking-and-hub.md in this repo.
-  const HUB = 'https://brenthel-hub-test.web.app';   // test Hub; switch to the live Hub at go-live
+  const HUB = 'https://hub.brenthel.com';   // live Hub (since Dec 13 2026)
   let SEATS = { capacity: 4, booked: {}, closed: {} };
   let onSeats = () => {};
   const timed = ms => { if (!window.AbortController) return undefined; const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };

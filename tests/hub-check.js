@@ -6,7 +6,7 @@
                                                                # future and sends the honeypot lead (should be rejected)
    Read-only mode sends only CORS preflights, GET availability and deliberately invalid POSTs (expect 400). */
 'use strict';
-const HUB = (process.argv.slice(2).find(a => /^https?:/.test(a)) || 'https://brenthel-hub-test.web.app').replace(/\/$/, '');
+const HUB = (process.argv.slice(2).find(a => /^https?:/.test(a)) || 'https://hub.brenthel.com').replace(/\/$/, '');
 const WRITE = process.argv.includes('--write');
 const ORIGINS = ['https://brentheltts.com', 'https://test.brentheltts.com'];
 let failed = 0;

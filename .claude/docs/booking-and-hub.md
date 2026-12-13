@@ -1,6 +1,6 @@
 # Booking rules and the site <-> Brenthel Hub contract
 
-The Hub (Jonathan's own app; test instance https://brenthel-hub-test.web.app) is the system of record for leads and bookings. Shopify only takes payment. The Hub side is built by Jonathan in his Hub project; this file is the shared contract, so keep it in sync with the Hub when either side changes.
+The Hub (Jonathan's own app; live at https://hub.brenthel.com since Dec 13 2026, which the site uses; old test instance https://brenthel-hub-test.web.app) is the system of record for leads and bookings. Shopify only takes payment. The Hub side is built by Jonathan in his Hub project; this file is the shared contract, so keep it in sync with the Hub when either side changes.
 
 ## Decisions (Jonathan, Dec 5-6 2026)
 - Paid in full at booking (no deposits). Checkout charges full price.

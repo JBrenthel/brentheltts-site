@@ -9,7 +9,7 @@
    Firebase Hosting SPA rewrite when the function isn't deployed). */
 'use strict';
 
-const HUB = 'https://brenthel-hub-test.web.app';
+const HUB = 'https://hub.brenthel.com';
 
 function createMockHub(opts = {}) {
   const state = {

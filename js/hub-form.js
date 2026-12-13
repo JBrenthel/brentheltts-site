@@ -8,7 +8,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var HUB_LEAD_URL = 'https://brenthel-hub-test.web.app/api/lead';   // test Hub; switch to the live Hub at go-live
+  var HUB_LEAD_URL = 'https://hub.brenthel.com/api/lead';   // live Hub (since Dec 13 2026)
   var FALLBACK_EMAIL = 'info@brenthel.com';
   function v(f, n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; }
   function ids() { return (window.brenthelMeta && window.brenthelMeta.tracking && window.brenthelMeta.tracking()) || { page_url: location.href }; }
