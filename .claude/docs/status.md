@@ -16,6 +16,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Task | Who | Status | Notes |
 |---|---|---|---|
 | Lead email from the Hub to info@brenthel.com | Jonathan | Not working | 12/13 contact-form test lead reached the Hub (confirmed), but the Hub sent no email (Jonathan confirmed). Hub side: its emails were still marked [TEST copy], so its sending looks to be in test mode. Fix in the Hub project, not this repo |
+| Old Shopify storefront still public + indexable at shop.brentheltts.com (home, pages, products, own sitemap) | Jonathan | Decide | Competes with brentheltts.com in Google. Option: Shopify theme edit so storefront pages (not cart/checkout) get noindex + redirect to brentheltts.com. Needs Jonathan's OK (Shopify change). Old site backed up 12/13 on brenthel-school: /root/backup-old-shopify-site-2026-12-13.tar.gz (23 pages + images); all 20 old sitemap URLs + Shopify standard paths checked and land on the right new page |
 | Run `node tests/hub-check.js` against hub.brenthel.com | Both | To do | Node not installed on this PC 12/13; curl checks passed (CORS, availability) |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
