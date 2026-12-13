@@ -9,7 +9,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 2 New site vs old | Done | - |
 | 3 Booking features | Mostly done | Hub endpoints (lead, availability, hold, Shopify webhooks, Booking desk) |
 | 4 Suggestions and updates | Mostly done | Shop Pay Installments, abandoned-checkout email (Meta + Google apps done 12/10; they send Purchase, the site never does) |
-| 5 Go live | Ready, not started | Server prep (server-go-live.md steps 0-3, not verified yet), helicopter checkout test, then Jonathan's GO |
+| 5 Go live | LIVE Dec 13 2026 | Go-live test order; helicopter checkout test; redirects for 2 new product URLs |
 
 ## Open
 | Task | Who | Status | Notes |
@@ -21,7 +21,8 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Shopify webhooks (paid/cancelled/refunded) -> Hub | Jonathan | To do | Once the Hub endpoint is live; booking-and-hub.md section 4 |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
-| Server prep for brentheltts.com: SSH key, Origin CA cert, prod nginx site without noindex (server-go-live.md steps 0-3) | Both | Not verified | Jonathan thinks it is done. Cloud sessions can't SSH (port 22 blocked, HTTPS only): check from Claude Code on Jonathan's PC, step 1 of server-go-live.md |
+| Leads copy to Brian's portal (portal.brenthel.com) as a double check | Jonathan + Brian | To do | Jonathan asked 12/13. Portal is iframe-only (embed/v1.js); needs a lead API/webhook from Brian, then the Hub or hub-form.js can forward a copy |
+| Old Shopify URLs /products/helicopter-add-on and /products/gift-card-1-day-fundamentals 404 on the new site | Claude | To do | Add redirect stubs in tools/extras.py |
 | Test a 1-day + helicopter checkout from test.brentheltts.com (cart should show $9,500) | Jonathan | To do | Helicopter product published to Online Store 12/11 |
 | Shopify ownership to the main jonathan@brenthel.com login | Jonathan | Waiting on Shopify Support | Open support case (number in Jonathan's email / Shopify Support Inbox). Chat closed waiting on "is 713e42-a8 the right store?": reply in Support Inbox or open a new chat citing the case. Keep Shopify Payments on meanwhile |
 | Order #1012 (12/9, 1-day, $4,950 with BlackFriday10) came through the old site with no dates | Jonathan | To do | Contact the customer to pick dates; enter in the Hub/Booking desk |
@@ -29,7 +30,6 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Shopify: abandoned-checkout email | Jonathan | To do | |
 | Cowlendar: move any upcoming bookings to the Hub, then uninstall | Jonathan | GO day | Decided 12/10: uninstall on GO day, not before |
 | Shopify: Shop Pay Installments / financing | Jonathan | To do | |
-| Go live: Shopify primary domain -> shop.brentheltts.com, cutover, DNS, Worker route, remove META_TEST_EVENT_CODE | Both | To do | Only on Jonathan's GO; server-go-live.md step 4 |
 | Go-live test order with 100% code, then cancel | Both | To do | |
 
 ## Decisions (12/10)
@@ -38,6 +38,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 - Cowlendar is uninstalled on GO day, not before.
 
 ## Done
+- Dec 13: GO-LIVE. brentheltts.com now served by brenthel-web. Server: Claude Code SSH key (~/.ssh/brenthel_web on Jonathan's PC), Cloudflare Origin CA cert (to 2041), prod nginx site (no noindex). Shopify primary = shop.brentheltts.com; Cutover action ran (commit af0c6cc); Cloudflare `@ A 5.78.204.36` + `www CNAME brentheltts.com` proxied; redirect rules /cart* and /account* -> shop (302, keep query); Worker route brentheltts.com/api/meta-event (fail open); META_TEST_EVENT_CODE deleted. Search Console domain property verified under jonathan@brenthel.com (new TXT), sitemap submitted (16 pages, Success).
 - Dec 10: TTS Shopify access sorted. Owner login moved off the old shared Gmail to a plus-address of Jonathan's brenthel.com inbox (that login also owns one other store); store contact email jonathan@brenthel.com (was mark@). Albert + Brian stay collaborators.
 - Dec 10: Gift card: real Shopify gift card "Gift Card - 1 Day Fundamentals", $5,500, no tax, variant 68337801232598. Dec 11: every site gift link switched: Buy buttons -> /cart/68337801232598:1, nav/footer "Gift Cards" + Details -> gift-experience.html (GIFT in tools/extras.py, VARIANTS in js/meta-events.js, cutover.py simplified).
 - Dec 10: Google & YouTube app moved from bp@ / Ads 256-093-0996 to jonathan@brenthel.com / Ads 784-003-0811, conversion measurement on (Checkout completed = primary, others secondary), customer events Server + Web (Optimized). Merchant Center not connected (not needed).

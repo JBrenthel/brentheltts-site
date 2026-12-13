@@ -2,8 +2,8 @@
 
 ## Server: brenthel-web (Hetzner Cloud)
 - CPX11 (2 vCPU, 2 GB, 40 GB), Hillsboro OR, Ubuntu 26.04, daily backups. ~$25/mo.
-- IPv4 5.78.204.36 (Primary IP, survives rebuilds). Built entirely by cloud-init; no SSH key from Claude. Root password was emailed by Hetzner (Jonathan has it).
-- Note 12/7: the Hetzner login Jonathan uses shows project 16489380 with no servers, though the server runs. Check which Hetzner account owns it (billing + backups).
+- IPv4 5.78.204.36 (Primary IP, survives rebuilds). Hetzner project 16489380, server id 179168438. Root password reset by Jonathan 12/13 (he has it). SSH: `ssh -i ~/.ssh/brenthel_web root@5.78.204.36` (key on Jonathan's PC; public half .claude/server/claude-code.pub). The Hetzner web console mistypes shifted symbols (~ & > _): run repo scripts instead of typing them (e.g. .claude/server/add-key.sh).
+- Production nginx site /etc/nginx/sites-available/brentheltts.com (from setup-prod.sh) with Cloudflare Origin CA cert /etc/ssl/brentheltts/origin.pem (expires 2041-12-09); test site file unchanged.
 - nginx root /srv/brentheltts, config /etc/nginx/sites-available/test.brentheltts.com, server_name "test.brentheltts.com _". Dotfiles denied. Test host sends robots.txt Disallow + X-Robots-Tag noindex.
 - systemd `site-sync.timer` (every 60 s) runs /usr/local/bin/site-sync.sh: git fetch + hard reset to origin/main. Ubuntu 26.04 has no cron; use systemd timers.
 - The server's own deploy key (read/write) is on the repo; public half at https://test.brentheltts.com/server-deploy-key.pub. Status: /server-status.txt.
@@ -14,11 +14,14 @@
 ## DNS + Cloudflare (account "Jonathan@brenthel.com's Account", id 7e9cac46f1d58bd3d1b75f288144f5d7, free plan)
 - Registrar Enom (expires 2027-12-29, transfer-locked). Nameservers ajay/maleah.ns.cloudflare.com. Old Enom NS dns1-5.name-services.com (to undo).
 - SSL/TLS Full (strict). Web Analytics on.
-- Records: `test A 5.78.204.36` (proxied); `@ A 23.227.38.65` + `www CNAME shops.myshopify.com` (Shopify, DNS only, live old site); `@ TXT google-site-verification=...`; `@ TXT facebook-domain-verification=6j5ur3bmycmq2miu70i6x18ff6bbmt` (keep forever, Meta re-checks).
+- Records (live since Dec 13 2026): `@ A 5.78.204.36` + `www CNAME brentheltts.com` + `test A 5.78.204.36` (all proxied); `shop CNAME shops.myshopify.com` (DNS only, Shopify primary); two `@ TXT google-site-verification=...` (the GgeMl... one is Search Console for jonathan@brenthel.com: keep); `@ TXT facebook-domain-verification=6j5ur3bmycmq2miu70i6x18ff6bbmt` (keep forever, Meta re-checks). No MX: brentheltts.com has no email addresses; all email is @brenthel.com (Google Workspace).
+- Redirect rules: `https://brentheltts.com/cart*` and `/account*` -> `https://shop.brentheltts.com/...` (302, keep query).
+- Rollback: `@ A 23.227.38.65` and `www CNAME shops.myshopify.com`, both DNS only.
+- Note: the Cloudflare login opens on account "bp@brenthel" (brenthel.com only); brentheltts.com is under "Jonathan@brenthel.com's Account".
 
 ## Cloudflare Worker: brentheltts-meta-event (Meta Conversions API)
-- Source: cloudflare/meta-event-worker.js. Route test.brentheltts.com/api/meta-event (fail open). GET 405, POST 204.
-- Variables: META_PIXEL_ID=1053108124498133 (text), META_CAPI_TOKEN (secret, set 12/7), META_TEST_EVENT_CODE=TEST51039 (text; remove at go-live or server events only show under Test events).
+- Source: cloudflare/meta-event-worker.js. Routes test.brentheltts.com/api/meta-event and brentheltts.com/api/meta-event (both fail open). GET 405, POST 204.
+- Variables: META_PIXEL_ID=1053108124498133 (text), META_CAPI_TOKEN (secret, set 12/7). META_TEST_EVENT_CODE deleted at go-live 12/13.
 - Accepts PageView, ViewContent, AddToCart, InitiateCheckout, Contact from the browser; Lead is sent by the Hub; Purchase by the Shopify Facebook & Instagram app.
 - Dashboard API writes from scripts are blocked by Cloudflare's WAF; deploy by pasting into the dashboard editor (or use wrangler from Claude Code with Jonathan's login).
 

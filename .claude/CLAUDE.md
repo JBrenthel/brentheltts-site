@@ -15,7 +15,7 @@ Built Dec 2026 in Claude Cowork; moved to Claude Code for ongoing work. Backgrou
 ## How publishing works
 - Plain static HTML/CSS/JS. No build step, no framework. Pages are `*.html` in the repo root; shared JS in `main.js`, styles in `styles.css`.
 - Push to `main` = live on https://test.brentheltts.com within ~60 s (server `brenthel-web` pulls the repo every minute with `git fetch && git reset --hard origin/main`). Check https://test.brentheltts.com/server-status.txt for the commit it's on.
-- Production brentheltts.com is still the old Shopify site until go-live (see infrastructure.md). The test host is noindex.
+- Since Dec 13 2026 production https://brentheltts.com is served by the same server and the same commit (push to `main` = live on both within ~60 s). Shopify checkout lives at shop.brentheltts.com. The test host stays noindex.
 - Repo is PUBLIC: never commit secrets, tokens, passwords or personal home addresses. Secrets live only in Cloudflare Worker settings.
 - `.claude/` (dot folder) is not served by nginx (dotfiles denied), so docs here stay off the website.
 
