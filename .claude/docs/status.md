@@ -8,7 +8,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 1 Test site on our server | Done | - |
 | 2 New site vs old | Done | - |
 | 3 Booking features | Mostly done | Hub endpoints (lead, availability, hold, Shopify webhooks, Booking desk) |
-| 4 Suggestions and updates | Mostly done | Shopify apps (Meta + Google Purchase), Shop Pay Installments |
+| 4 Suggestions and updates | Mostly done | Shop Pay Installments, abandoned-checkout email (Meta + Google apps done 12/10; they send Purchase, the site never does) |
 | 5 Go live | Ready, not started | Server prep (server-go-live.md steps 0-3, not verified yet), helicopter checkout test, then Jonathan's GO |
 
 ## Open

@@ -64,8 +64,8 @@ The 1-day course is $5,500 on the site but showed $5,383 somewhere in checkout (
 - [ ] **Apps > Cowlendar** (old booking app): look for upcoming bookings and enter them in the Hub Booking desk (they need to count against the 4 trucks/day). Then turn it off and uninstall so customers can't book through two systems, and check that its subscription stops in **Settings > Billing**.
 
 ## 6. Ad apps + Shop Pay Installments
-- [ ] **Facebook & Instagram app** (by Meta): install from the Shopify App Store, connect business portfolio Brenthel Industries (1005085086191284), Pixel/dataset 1053108124498133, Data sharing **Maximum**. It sends Purchase to Meta (the site never sends Purchase, so no double counting).
-- [ ] **Google & YouTube app**: install, sign in with the Google account that has Ads 784-003-0811, turn on conversion tracking. In Google Ads, make sure only one Purchase conversion is set to Primary.
+- [x] **Facebook & Instagram app** (done 12/10: Ads only, dataset 1053108124498133, Server + Web) (by Meta): install from the Shopify App Store, connect business portfolio Brenthel Industries (1005085086191284), Pixel/dataset 1053108124498133, Data sharing **Maximum**. It sends Purchase to Meta (the site never sends Purchase, so no double counting).
+- [x] **Google & YouTube app** (done 12/10: Ads 784-003-0811, Checkout completed = primary, Server + Web): install, sign in with the Google account that has Ads 784-003-0811, turn on conversion tracking. In Google Ads, make sure only one Purchase conversion is set to Primary.
 - [ ] **Settings > Payments > Shop Pay Installments**: turn on (needs Shopify Payments). Check the max order amount it allows: the $15,000 and $30,000 group packages may be over the limit, and installments then simply won't show for those.
 - [ ] **Site** (optional after it's on): Claude can add "Pay over time with Shop Pay" next to prices.
 
