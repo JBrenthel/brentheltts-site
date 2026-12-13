@@ -10,6 +10,7 @@ Built Dec 2026 in Claude Cowork; moved to Claude Code for ongoing work. Backgrou
 - `booking-and-hub.md` - booking calendar rules, policies, and the site <-> Brenthel Hub contract
 - `race-results.md` - master race results list (wins page)
 - `server-go-live.md` - step-by-step server prep for brentheltts.com (SSH access, certificate, nginx) and the GO-day switch; script in `.claude/server/setup-prod.sh`
+- `go-live-playbook.md` - reusable steps (server, certificate, nginx, DNS, checks, lessons) from the Dec 13 go-live, for the Industries site or any other site on brenthel-web
 - `shopify-checklist.md` - step-by-step Shopify admin tasks for Jonathan (owner transfer, refund policy, heli product, gift card, apps, webhooks)
 
 ## How publishing works
