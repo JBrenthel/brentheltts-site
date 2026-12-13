@@ -12,23 +12,17 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 5 Go live | LIVE Dec 13 2026 | Go-live test order; helicopter checkout test |
 
 ## Open
-(12/13: site now uses the live Hub https://hub.brenthel.com for seats, holds and leads; Shopify webhooks for order paid/cancelled/updated and refunds point at hub.brenthel.com/api/shopify/webhook.)
+(12/13: site now uses the live Hub https://hub.brenthel.com for seats, holds and leads; Shopify webhooks for order paid/cancelled/updated and refunds point at hub.brenthel.com/api/shopify/webhook. Contact-form test lead and order #1012 (Arrive & Drive, Thu 12/17) confirmed in the Hub; Cowlendar uninstalled (last charge on the Jan 9 bill); old Gift Certificate product already archived; Brian emailed for a portal lead address.)
 | Task | Who | Status | Notes |
 |---|---|---|---|
-| Hub lead endpoint live (/api/lead) | Jonathan | To do | Forms already post to brenthel-hub-test.web.app/api/lead; email-app fallback until then |
-| Check each Hub endpoint once deployed: `node tests/hub-check.js` | Both | To do | Needs network access to the Hub (blocked in the 12/8 cloud session) |
-| Hub /api/availability (live seats) | Jonathan | To do | Site side live |
-| Hub /api/hold (seat holds) | Jonathan | To do | Site side live |
-| Shopify webhooks (paid/cancelled/refunded) -> Hub | Jonathan | To do | Once the Hub endpoint is live; booking-and-hub.md section 4 |
+| Lead email from the Hub to info@brenthel.com | Jonathan | Check | 12/13 contact-form test lead reached the Hub (confirmed), but no email arrived; Hub emails were still marked [TEST copy] |
+| Run `node tests/hub-check.js` against hub.brenthel.com | Both | To do | Node not installed on this PC 12/13; curl checks passed (CORS, availability) |
 | Hub Booking desk: closed days, group days, reschedule/credit | Jonathan | To do | |
 | After purchase: confirmation email/text, waiver, client page | Jonathan | To do | Twilio planned |
 | Leads copy to Brian's portal (portal.brenthel.com) as a double check | Jonathan + Brian | To do | Jonathan asked 12/13. Portal is iframe-only (embed/v1.js); needs a lead API/webhook from Brian, then the Hub or hub-form.js can forward a copy |
 | Test a 1-day + helicopter checkout from test.brentheltts.com (cart should show $9,500) | Jonathan | To do | Helicopter product published to Online Store 12/11 |
 | Shopify ownership to the main jonathan@brenthel.com login | Jonathan | Waiting on Shopify Support | Open support case (number in Jonathan's email / Shopify Support Inbox). Chat closed waiting on "is 713e42-a8 the right store?": reply in Support Inbox or open a new chat citing the case. Keep Shopify Payments on meanwhile |
-| Order #1012 (12/9, 1-day, $4,950 with BlackFriday10) came through the old site with no dates | Jonathan | To do | Contact the customer to pick dates; enter in the Hub/Booking desk |
-| Archive old "Gift Certificate - 1 Day" (variant 47375746138326) | Jonathan | GO day | OK'd 12/10 once site links switch. Test site switched 12/11, but the live old Shopify site still links it, so archive at GO |
 | Shopify: abandoned-checkout email | Jonathan | To do | |
-| Cowlendar: confirm its 1 upcoming booking is in the Hub, then uninstall | Jonathan | To do | 12/13: only booking = order #1012, Arrive & Drive Thu 12/17 (Hub shows 1 seat on 12/17). Uninstalling also stops its monthly charge |
 | Shopify: Shop Pay Installments / financing | Jonathan | To do | |
 | Go-live test order with 100% code, then cancel | Jonathan | To do | Single-use test code made in Shopify Discounts 12/13 (2 uses); delete it after. Check the booking lands in the Hub and seats drop |
 
