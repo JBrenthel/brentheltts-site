@@ -12,6 +12,7 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | 5 Go live | LIVE Dec 13 2026 | Go-live test order; helicopter checkout test |
 
 ## Open
+(12/13: site now uses the live Hub https://hub.brenthel.com for seats, holds and leads; Shopify webhooks for order paid/cancelled/updated and refunds point at hub.brenthel.com/api/shopify/webhook.)
 | Task | Who | Status | Notes |
 |---|---|---|---|
 | Hub lead endpoint live (/api/lead) | Jonathan | To do | Forms already post to brenthel-hub-test.web.app/api/lead; email-app fallback until then |
@@ -27,9 +28,9 @@ Source: the "Brenthel Sites Tracker" sheet in Jonathan's claude.ai project (TTS 
 | Order #1012 (12/9, 1-day, $4,950 with BlackFriday10) came through the old site with no dates | Jonathan | To do | Contact the customer to pick dates; enter in the Hub/Booking desk |
 | Archive old "Gift Certificate - 1 Day" (variant 47375746138326) | Jonathan | GO day | OK'd 12/10 once site links switch. Test site switched 12/11, but the live old Shopify site still links it, so archive at GO |
 | Shopify: abandoned-checkout email | Jonathan | To do | |
-| Cowlendar: move any upcoming bookings to the Hub, then uninstall | Jonathan | GO day | Decided 12/10: uninstall on GO day, not before |
+| Cowlendar: confirm its 1 upcoming booking is in the Hub, then uninstall | Jonathan | To do | 12/13: only booking = order #1012, Arrive & Drive Thu 12/17 (Hub shows 1 seat on 12/17). Uninstalling also stops its monthly charge |
 | Shopify: Shop Pay Installments / financing | Jonathan | To do | |
-| Go-live test order with 100% code, then cancel | Both | To do | |
+| Go-live test order with 100% code, then cancel | Jonathan | To do | Single-use test code made in Shopify Discounts 12/13 (2 uses); delete it after. Check the booking lands in the Hub and seats drop |
 
 ## Decisions (12/10)
 - Prices stay $5,500 / $10,000 / $14,000 (1 / 2 / 3 day). BlackFriday10 (automatic 10% off) stays on; JJtest code deactivated 12/10.
