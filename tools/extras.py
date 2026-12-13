@@ -302,6 +302,10 @@ REDIRECTS = {
     "products/helicopter-add-on": "you-drive.html#courses",
     "collections/frontpage": "", "collections/all": "options.html", "collections": "options.html",
     "blogs/news": "", "search": "",
+    # Added 12/13 after checking the old Shopify sitemap + common Shopify paths against the live site
+    "products/gift-certificate-1-day": "gift-experience.html",
+    "policies/shipping-policy": "cancellation-policy.html", "policies/contact-information": "contact.html",
+    "products": "options.html", "pages": "",
 }
 
 
