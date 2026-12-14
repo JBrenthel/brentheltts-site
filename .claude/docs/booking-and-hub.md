@@ -10,7 +10,7 @@ The Hub (Jonathan's own app; live at https://hub.brenthel.com since Dec 13 2026,
 - Gift = the 1-day Fundamentals certificate, $5,500, redeemed at Shopify checkout. No any-amount gift cards.
 - Cancellation policy (cancellation-policy.html, source tools/cancellation_body.html): no refunds (courses, add-ons, gift certificates); reschedule with 7+ days' notice -> full credit good 12 months from the original start date; under 7 days or no-show -> no credit. If the school cancels for weather/safety: free reschedule or credit (approved by Jonathan 12/9). Still to paste into Shopify > Settings > Policies > Refund policy.
 - Approved additions (12/6): Shopify order webhooks to the Hub, live seats, closed/blackout days, seat holds, helicopter Shopify product, post-purchase confirmation email/text with waiver + client page, reschedule/credit flow in the Hub, gift card check, Shop Pay Installments, go-live test order.
-- Home page: action hero photo (images/photo-6123-jump.jpg), spec card (from $5,500 · 525 HP · 30-mile loop · pro coach), sticky mobile "Check Dates" bar. Partner logos use trimmed files assets/shop/1-4-trim.png.
+- Home page: action hero photo (images/photo-6123-jump.jpg), spec card (from $5,500 · 525 HP · 30-mile loop · pro coach), sticky mobile "Check Dates" bar. Partner logos use trimmed files assets/shop/1-, 3-, 4-trim.png (BajaKits logo 2-trim removed 12/14: no longer affiliated).
 
 Hub URL lives in two places: `HUB` in main.js and `HUB_LEAD_URL` in js/hub-form.js. CORS on every Hub endpoint must allow https://brentheltts.com and https://test.brentheltts.com (and answer the OPTIONS preflight for Content-Type: application/json).
 
