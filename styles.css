@@ -291,32 +291,44 @@ h1, h2, h3, h4, h5, h6 {
   position: fixed;
   inset: 0;
   background: var(--bg);
-  z-index: 999;
+  z-index: 1001; /* above the fixed header so the close button is never covered */
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
+  gap: 0.4rem;
+  padding: 4.75rem 1.5rem 2.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .nav__mobile.is-open { display: flex; }
+.nav__mobile > a:first-of-type { margin-top: auto; }  /* centred when it fits, scrolls when it doesn't */
+.nav__mobile > a:last-of-type { margin-bottom: auto; }
 .nav__mobile a {
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: clamp(1.35rem, 6vw, 2rem);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-2);
-  transition: color 0.2s;
-  font-style: italic;
+  text-align: center;
+  line-height: 1.15;
+  padding: 0.55rem 1rem;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  max-width: 28rem;
 }
 .nav__mobile a:hover { color: var(--accent); }
 .nav__mobile-close {
-  position: absolute;
-  top: 1.5rem; right: 2rem;
+  position: fixed;
+  top: 1rem; right: 1rem;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
   background: none; border: none;
-  color: var(--text-3);
-  font-size: 1.5rem;
+  color: var(--text-2);
   cursor: pointer;
   transition: color 0.2s;
+  z-index: 1;
 }
 .nav__mobile-close:hover { color: var(--text-1); }
 
