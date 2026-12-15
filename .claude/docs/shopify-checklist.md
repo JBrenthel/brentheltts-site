@@ -21,7 +21,7 @@ No refunds
 All Brenthel Trophy Truck School bookings are final. We don't give refunds on courses, add-ons (including the helicopter day) or gift certificates. We hold a truck, a coach and a crew for every seat, and those days can't be resold on short notice.
 
 Reschedule 7+ days out and keep your full credit
-If plans change, contact us at least 7 days before your start date. The full amount you paid becomes a credit you can put toward a new date. Credits are good for 12 months from your original start date. Call (949) 642-3003 or email info@brenthel.com with your name, order number and current date. We'll confirm your credit and its expiration date in writing, and help you pick a new date when you're ready.
+If plans change, contact us at least 7 days before your start date. The full amount you paid becomes a credit you can put toward a new date. Credits are good for 12 months from your original start date. Call (949) 566-8555 or email info@brenthel.com with your name, order number and current date. We'll confirm your credit and its expiration date in writing, and help you pick a new date when you're ready.
 
 Less than 7 days' notice or no-show
 Changes requested less than 7 days before your start date, and missed bookings, aren't eligible for a credit.
@@ -33,7 +33,7 @@ Gift certificates
 Gift certificates aren't refundable. The person who receives one can book and reschedule under the same 7-day rule.
 
 Questions
-Email info@brenthel.com or call (949) 642-3003.
+Email info@brenthel.com or call (949) 566-8555.
 ```
 
 ## 2. $4,000 helicopter add-on product
@@ -60,7 +60,7 @@ The 1-day course is $5,500 on the site but showed $5,383 somewhere in checkout (
 - [ ] Tell Claude what you find; the site prices in main.js `COURSES` and js/meta-events.js `VARIANTS` must match Shopify.
 
 ## 5. Abandoned checkout email + Cowlendar
-- [ ] **Marketing > Automations** (or **Settings > Notifications > Abandoned checkout**): turn on, send after 1 hour (or 10 hours), to anyone who gave an email. Edit the text to point to info@brenthel.com / (949) 642-3003.
+- [ ] **Marketing > Automations** (or **Settings > Notifications > Abandoned checkout**): turn on, send after 1 hour (or 10 hours), to anyone who gave an email. Edit the text to point to info@brenthel.com / (949) 566-8555.
 - [ ] **Apps > Cowlendar** (old booking app): look for upcoming bookings and enter them in the Hub Booking desk (they need to count against the 4 trucks/day). Then turn it off and uninstall so customers can't book through two systems, and check that its subscription stops in **Settings > Billing**.
 
 ## 6. Ad apps + Shop Pay Installments
