@@ -7,7 +7,7 @@ The Hub (Jonathan's own app; live at https://hub.brenthel.com since Dec 13 2026,
 - 4 trucks per day, weekdays only, earliest start = today + 3 days. Multi-day courses run on back-to-back days.
 - Small / Large Group days take every truck that day.
 - Helicopter for the day + aerial video: $4,000 add-on for 1/2/3-day courses (checkbox in the calendar). Shopify product "Helicopter for the Day + Aerial Video", variant 68337447993558 (`HELI_VARIANT` in main.js), goes in the same checkout as the course. Groups keep their own heli variants.
-- Gift = the 1-day Fundamentals certificate, $5,500, redeemed at Shopify checkout. No any-amount gift cards.
+- Gift = a real Shopify gift card "Gift Card - 1 Day Fundamentals", $5,500, no tax, variant 68337801232598 (since 12/10; Shopify issues and emails the code, redeemed at checkout). The old "Gift Certificate - 1 Day" (variant 47375746138326) is retired. No any-amount gift cards. In webhooks the gift line has `gift_card: true`: record buyer/recipient, take no seats.
 - Cancellation policy (cancellation-policy.html, source tools/cancellation_body.html): no refunds (courses, add-ons, gift certificates); reschedule with 7+ days' notice -> full credit good 12 months from the original start date; under 7 days or no-show -> no credit. If the school cancels for weather/safety: free reschedule or credit (approved by Jonathan 12/9). Still to paste into Shopify > Settings > Policies > Refund policy.
 - Approved additions (12/6): Shopify order webhooks to the Hub, live seats, closed/blackout days, seat holds, helicopter Shopify product, post-purchase confirmation email/text with waiver + client page, reschedule/credit flow in the Hub, gift card check, Shop Pay Installments, go-live test order.
 - Home page: action hero photo (images/photo-6123-jump.jpg), spec card (from $5,500 · 525 HP · 30-mile loop · pro coach), sticky mobile "Check Dates" bar. Partner logos use trimmed files assets/shop/1-, 3-, 4-trim.png (BajaKits logo 2-trim removed 12/14: no longer affiliated).
@@ -40,6 +40,7 @@ Sent on "Continue to checkout". Body: `{ site:"tts", course:"Fundamentals - 1 Da
 ## 4. Shopify -> Hub webhooks (Hub side TO BUILD)
 Shopify admin > Settings > Notifications > Webhooks: `orders/paid`, `orders/cancelled`, `refunds/create`, `orders/updated` -> `{HUB}/api/shopify/webhook`. Verify `X-Shopify-Hmac-Sha256`; ignore duplicate order ids.
 Order attributes the site writes (`note_attributes`): Start date (YYYY-MM-DD), Course, Dates (comma list), Booked via ("brenthel-tts website"), Add-on, Hold, Ad source, Ad campaign, Ad, Ad click (Meta/Google Ads), Referrer, Landing page. Variant ids are in infrastructure.md.
+- Helicopter line (variant 68337447993558, $4,000) rides in the same order as a 1/2/3-day course: it is an add-on (also in the "Add-on" attribute), never a seat. Purchase events to Meta/Google come from the Shopify apps, so the Hub must not send its own Purchase (double count).
 - orders/paid: create/confirm the booking, turn the hold into seats, mark the lead Booked/Won with the total, send confirmation email + text (Twilio): dates, arrival, directions (school at Pistachio Rd, Johnson Valley), what to bring, .ics invite, client-page link (waiver, rider info, emergency contact, license). Gift orders: record the code/recipient, no seats.
 - orders/cancelled / refunds/create: free the seats.
 
