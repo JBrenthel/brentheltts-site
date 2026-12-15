@@ -145,7 +145,7 @@ BUSINESS = {
     "url": SITE + "/",
     "image": OG_IMAGE,
     "logo": f"{SITE}/logo.png",
-    "telephone": "+1-949-566-8555",
+    "telephone": "+1-949-642-3003",
     "email": "info@brenthel.com",
     "priceRange": "$5,500 - $30,000",
     "address": {"@type": "PostalAddress", "streetAddress": "52837 Pistachio Road",
