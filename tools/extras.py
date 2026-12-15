@@ -256,12 +256,22 @@ def faq_schema():
 # (Meta-tag option). Leave empty if verifying with a DNS TXT record in Cloudflare instead.
 META_VERIFY = ""
 META_PIXEL_ID = "1053108124498133"
+# Google tag: the gtag.js loader for AW-744962714 is already in each page's <head> (just above this block);
+# this only sets up gtag() and configures Google Ads plus Google Analytics 4 on that one loader.
+GOOGLE_ADS_ID = "AW-744962714"          # Brenthel Industries Ads account 784-003-0811
+GA4_ID = "G-L9NX5LM9FT"                 # GA4 property 569844600 (linked to Ads 784-003-0811)
 
 
 def meta_head():
     verify = (f'\n  <meta name="facebook-domain-verification" content="{META_VERIFY}" />' if META_VERIFY else "")
     block = (
         "\n  <!-- meta:start -->" + verify + "\n  <script>\n"
+        "  window.dataLayer = window.dataLayer || [];\n"
+        "  function gtag(){dataLayer.push(arguments);}\n"
+        "  gtag('js', new Date());\n"
+        f"  gtag('config', '{GOOGLE_ADS_ID}');\n"
+        f"  gtag('config', '{GA4_ID}');\n"
+        "  </script>\n  <script>\n"
         "  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?\n"
         "  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;\n"
         "  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;\n"

@@ -28,7 +28,9 @@
 ## Tracking IDs
 - Meta Pixel / dataset "Brenthel TTS" 1053108124498133, business portfolio Brenthel Industries 1005085086191284. Domain brentheltts.com Verified (12/7, DNS TXT).
 - Google Ads 784-003-0811, tag AW-744962714, lead conversion send_to AW-744962714/ZoL9CNGBjsYdEJr1nOMC ("TTS - Lead (contact form)"). Account Active ("{cancelled}" is only in its name), auto-tagging on, enhanced conversions recording. Campaigns paused.
-- Cloudflare Web Analytics; no GA4.
+- Google Analytics 4: measurement ID G-L9NX5LM9FT, property 569844600, linked to Ads 784-003-0811 (12/15). It's configured on the existing AW-744962714 gtag.js loader (one loader, no second script) in the head block that tools/extras.py writes (GOOGLE_ADS_ID / GA4_ID).
+- Before 12/15 the pages loaded gtag.js for AW-744962714, but nothing set up gtag() or configured it, so the Google Ads page tag and brenthelGoogleLead() (the lead conversion) never fired. The extras.py block now adds dataLayer/gtag plus config for both AW-744962714 and G-L9NX5LM9FT.
+- Cloudflare Web Analytics stays on.
 
 ## Shopify (store 713e42-a8, checkout only)
 - Access (12/10): Jonathan is store owner with his own brenthel.com login; store email jonathan@brenthel.com; Albert and Brian are collaborators. shop.brentheltts.com connected (not primary until GO). Products no-tax.
