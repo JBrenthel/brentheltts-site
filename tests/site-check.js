@@ -105,6 +105,10 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await page.check('#bkHeli');
     check('summary shows course + helicopter total', /\$9,500/.test(await page.textContent('#bkSum')), await page.textContent('#bkSum'));
     await page.click('#bkGo');
+    // Step before checkout (12/18): one click to continue, or ask for a call.
+    check('checkout step shows price', /Continue to checkout — \$9,500/.test(await page.textContent('.ask:not([hidden])').catch(() => '')));
+    check('checkout step: no InitiateCheckout until Continue', !metaEvents.some(e => e.event_name === 'InitiateCheckout'));
+    await page.click('[data-ask-continue]');
     await page.waitForTimeout(800);
     check('Continue goes to Shopify cart', carts.length === 1, carts.join(' '));
     if (carts[0]) {
@@ -134,7 +138,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     const mon = nextWeekdays(addDays(friday, 1), 1)[0];
     await showMonthOf(page, mon);
     await dayBtn(page, mon).click();
-    await page.click('#bkGo'); await page.waitForTimeout(800);
+    await page.click('#bkGo'); await page.click('[data-ask-continue]'); await page.waitForTimeout(800);
     const q = carts[0] ? cartParams(carts[0]).q : {};
     check('2-day order lists both dates', q['attributes[Dates]'] === iso(mon) + ', ' + iso(addDays(mon, 1)), q['attributes[Dates]']);
     check('2-day hold covers both dates', hub.state.holds[0] && hub.state.holds[0].dates.length === 2);
@@ -150,7 +154,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     check('group cannot book a day with any seat taken', await dayBtn(page, dGroupBusy).isDisabled());
     await showMonthOf(page, dFree);
     await dayBtn(page, dFree).click();
-    await page.click('#bkGo'); await page.waitForTimeout(800);
+    await page.click('#bkGo'); await page.click('[data-ask-continue]'); await page.waitForTimeout(800);
     check('group hold asks for 4 seats', hub.state.holds[0] && hub.state.holds[0].seats === 4, JSON.stringify(hub.state.holds[0]));
     check('group cart uses Small Group variant', carts[0] && cartParams(carts[0]).path === '/cart/47007964430550:1', carts[0]);
     await ctx.close();
@@ -164,7 +168,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await showMonthOf(page, dSnipe);
     await dayBtn(page, dSnipe).click();
     hub.state.booked[iso(dSnipe)] = 4;                // someone else buys the last truck
-    await page.click('#bkGo'); await page.waitForTimeout(800);
+    await page.click('#bkGo'); await page.click('[data-ask-continue]'); await page.waitForTimeout(800);
     check('409 full: customer stays on the calendar', carts.length === 0, carts.join(' '));
     check('409 full: "just filled up" message shown', /just filled up/i.test(await page.textContent('#bkSum')));
     await page.waitForTimeout(300);
@@ -180,7 +184,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await openCalendar(page, '/you-drive.html', '[data-book="1d"]');
     await showMonthOf(page, dFree);
     await dayBtn(page, dFree).click();
-    await page.click('#bkGo'); await page.waitForTimeout(1500);
+    await page.click('#bkGo'); await page.click('[data-ask-continue]'); await page.waitForTimeout(1500);
     check(`Hub ${mode}: checkout still works`, carts.length === 1, carts.join(' '));
     check(`Hub ${mode}: no Hold attribute`, carts[0] && !cartParams(carts[0]).q['attributes[Hold]']);
     check(`Hub ${mode}: no JavaScript errors`, !errors.length, errors.join(' | '));
@@ -213,6 +217,44 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await page.click('#arrive-race [type=submit]');
     await page.waitForTimeout(800);
     check('Hub down: form falls back to email app', /email app should open/i.test(await page.textContent('#arrive-race .hub-note')));
+    await ctx.close();
+  }
+
+  // ---------- 7. "Ask about dates" (12/18) ----------
+  {
+    const hub = createMockHub(); const carts = [];
+    const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    const metaEvents = [];
+    await page.route(BASE + '/api/meta-event', r => { try { metaEvents.push(r.request().postDataJSON()); } catch (e) {} return r.fulfill({ status: 204, body: '' }); });
+    await page.goto(BASE + '/you-drive.html?fbclid=fb-1&utm_campaign=Winter&utm_content=Book%20Online');
+    const asks = await page.$$eval('[data-ask]', b => b.map(x => x.getAttribute('data-ask')));
+    check('ask buttons next to each booking button', asks.filter(a => a === '2-Day').length >= 1 && asks.length >= 4, asks.join(','));
+    check('phone in mobile bar exists', await page.$$eval('.askbar a[href^="tel:"]', a => a.length) === 1);
+    await page.click('[data-ask="2-Day"]');
+    check('ask form prefills program', await page.inputValue('#askProg') === '2-Day');
+    await page.click('.ask [type=submit]');
+    check('ask form needs name/phone/email', /name, phone and email/.test(await page.textContent('.ask__note')));
+    await page.fill('#askName', 'Test Person'); await page.fill('#askPhone', '555-0100'); await page.fill('#askEmail', 'test@example.com');
+    await page.click('.ask [type=submit]'); await page.waitForTimeout(600);
+    const lead = hub.state.leads[0] || {};
+    check('ask lead posted with program + source page', lead.type === 'TTS inquiry' && lead.program === '2-Day' && /^you-drive · Ask next to/.test(lead.lead_source_page || ''), JSON.stringify(lead).slice(0, 300));
+    check('ask lead carries fbclid + ad', lead.tracking && lead.tracking.fbclid === 'fb-1' && lead.tracking.utm_content === 'Book Online');
+    check('ask thank-you shown', /Thanks Test!/.test(await page.textContent('.ask')));
+    // Calendar: dates carried into the form.
+    await page.click('.ask__x');
+    await openCalendar(page, '/you-drive.html', '[data-book="1d"]');
+    await showMonthOf(page, dFree); await dayBtn(page, dFree).click();
+    await page.click('.ask-link');
+    check('calendar ask prefills picked date', await page.inputValue('#askDates') === iso(dFree), await page.inputValue('#askDates'));
+    // Gift link: step before checkout, then checkout.
+    await page.goto(BASE + '/gift-experience.html');
+    await page.click('a[href*="/cart/68337801232598"]');
+    check('gift: step before checkout shows $5,500', /Continue to checkout — \$5,500/.test(await page.textContent('.ask')));
+    check('gift: no cart yet', carts.length === 0);
+    await page.click('[data-ask-continue]'); await page.waitForTimeout(600);
+    check('gift: continue opens the cart', carts.length === 1, carts.join(' '));
+    check('ask: no JavaScript errors', !errors.length, errors.join(' | '));
     await ctx.close();
   }
 
