@@ -32,6 +32,19 @@ install)
   cat > "$SITE" <<'NGINX'
 # brentheltts.com (production). Visitors arrive through Cloudflare (proxied, SSL Full strict).
 # test.brentheltts.com keeps its own site file with noindex; this one is indexable.
+
+# Old Shopify URLs -> new pages, permanent (301). Matched on $request_uri (what the visitor asked for),
+# so nginx's own internal /index.html lookup for "/" can't loop. Optional trailing slash; query kept.
+map $request_uri $tts_old_url {
+    default "";
+    ~^/index\.html/?(\?.*)?$             /;
+    ~^/pages/ride-along/?(\?.*)?$        /ride-along.html;
+    ~^/pages/itinerary/?(\?.*)?$         /you-drive.html;
+    ~^/products/small-group/?(\?.*)?$    /you-drive.html;
+    ~^/collections/frontpage/?(\?.*)?$   /;
+    ~^/collections/all/?(\?.*)?$         /;
+    ~^/blogs/news/?(\?.*)?$              /;
+}
 server {
     listen 80; listen [::]:80;
     server_name brentheltts.com www.brentheltts.com;
@@ -51,6 +64,8 @@ server {
     ssl_certificate_key /etc/ssl/brentheltts/origin.key;
     root /srv/brentheltts;
     index index.html;
+
+    if ($tts_old_url) { return 301 https://brentheltts.com$tts_old_url$is_args$args; }
 
     location = /robots.txt { default_type text/plain; return 200 "User-agent: *\nAllow: /\nSitemap: https://brentheltts.com/sitemap.xml\n"; }
     location = /server-status.txt { return 404; }
@@ -78,6 +93,12 @@ check)
   done
   echo "--- robots (prod)"; curl -sk --resolve brentheltts.com:443:127.0.0.1 https://brentheltts.com/robots.txt
   echo "--- X-Robots-Tag on prod (should be empty)"; curl -skI --resolve brentheltts.com:443:127.0.0.1 https://brentheltts.com/ | grep -i x-robots || true
+  echo "--- old Shopify URLs (each: 301 to the new page, which answers 200)"
+  for u in /index.html /pages/ride-along /pages/itinerary /products/small-group /collections/frontpage /collections/all /blogs/news; do
+    r=$(curl -sk --resolve brentheltts.com:443:127.0.0.1 -o /dev/null -w '%{http_code} %{redirect_url}' "https://brentheltts.com$u")
+    t=${r#* }; f=$(curl -sk --resolve brentheltts.com:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$t")
+    printf '%-24s %s -> %s\n' "$u" "$r" "$f"
+  done
   echo "--- X-Robots-Tag on test (should say noindex)"; curl -skI --resolve test.brentheltts.com:443:127.0.0.1 https://test.brentheltts.com/ | grep -i x-robots || true
   ;;
 *) echo "usage: $0 csr|install|check"; exit 1 ;;
