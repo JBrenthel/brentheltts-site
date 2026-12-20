@@ -86,6 +86,14 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     const hub = createMockHub({ booked, closed }); const carts = [];
     const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
     const errors = []; page.on('pageerror', e => errors.push(e.message));
+    // GA4: record every gtag('event', ...) (dataLayer pushes), even across the jump to the cart.
+    const ga = [];
+    await page.exposeFunction('__gaLog', (ev, p) => ga.push({ ev, p }));
+    await page.addInitScript(() => {
+      const dl = window.dataLayer = window.dataLayer || [];
+      const push = dl.push.bind(dl);
+      dl.push = function (a) { if (a && a[0] === 'event') window.__gaLog(a[1], JSON.parse(JSON.stringify(a[2] || {}))); return push(a); };
+    });
     await openCalendar(page, '/you-drive.html?utm_source=facebook&utm_campaign=winter&fbclid=abc123', '[data-book="1d"]');
     check('availability fetched from Hub', hub.state.log.some(l => l.startsWith('GET /api/availability')));
 
@@ -122,6 +130,13 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     }
     const ic = metaEvents.find(e => e.event_name === 'InitiateCheckout');
     check('InitiateCheckout value = course + helicopter ($9,500)', ic && ic.custom_data && ic.custom_data.value === 9500, JSON.stringify(ic && ic.custom_data));
+    const gaEv = n => ga.find(x => x.ev === n);
+    check('GA4 view_item on course page', gaEv('view_item') && gaEv('view_item').p.send_to === 'G-L9NX5LM9FT', JSON.stringify(ga.map(x => x.ev)));
+    check('GA4 check_dates when the calendar opens', gaEv('check_dates') && gaEv('check_dates').p.course === '1d');
+    check('GA4 add_to_cart with start date', gaEv('add_to_cart') && gaEv('add_to_cart').p.start_date === iso(dFree), JSON.stringify(gaEv('add_to_cart')));
+    const bc = gaEv('begin_checkout');
+    check('GA4 begin_checkout = $9,500, course + helicopter items', bc && bc.p.value === 9500 && bc.p.items.length === 2, JSON.stringify(bc));
+    check('GA4 events only go to GA4 (not Google Ads)', ga.every(x => x.p.send_to === 'G-L9NX5LM9FT'));
     const h = hub.state.holds[0];
     check('hold request matches contract', h && h.body.site === 'tts' && h.body.courseKey === '1d' && h.body.seats === 1 && h.body.variant === 45647580823766 && h.dates[0] === iso(dFree), JSON.stringify(h && h.body));
     check('no JavaScript errors', !errors.length, errors.join(' | '));

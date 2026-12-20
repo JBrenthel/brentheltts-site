@@ -280,7 +280,7 @@ def meta_head():
         f"  fbq('init', '{META_PIXEL_ID}');\n  </script>\n"
         '  <noscript><img height="1" width="1" style="display:none" alt="" '
         f'src="https://www.facebook.com/tr?id={META_PIXEL_ID}&amp;ev=PageView&amp;noscript=1"/></noscript>\n'
-        '  <script src="/js/meta-events.js" defer></script>\n  <!-- meta:end -->')
+        '  <script src="/js/meta-events.js?v=20261220" defer></script>\n  <!-- meta:end -->')
     n = 0
     for f in ROOT.glob("*.html"):
         if "?" in f.name:

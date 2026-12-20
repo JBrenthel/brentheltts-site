@@ -86,8 +86,41 @@
         else fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
       } catch (e) {}
     }
+    ga4(name, data);
     if (DEBUG) console.log('[meta]', name, id, data);
     return id;
+  }
+
+  // ---- GA4 booking funnel ----------------------------------------
+  // Mirrors the Meta events into Google Analytics 4 (G-L9NX5LM9FT, configured in the head gtag block),
+  // using GA4's own event names so its funnel/ecommerce reports work. send_to keeps them out of Google Ads.
+  //   view_item       course page viewed (ViewContent)
+  //   check_dates     a Check Dates / Book button opened the calendar (below)
+  //   add_to_cart     a start date picked in the calendar (AddToCart)
+  //   begin_checkout  Continue to checkout / any Shopify cart link (InitiateCheckout)
+  //   generate_lead   Hub saved a contact form or Ask-about-dates inquiry (Lead)
+  //   click_to_call   phone link tapped (Contact)
+  // Purchases are sent by Shopify (Google & YouTube app), not from here.
+  var GA4_ID = 'G-L9NX5LM9FT';
+  var GA4_NAMES = { ViewContent: 'view_item', AddToCart: 'add_to_cart', InitiateCheckout: 'begin_checkout', Lead: 'generate_lead', Contact: 'click_to_call' };
+  function ga4Event(ev, p) {
+    p = p || {}; p.send_to = GA4_ID;
+    if (typeof window.gtag === 'function') gtag('event', ev, p);
+    if (DEBUG) console.log('[ga4]', ev, p);
+  }
+  function ga4(name, data) {
+    var ev = GA4_NAMES[name]; if (!ev) return;
+    data = data || {};
+    var p = {};
+    if (data.value) { p.value = data.value; p.currency = data.currency || 'USD'; }
+    if (ev === 'view_item' || ev === 'add_to_cart' || ev === 'begin_checkout') {
+      p.items = data.content_ids
+        ? data.content_ids.map(function (id) { var v = VARIANTS[id] || {}; return { item_id: id, item_name: v.name || id, price: v.value, quantity: 1 }; })
+        : [{ item_name: data.content_name || 'TTS', item_category: data.content_category || 'TTS program', price: data.value, quantity: 1 }];
+    }
+    if (data.start_date) p.start_date = data.start_date;
+    if (ev === 'generate_lead' || ev === 'click_to_call') p.lead_source = data.content_name || '';
+    ga4Event(ev, p);
   }
 
   // Carry the ad click + UTMs into Shopify checkout (cart permalinks keep extra params).
@@ -133,6 +166,12 @@
   // Capture phase: runs before main.js re-renders the calendar, and before the browser follows a link.
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
+
+    // GA4: calendar opened from a Book / Check Dates button
+    var open = e.target.closest('[data-book], [data-avail]');
+    if (open) {
+      ga4Event('check_dates', { course: open.getAttribute('data-book') || 'any', link_text: (open.textContent || '').trim().slice(0, 40) });
+    }
 
     var day = e.target.closest('.bk__day');
     if (day && !day.disabled) {
