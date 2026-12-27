@@ -12,8 +12,10 @@
   'use strict';
   var HUB = 'https://hub.brenthel.com', STORE = 'https://shop.brentheltts.com', DEPOSIT = 5000;
   // variant '' = no online deposit for that race (ask first).
+  // trucks = open trucks to show when the Booking Desk doesn't count that race (KOH). Set by hand; 0 = full.
   var RACES = [
-    { id: 'koh', name: 'KOH', head: 'Race KOH', the: 'the KOH Desert Challenge', place: 'Johnson Valley, CA', dates: 'Jan 30–31, 2027', start: '2027-01-30', end: '2027-01-31', price: 45000, variant: '', video: 'nNYO-PfH7R8' },
+    { id: 'parker400', name: 'Parker 400', head: 'Race the Parker 400', the: 'the Parker 400', place: 'Parker, AZ', dates: 'Jan 13–17, 2027', start: '2027-01-13', end: '2027-01-17', price: 60000, variant: '68881556537558', video: 'sq1vhj_lZlQ' },
+    { id: 'koh', name: 'KOH', head: 'Race KOH', the: 'the KOH Desert Challenge', place: 'Johnson Valley, CA', dates: 'Jan 30–31, 2027', start: '2027-01-30', end: '2027-01-31', price: 45000, variant: '68881556570326', trucks: 2, video: 'nNYO-PfH7R8' },
     { id: 'mint400', name: 'Mint 400', head: 'Race the Mint 400', the: 'the Mint 400', place: 'Las Vegas, NV', dates: 'Mar 3–7, 2027', start: '2027-03-03', end: '2027-03-07', price: 66000, variant: '68881238917334', video: '0ggwT-uOG6Q' },
     { id: 'baja250', name: 'Baja 250', head: 'Race the Baja 250', the: 'the Baja 250', place: 'Mexicali, Mexico', dates: 'Mar 17–21, 2027', start: '2027-03-17', end: '2027-03-21', price: 49500, variant: '68881238950102', video: '29iWXlGWKeg' },
     { id: 'silverstate', name: 'Silver State 300', head: 'Race the Silver State 300', the: 'the Silver State 300', place: 'Las Vegas, NV', dates: 'Apr 21–25, 2027', start: '2027-04-21', end: '2027-04-25', price: 45000, variant: '68881238982870', video: '-2sz4YGMmdQ' },
@@ -49,7 +51,7 @@
   }
 
   function show() {
-    var r = race, n = left[r.id], full = n === 0, pay = !!r.variant && !full;
+    var r = race, n = r.id in left ? left[r.id] : r.trucks, full = n === 0, pay = !!r.variant && !full;
     $('rImg').src = 'images/race/' + r.id + '.jpg';
     $('rImg').alt = 'Brenthel race truck, ' + r.name;
     $('rPlace').textContent = r.place; $('rDates').textContent = r.dates;
@@ -61,6 +63,9 @@
     $('resHead').textContent = pay ? 'Reserve your truck' : full ? 'This race is full' : 'Check for an open truck';
     $('resRace').textContent = r.name + ', ' + r.dates;
     $('resPrice').textContent = money(r.price);
+    // Balance: 45 days before the race, 75 for the Baja 1000 (Hub quote terms). Closer than that, Mark sets it.
+    var due = r.id === 'baja1000' ? 75 : 45, days = (new Date(r.start + 'T12:00') - new Date()) / 864e5;
+    $('resBal').textContent = days > due ? 'The balance is due ' + due + ' days before the race.' : 'This race is close, so he\'ll go over the rest of the payment with you.';
     $('resPay').hidden = !pay; $('resAsk').hidden = pay;
     $('resWhy').textContent = full ? 'Call or message us and we\'ll tell you if a truck opens up, or which race still has one.' : 'This one is close, so call Mark first and he\'ll tell you if we have a truck for you.';
     if (pay) $('resGo').href = checkoutUrl(r);

@@ -32,6 +32,8 @@
     '47375746138326': { name: '1-Day Gift Certificate', value: 5500 },
     '68337801232598': { name: 'Gift Card - 1 Day Fundamentals', value: 5500 },
     '68337447993558': { name: 'Helicopter for the Day + Aerial Video', value: 4000 },
+    '68881556537558': { name: 'Arrive & Race Deposit - Parker 400', value: 5000 },
+    '68881556570326': { name: 'Arrive & Race Deposit - KOH', value: 5000 },
     '68881238917334': { name: 'Arrive & Race Deposit - Mint 400', value: 5000 },
     '68881238950102': { name: 'Arrive & Race Deposit - Baja 250', value: 5000 },
     '68881238982870': { name: 'Arrive & Race Deposit - Silver State 300', value: 5000 },
