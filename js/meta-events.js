@@ -31,7 +31,17 @@
     '47007965085910': { name: 'Large Group + Helicopter', value: 31500 },
     '47375746138326': { name: '1-Day Gift Certificate', value: 5500 },
     '68337801232598': { name: 'Gift Card - 1 Day Fundamentals', value: 5500 },
-    '68337447993558': { name: 'Helicopter for the Day + Aerial Video', value: 4000 }
+    '68337447993558': { name: 'Helicopter for the Day + Aerial Video', value: 4000 },
+    '68881556537558': { name: 'Arrive & Race Deposit - Parker 400', value: 5000 },
+    '68881556570326': { name: 'Arrive & Race Deposit - KOH', value: 5000 },
+    '68881238917334': { name: 'Arrive & Race Deposit - Mint 400', value: 5000 },
+    '68881238950102': { name: 'Arrive & Race Deposit - Baja 250', value: 5000 },
+    '68881238982870': { name: 'Arrive & Race Deposit - Silver State 300', value: 5000 },
+    '68881239015638': { name: 'Arrive & Race Deposit - Baja 500', value: 5000 },
+    '68881239048406': { name: 'Arrive & Race Deposit - Vegas to Reno', value: 5000 },
+    '68881239081174': { name: 'Arrive & Race Deposit - Baja 400', value: 5000 },
+    '68881239113942': { name: 'Arrive & Race Deposit - Laughlin', value: 5000 },
+    '68881239146710': { name: 'Arrive & Race Deposit - Baja 1000', value: 5000 }
   };
 
   var PAGES = {

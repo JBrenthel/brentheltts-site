@@ -40,6 +40,7 @@ function createMockHub(opts = {}) {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors(origin) });
 
     if (url.pathname === '/api/availability' && req.method() === 'GET') {
+      if (url.searchParams.get('full') === '1') return json(route, 200, { total: 4, races: opts.races || [] }, origin);
       // booked = paid seats + live holds
       const booked = Object.assign({}, state.booked);
       const now = Date.now();

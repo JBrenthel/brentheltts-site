@@ -273,6 +273,33 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await ctx.close();
   }
 
+  // ---------- 8. Arrive & Race landing page (12/27) ----------
+  {
+    const hub = createMockHub({ races: [{ name: 'Mint', start: '2027-03-03', left: 4 }, { name: 'Baja 500', start: '2027-06-02', left: 2 }, { name: 'Laughlin', start: '2027-10-13', left: 0 }] });
+    const carts = []; const ctx = await newContext(browser, hub, carts); const page = await ctx.newPage();
+    const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.route(BASE + '/api/meta-event', r => r.fulfill({ status: 204, body: '' }));
+    await page.goto(BASE + '/race.html?race=mint400&fbclid=fb-1&utm_source=meta&utm_campaign=ar-mint400-2027-03&utm_content=Feed'); await page.waitForTimeout(400);
+    check('race: opens on the race in the link', await page.textContent('#rHead') === 'Race the Mint 400' && await page.textContent('#rPrice') === '$66,000');
+    check('race: 4 open shows no count', await page.isHidden('#rOpen'));
+    const url = new URL(await page.getAttribute('#resGo', 'href'));
+    check('race: deposit link has variant, race, ad', /68881238917334:1/.test(url.pathname) && url.searchParams.get('attributes[Race]') === 'mint400' && url.searchParams.get('attributes[Ad campaign]') === 'ar-mint400-2027-03' && !url.searchParams.get('attributes[Start date]'), url.href);
+    await page.click('#raceForm [type=submit]');
+    check('race: form needs name/phone/email', /name, phone and email/.test(await page.textContent('#raceNote')));
+    await page.fill('[name=name]', 'Test Person'); await page.fill('[name=phone]', '555-0100'); await page.fill('[name=email]', 'test@example.com');
+    await page.selectOption('[name=experience]', 'New to racing'); await page.click('#raceForm [type=submit]'); await page.waitForTimeout(500);
+    const lead = hub.state.leads[0] || {};
+    check('race: lead has race, program, ad', lead.race === 'mint400' && lead.program === 'Arrive & Race: Mint 400' && lead.tracking.utm_campaign === 'ar-mint400-2027-03' && /New to racing/.test(lead.message), JSON.stringify(lead).slice(0, 300));
+    check('race: thank-you shown', await page.isVisible('#thanks') && await page.isHidden('#asking'));
+    await page.click('[data-r=baja500]'); check('race: 2 left shown', await page.textContent('#rOpen') === '2 trucks left' && await page.isVisible('#asking'));
+    await page.click('[data-r=parker400]'); check('race: Parker shows 2 trucks left', await page.textContent('#rOpen') === '2 trucks left');
+    await page.click('[data-r=koh]'); check('race: KOH shows its own count and takes a deposit', await page.textContent('#rOpen') === '2 trucks left' && /68881556570326:1/.test(await page.getAttribute('#resGo', 'href')));
+    await page.click('[data-r=laughlin]'); check('race: full race turns deposit off', await page.isHidden('#resPay') && await page.isVisible('#resAsk'));
+    for (const w of [390, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check('race: no sideways scroll at ' + w, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+    check('race: no JavaScript errors', !errors.length, errors.join(' | '));
+    await ctx.close();
+  }
+
   await browser.close();
   console.log(failed ? `\n${failed} check(s) FAILED` : '\nAll checks passed');
   process.exit(failed ? 1 : 0);
