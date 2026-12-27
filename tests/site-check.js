@@ -293,7 +293,8 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     check('race: thank-you shown', await page.isVisible('#thanks') && await page.isHidden('#asking'));
     await page.click('[data-r=baja500]'); check('race: 2 left shown', await page.textContent('#rOpen') === '2 trucks left' && await page.isVisible('#asking'));
     await page.click('[data-r=parker400]'); check('race: Parker shows 2 trucks left', await page.textContent('#rOpen') === '2 trucks left');
-    await page.click('[data-r=koh]'); check('race: KOH shows its own count and takes a deposit', await page.textContent('#rOpen') === '2 trucks left' && /68881556570326:1/.test(await page.getAttribute('#resGo', 'href')));
+    check('race: Parker has a Text button to Mark', await page.isVisible('.bar .txt') && /^sms:\+13175003337\?&body=.*Parker/.test(await page.getAttribute('.bar .txt', 'href')));
+    await page.click('[data-r=koh]'); check('race: no Text button on other races', !(await page.isVisible('.bar .txt')) && !(await page.isVisible('.row .txt'))); check('race: KOH shows its own count and takes a deposit', await page.textContent('#rOpen') === '2 trucks left' && /68881556570326:1/.test(await page.getAttribute('#resGo', 'href')));
     await page.click('[data-r=laughlin]'); check('race: full race turns deposit off', await page.isHidden('#resPay') && await page.isVisible('#resAsk'));
     for (const w of [390, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check('race: no sideways scroll at ' + w, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
     check('race: no JavaScript errors', !errors.length, errors.join(' | '));

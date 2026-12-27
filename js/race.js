@@ -13,8 +13,9 @@
   var HUB = 'https://hub.brenthel.com', STORE = 'https://shop.brentheltts.com', DEPOSIT = 5000;
   // variant '' = no online deposit for that race (ask first).
   // trucks = most open trucks to show, set by hand (Jonathan 12/27: Parker 2, KOH 2). The lower of this and the Booking Desk wins; 0 = full.
+  // text = number for the Text button; leave it out for no Text button. Parker goes to Mark's cell until texting works on the sales line (Jonathan 12/27).
   var RACES = [
-    { id: 'parker400', name: 'Parker 400', head: 'Race the Parker 400', the: 'the Parker 400', place: 'Parker, AZ', dates: 'Jan 13–17, 2027', start: '2027-01-13', end: '2027-01-17', price: 60000, variant: '68881556537558', trucks: 2, video: 'sq1vhj_lZlQ' },
+    { id: 'parker400', name: 'Parker 400', head: 'Race the Parker 400', the: 'the Parker 400', place: 'Parker, AZ', dates: 'Jan 13–17, 2027', start: '2027-01-13', end: '2027-01-17', price: 60000, variant: '68881556537558', trucks: 2, text: '+13175003337', video: 'sq1vhj_lZlQ' },
     { id: 'koh', name: 'KOH', head: 'Race KOH', the: 'the KOH Desert Challenge', place: 'Johnson Valley, CA', dates: 'Jan 30–31, 2027', start: '2027-01-30', end: '2027-01-31', price: 45000, variant: '68881556570326', trucks: 2, video: 'nNYO-PfH7R8' },
     { id: 'mint400', name: 'Mint 400', head: 'Race the Mint 400', the: 'the Mint 400', place: 'Las Vegas, NV', dates: 'Mar 3–7, 2027', start: '2027-03-03', end: '2027-03-07', price: 66000, variant: '68881238917334', video: '0ggwT-uOG6Q' },
     { id: 'baja250', name: 'Baja 250', head: 'Race the Baja 250', the: 'the Baja 250', place: 'Mexicali, Mexico', dates: 'Mar 17–21, 2027', start: '2027-03-17', end: '2027-03-21', price: 49500, variant: '68881238950102', video: '29iWXlGWKeg' },
@@ -70,6 +71,8 @@
     $('resWhy').textContent = full ? 'Call or message us and we\'ll tell you if a truck opens up, or which race still has one.' : 'This one is close, so call Mark first and he\'ll tell you if we have a truck for you.';
     if (pay) $('resGo').href = checkoutUrl(r);
     $('rVideo').href = 'https://www.youtube.com/watch?v=' + r.video;
+    // The message is filled in so Mark can see which race and that it came from the page.
+    [].forEach.call(document.querySelectorAll('a.txt'), function (a) { a.hidden = !r.text; a.href = r.text ? 'sms:' + r.text + '?&body=' + encodeURIComponent('Hi Mark, I saw ' + r.the + ' on your race page and have a question.') : '#ask'; });
     [].forEach.call(document.querySelectorAll('a.mail'), function (a) { a.href = 'mailto:info@brenthel.com?subject=' + encodeURIComponent('Arrive & Race: ' + r.name + ' 2027'); });
     [].forEach.call($('picks').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === r.id)); });
     document.title = r.head + ' 2027 | Brenthel Arrive & Race';
@@ -95,9 +98,9 @@
     show();
   }).catch(function () {});
 
-  // Phone and email taps count as Contact in Meta.
+  // Phone, text and email taps count as Contact in Meta.
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="mailto:"]');
+    var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"],a[href^="mailto:"]');
     if (a && window.brenthelMeta) window.brenthelMeta.track('Contact', { content_name: 'Arrive & Race: ' + race.name });
   });
 
