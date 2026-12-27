@@ -12,9 +12,9 @@
   'use strict';
   var HUB = 'https://hub.brenthel.com', STORE = 'https://shop.brentheltts.com', DEPOSIT = 5000;
   // variant '' = no online deposit for that race (ask first).
-  // trucks = open trucks to show when the Booking Desk doesn't count that race (KOH). Set by hand; 0 = full.
+  // trucks = most open trucks to show, set by hand (Jonathan 12/27: Parker 2, KOH 2). The lower of this and the Booking Desk wins; 0 = full.
   var RACES = [
-    { id: 'parker400', name: 'Parker 400', head: 'Race the Parker 400', the: 'the Parker 400', place: 'Parker, AZ', dates: 'Jan 13–17, 2027', start: '2027-01-13', end: '2027-01-17', price: 60000, variant: '68881556537558', video: 'sq1vhj_lZlQ' },
+    { id: 'parker400', name: 'Parker 400', head: 'Race the Parker 400', the: 'the Parker 400', place: 'Parker, AZ', dates: 'Jan 13–17, 2027', start: '2027-01-13', end: '2027-01-17', price: 60000, variant: '68881556537558', trucks: 2, video: 'sq1vhj_lZlQ' },
     { id: 'koh', name: 'KOH', head: 'Race KOH', the: 'the KOH Desert Challenge', place: 'Johnson Valley, CA', dates: 'Jan 30–31, 2027', start: '2027-01-30', end: '2027-01-31', price: 45000, variant: '68881556570326', trucks: 2, video: 'nNYO-PfH7R8' },
     { id: 'mint400', name: 'Mint 400', head: 'Race the Mint 400', the: 'the Mint 400', place: 'Las Vegas, NV', dates: 'Mar 3–7, 2027', start: '2027-03-03', end: '2027-03-07', price: 66000, variant: '68881238917334', video: '0ggwT-uOG6Q' },
     { id: 'baja250', name: 'Baja 250', head: 'Race the Baja 250', the: 'the Baja 250', place: 'Mexicali, Mexico', dates: 'Mar 17–21, 2027', start: '2027-03-17', end: '2027-03-21', price: 49500, variant: '68881238950102', video: '29iWXlGWKeg' },
@@ -51,7 +51,7 @@
   }
 
   function show() {
-    var r = race, n = r.id in left ? left[r.id] : r.trucks, full = n === 0, pay = !!r.variant && !full;
+    var r = race, n = r.id in left && r.trucks != null ? Math.min(left[r.id], r.trucks) : r.id in left ? left[r.id] : r.trucks, full = n === 0, pay = !!r.variant && !full;
     $('rImg').src = 'images/race/' + r.id + '.jpg';
     $('rImg').alt = 'Brenthel race truck, ' + r.name;
     $('rPlace').textContent = r.place; $('rDates').textContent = r.dates;

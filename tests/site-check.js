@@ -292,6 +292,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     check('race: lead has race, program, ad', lead.race === 'mint400' && lead.program === 'Arrive & Race: Mint 400' && lead.tracking.utm_campaign === 'ar-mint400-2027-03' && /New to racing/.test(lead.message), JSON.stringify(lead).slice(0, 300));
     check('race: thank-you shown', await page.isVisible('#thanks') && await page.isHidden('#asking'));
     await page.click('[data-r=baja500]'); check('race: 2 left shown', await page.textContent('#rOpen') === '2 trucks left' && await page.isVisible('#asking'));
+    await page.click('[data-r=parker400]'); check('race: Parker shows 2 trucks left', await page.textContent('#rOpen') === '2 trucks left');
     await page.click('[data-r=koh]'); check('race: KOH shows its own count and takes a deposit', await page.textContent('#rOpen') === '2 trucks left' && /68881556570326:1/.test(await page.getAttribute('#resGo', 'href')));
     await page.click('[data-r=laughlin]'); check('race: full race turns deposit off', await page.isHidden('#resPay') && await page.isVisible('#resAsk'));
     for (const w of [390, 1280]) { await page.setViewportSize({ width: w, height: 800 }); check('race: no sideways scroll at ' + w, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
