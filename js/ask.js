@@ -47,7 +47,7 @@
     '.ask__note a{color:var(--accent)}',
     '.ask__hp{position:absolute;left:-9999px}',
     '.ask__go .btn{display:flex}',
-    '.ask__f .btn,.ask__go .btn{white-space:normal;line-height:1.25;text-wrap:balance}',
+    '.ask__f .btn,.ask__go .btn{white-space:normal;line-height:1.25;text-wrap:balance;padding-left:1rem;padding-right:1rem}',
     '@media (max-width:480px){.ask__f .btn,.ask__go .btn{padding:1rem .6rem;font-size:.86rem;letter-spacing:.02em}}',
     '.ask__or{color:var(--text-2,#aaa);text-align:center;margin:.9rem 0 0;font-size:.9rem}',
     // Header phone: icon on mid-size screens, full number on wide ones (the header has no room for both + Gift Cards).
