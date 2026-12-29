@@ -47,6 +47,8 @@
     '.ask__note a{color:var(--accent)}',
     '.ask__hp{position:absolute;left:-9999px}',
     '.ask__go .btn{display:flex}',
+    '.ask__f .btn,.ask__go .btn{white-space:normal;line-height:1.25;text-wrap:balance}',
+    '@media (max-width:480px){.ask__f .btn,.ask__go .btn{padding:1rem .6rem;font-size:.86rem;letter-spacing:.02em}}',
     '.ask__or{color:var(--text-2,#aaa);text-align:center;margin:.9rem 0 0;font-size:.9rem}',
     // Header phone: icon on mid-size screens, full number on wide ones (the header has no room for both + Gift Cards).
     '.nav__phone{display:none;align-items:center;gap:.4rem;color:var(--text-1,#fff);font-weight:700;white-space:nowrap;text-decoration:none}',
@@ -83,10 +85,15 @@
   box.addEventListener('click', function (e) { if (e.target.closest('[data-ask-close]')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
 
+  // 2027-01-20 -> Jan 20, 2027
+  function niceDate(d) {
+    var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + Number(m[3]) + ', ' + m[1] : String(d || '');
+  }
   // Dates picked in the booking calendar, if it's open.
   function pickedDates() {
     var on = document.querySelectorAll('.bk:not([hidden]) .bk__day.is-on');
-    return [].map.call(on, function (b) { return b.getAttribute('data-d'); }).join(', ');
+    return [].map.call(on, function (b) { return niceDate(b.getAttribute('data-d')); }).join(' · ');
   }
 
   function showForm(o) {

@@ -14,6 +14,7 @@ const TYPES = { html: 'text/html', css: 'text/css', js: 'application/javascript'
 
 // ---- date helpers (same rules as main.js: weekdays only, earliest = today + 3) ----
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const nice = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); // what visitors see
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const weekday = d => d.getDay() > 0 && d.getDay() < 6;
 const today = new Date(new Date().toDateString());
@@ -261,7 +262,7 @@ const cartParams = u => { const x = new URL(u); return { path: x.pathname, q: Ob
     await openCalendar(page, '/you-drive.html', '[data-book="1d"]');
     await showMonthOf(page, dFree); await dayBtn(page, dFree).click();
     await page.click('.ask-link');
-    check('calendar ask prefills picked date', await page.inputValue('#askDates') === iso(dFree), await page.inputValue('#askDates'));
+    check('calendar ask prefills picked date', await page.inputValue('#askDates') === nice(dFree), await page.inputValue('#askDates'));
     // Gift link: step before checkout, then checkout.
     await page.goto(BASE + '/gift-experience.html');
     await page.click('a[href*="/cart/68337801232598"]');
